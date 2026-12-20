@@ -136,7 +136,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 ## Separate component commits
 
 - [x] P0 · Button
-- [ ] P0 · Input
+- [x] P0 · Input
 - Deferred P0 · Textarea (owner deferred missing reference)
 - Deferred P0 · Label (owner deferred missing reference)
 - Deferred P0 · Checkbox (owner deferred missing reference)

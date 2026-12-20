@@ -5,6 +5,7 @@
 @import "./badge.css";
 @import "./dialog.css";
 @import "./separator.css";
+@import "./input.css";
 @source "../components";
 @source "../lib";
 @layer base {
