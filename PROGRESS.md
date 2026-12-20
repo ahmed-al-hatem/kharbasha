@@ -151,7 +151,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - Deferred P0 · Dropdown Menu (owner deferred missing reference)
 - [x] P0 · Tooltip
 - [x] P0 · Tabs
-- [ ] P0 · Toast
+- [x] P0 · Toast
 - Deferred P0 · Skeleton (owner deferred missing reference)
 - Deferred P0 · Spinner (owner deferred missing reference)
 - Deferred P1 · Combobox (owner deferred missing reference)
