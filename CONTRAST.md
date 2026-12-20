@@ -1,4 +1,4 @@
-# Nibfolio · Light palette audit
+# Kharbasha · Light palette audit
 
 Measured against [WCAG 2.1](https://www.w3.org/TR/WCAG21/#contrast-minimum) relative luminance using sRGB. Each row is a candidate surface. Alpha fills are composited over paper. Columns name opaque foregrounds. Bold ratios pass 4.5 for normal text. Use 3 for large text, essential boundaries and focus indicators. Classification uses unrounded results. Grid and shadow rows are diagnostic only.
 

@@ -1,0 +1,7 @@
+import '@fontsource/caveat/latin-600.css'
+import '@fontsource/caveat/latin-700.css'
+import '@fontsource-variable/shantell-sans'
+import '@fontsource/jetbrains-mono/latin-400.css'
+import '@fontsource/marhey/arabic-700.css'
+import '@fontsource/noto-sans-arabic/arabic-400.css'
+import '@fontsource/noto-sans-arabic/arabic-700.css'

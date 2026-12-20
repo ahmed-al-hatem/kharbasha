@@ -1,6 +1,6 @@
-# Nibfolio · Visual coverage and decisions
+# Kharbasha · Visual coverage and decisions
 
-**Phase 0 · Pending design approval.** This is a visual audit of the [TwinDesk landing page](https://twin-desk.vercel.app/) and its [main stylesheet](https://twin-desk.vercel.app/assets/index-BA9XXn4W.css), cross-checked against [DESIGN.md](DESIGN.md) and [the specification](ui-kit-requirements.md). It excludes the separate simulator, native clients and their internal controls.
+**Phase 0 · Direct and partial approved, absent deferred.** This is a visual audit of the [TwinDesk landing page](https://twin-desk.vercel.app/) and its [main stylesheet](https://twin-desk.vercel.app/assets/index-BA9XXn4W.css), cross-checked against [DESIGN.md](DESIGN.md) and [the specification](ui-kit-requirements.md). It excludes the separate simulator, native clients and their internal controls.
 
 ## What the reference covers
 
@@ -105,7 +105,7 @@ The documentation needs reusable compositions beyond the individual names in the
 | Global preferences | Toggle Group, Select and Tooltip | System theme, direction selection and synchronized examples |
 | Blocks placeholder | Empty State | Empty copy only. No P2 block templates |
 
-## Owner choices before phase 1
+## Original review questions (resolved in DECISIONS.md)
 
 1. Authorize derivation of the **26 absent** components and completion of the **16 partial** references, or supply designs for selected rows by FR and component name.
 2. Approve a derived dark palette, accessible role-specific contrast adjustments, Arabic type pairing and the state rules above. Keep original visual samples distinguishable from proposed values.

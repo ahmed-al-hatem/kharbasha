@@ -1,6 +1,6 @@
-# Nibfolio · Delivery plan
+# Kharbasha · Delivery plan
 
-**Current gate — phase 0, owner review.** All implementation items are open. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
+**Approved release scope** · 10 P0 and 18 P1 components. The remaining 26 await original designs. For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
 
 ## 0 · Discovery
 
@@ -9,7 +9,7 @@
 - [x] Inventory visual roles, screen sizes, states and motion. Audit candidate light colors.
 - [x] Map component gaps and record conflicts in DECISIONS.md.
 - [x] Verify private GitHub origin and remote branches.
-- [ ] Obtain owner sign-off on missing designs, Arabic typography, theme derivation and distribution decisions.
+- [x] Obtain owner sign-off on missing designs, Arabic typography, theme derivation and distribution decisions.
 
 ## Delivery gates
 
@@ -17,24 +17,24 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 
 1. **Foundations.** Create pnpm workspaces and Turborepo with packages/tokens, packages/ui, packages/cli, registry and apps/docs. Build CSS and JSON from one source, link Tailwind v4 via @theme, check parity, contrast and pre-paint theme selection. Verify persisted and system modes, SSR hydration and root direction. Include FR-040 and FR-053 early.
 2. **P0 components.** Establish React 19 strict types, Radix, CVA, cn, Lucide and logical styling. For every named component, check all applicable FR-030 states, native props, refs, state control, keyboard, axe, both themes and directions. Include a real example and props table. Check off each named component in its own commit. Close the P0 gate only when all P0 requirements pass.
-3. **P1 kit.** Complete remaining components and Field using the same checks. Sequence prerequisites before consumers, including Popover and Command before Combobox. Exercise nested overlays, forms, translation, gestures and CLI installs on fresh projects. Reconcile dependency graphs and versioning.
-4. **Documentation.** Build apps/docs with Next.js App Router and MDX using only kit UI. Provide a live hero, install copy action, features, Getting Started, Foundations, a route per component and empty Blocks. Import real examples for Preview and Code. Include CLI and manual setup, all states, recipes, props, keys and accessibility notes. Add global theme and direction controls, Command search, sidebar, contents, previous/next, metadata, Open Graph, sitemap and the requested Markdown index.
+3. **P1 kit.** Complete approved P1 components using the same checks. Sequence prerequisites before consumers, including Popover and Command before Combobox. Exercise nested overlays, forms, translation, gestures and CLI installs on fresh projects. Reconcile dependency graphs and versioning.
+4. **Documentation.** Build apps/docs with Next.js App Router and MDX using only kit UI. Provide a live hero, install copy action, features, Getting Started, Foundations, a route per component and empty Blocks. Import real examples for Preview and Code. Include CLI and manual setup, all states, recipes, props, keys and accessibility notes. Add global theme and direction controls, native search until Command is approved, sidebar, contents, previous/next, metadata, Open Graph, sitemap and the requested Markdown index.
 5. **Release review.** Run all four commands from a clean checkout. Scan component source for hex, literal spacing, arbitrary utilities and physical directions. Compare with reference at desktop and mobile sizes across both themes and directions. Record differences, keyboard checks, reduced motion, browser coverage, unresolved IDs and reasons. Merge dev into main only after this gate passes.
 
 ## Requirement ledger
 
 ### P0
 
-- [ ] FR-001 · Phase 1 · Define semantic color tokens: `background`, `foreground`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, each with a matching `-foreground` pair.
-- [ ] FR-002 · Phase 1 · Define status colors: `success`, `warning`, `info`, `error`.
-- [ ] FR-003 · Phase 1 · Define a typography scale (sizes, weights, line-heights) with fonts that support **Arabic and Latin**.
-- [ ] FR-004 · Phase 1 · Define a spacing scale (4px base), radius scale, and shadow scale.
-- [ ] FR-005 · Phase 1 · Define a z-index scale: `dropdown < sticky < overlay < modal < popover < toast`.
-- [ ] FR-006 · Phase 1 · Define breakpoints and motion tokens (durations, easing curves).
-- [ ] FR-007 · Phase 1 · Expose all tokens as **CSS variables** and map them into the Tailwind config.
-- [ ] FR-010 · Phase 1 · Support Light, Dark, and System (`prefers-color-scheme`) modes.
-- [ ] FR-011 · Phase 1 · Switch themes at runtime **without flash of incorrect theme** (FOUC) on first load.
-- [ ] FR-012 · Phase 1 · Persist the user's theme choice.
+- [x] FR-001 · Phase 1 · Define semantic color tokens: `background`, `foreground`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, each with a matching `-foreground` pair.
+- [x] FR-002 · Phase 1 · Define status colors: `success`, `warning`, `info`, `error`.
+- [x] FR-003 · Phase 1 · Define a typography scale (sizes, weights, line-heights) with fonts that support **Arabic and Latin**.
+- [x] FR-004 · Phase 1 · Define a spacing scale (4px base), radius scale, and shadow scale.
+- [x] FR-005 · Phase 1 · Define a z-index scale: `dropdown < sticky < overlay < modal < popover < toast`.
+- [x] FR-006 · Phase 1 · Define breakpoints and motion tokens (durations, easing curves).
+- [x] FR-007 · Phase 1 · Expose all tokens as **CSS variables** and map them into the Tailwind config.
+- [x] FR-010 · Phase 1 · Support Light, Dark, and System (`prefers-color-scheme`) modes.
+- [x] FR-011 · Phase 1 · Switch themes at runtime **without flash of incorrect theme** (FOUC) on first load.
+- [x] FR-012 · Phase 1 · Persist the user's theme choice.
 - [ ] FR-020 · Phase 2 · Every component supports `variant` and `size` props via a variants utility (e.g. `cva`).
 - [ ] FR-021 · Phase 2 · Every component accepts `className`, merged safely with a `cn()` helper (`clsx` + `tailwind-merge`).
 - [ ] FR-022 · Phase 2 · Every component forwards `ref` and spreads native HTML props.
@@ -44,59 +44,59 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] FR-026 · Phase 2 · Use compound components where applicable (`Dialog.Trigger`, `Dialog.Content`).
 - [ ] FR-027 · Phase 2 · Consistent naming for props and events across the whole kit.
 - [ ] FR-030 · Phase 2 · Every interactive component styles: default, hover, **focus-visible**, active, disabled, loading, invalid, read-only, selected, checked, indeterminate (where applicable).
-- [ ] FR-040 · Phase 1 · Provide a `DirectionProvider` / `dir` prop at app level.
+- [x] FR-040 · Phase 1 · Provide a `DirectionProvider` / `dir` prop at app level.
 - [ ] FR-041 · Phase 2 · Use **logical properties only** (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`); no `ml-`/`mr-`/`left`/`right`.
 - [ ] FR-042 · Phase 2 · Automatically mirror directional icons (arrows, chevrons).
 - [ ] FR-043 · Phase 2 · Verify correct alignment of Arabic text with icons and controls.
 - [ ] FR-050 · Phase 2 · Build interactive components on accessible primitives (e.g. Radix UI / React Aria) with correct WAI-ARIA roles.
 - [ ] FR-051 · Phase 2 · Full keyboard support: Tab, Arrow keys, Home/End, Enter, Space, Esc.
 - [ ] FR-052 · Phase 2 · Visible focus ring on all focusable elements.
-- [ ] FR-053 · Phase 1 · Color contrast meets **WCAG 2.1 AA** for all token pairs.
+- [x] FR-053 · Phase 1 · Color contrast meets **WCAG 2.1 AA** for all token pairs.
 - [ ] FR-054 · Phase 2 · Respect `prefers-reduced-motion`.
 - [ ] FR-060 · Phase 2 · Button (variants, sizes, loading state, icon support)
-- [ ] FR-061 · Phase 2 · Input, Textarea, Label
-- [ ] FR-062 · Phase 2 · Checkbox, Radio Group, Switch
-- [ ] FR-063 · Phase 2 · Select
+- [ ] FR-061 · Phase 2 · Input, Textarea, Label · Deferred Textarea · Deferred Label
+- [ ] FR-062 · Phase 2 · Checkbox, Radio Group, Switch · Deferred Checkbox · Deferred Radio Group · Deferred Switch
+- [ ] FR-063 · Phase 2 · Select · Deferred Select
 - [ ] FR-064 · Phase 2 · Card
 - [ ] FR-065 · Phase 2 · Badge, Avatar
 - [ ] FR-066 · Phase 2 · Separator
 - [ ] FR-067 · Phase 2 · Dialog
-- [ ] FR-068 · Phase 2 · Dropdown Menu
+- [ ] FR-068 · Phase 2 · Dropdown Menu · Deferred Dropdown Menu
 - [ ] FR-069 · Phase 2 · Tooltip
 - [ ] FR-070 · Phase 2 · Tabs
 - [ ] FR-071 · Phase 2 · Toast
-- [ ] FR-072 · Phase 2 · Skeleton, Spinner
+- [ ] FR-072 · Phase 2 · Skeleton, Spinner · Deferred Skeleton · Deferred Spinner
 - [ ] FR-080 · Phase 2 · Integrate one icon library (e.g. Lucide) with consistent sizing and stroke width.
 - [ ] FR-081 · Phase 2 · Icons inherit color via `currentColor`.
 - [ ] FR-090 · Phase 2 · Each component has a usage example and a props table.
 - [ ] FR-091 · Phase 2 · Full TypeScript types for all components.
-- [ ] NFR-01 · SSR / React Server Components compatible; `"use client"` only where needed.
-- [ ] NFR-02 · Visual consistency: every component uses tokens, no hardcoded values.
+- [x] NFR-01 · SSR / React Server Components compatible; `"use client"` only where needed.
+- [x] NFR-02 · Visual consistency: every component uses tokens, no hardcoded values.
 
 ### P1
 
-- [ ] FR-100 · Phase 3 · Combobox (searchable; multi-select optional)
-- [ ] FR-101 · Phase 3 · Slider
-- [ ] FR-102 · Phase 3 · Toggle, Toggle Group
+- [ ] FR-100 · Phase 3 · Combobox (searchable; multi-select optional) · Deferred Combobox
+- [ ] FR-101 · Phase 3 · Slider · Deferred Slider
+- [ ] FR-102 · Phase 3 · Toggle, Toggle Group · Deferred Toggle
 - [ ] FR-103 · Phase 3 · Input OTP
-- [ ] FR-104 · Phase 3 · Calendar, Date Picker, Date Range Picker
+- [ ] FR-104 · Phase 3 · Calendar, Date Picker, Date Range Picker · Deferred Calendar · Deferred Date Picker · Deferred Date Range Picker
 - [ ] FR-105 · Phase 3 · Button Group, Icon Button
-- [ ] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove)
+- [ ] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove) · Deferred File Upload / Dropzone
 - [ ] FR-110 · Phase 3 · Table (basic)
 - [ ] FR-111 · Phase 3 · Alert
 - [ ] FR-112 · Phase 3 · Progress
 - [ ] FR-113 · Phase 3 · Typography components, Kbd
-- [ ] FR-114 · Phase 3 · Empty State
-- [ ] FR-120 · Phase 3 · Alert Dialog
-- [ ] FR-121 · Phase 3 · Sheet (side panel), Drawer (mobile bottom sheet)
-- [ ] FR-122 · Phase 3 · Popover, Hover Card
-- [ ] FR-123 · Phase 3 · Context Menu, Menubar
-- [ ] FR-130 · Phase 3 · Breadcrumb, Pagination
+- [ ] FR-114 · Phase 3 · Empty State · Deferred Empty State
+- [ ] FR-120 · Phase 3 · Alert Dialog · Deferred Alert Dialog
+- [ ] FR-121 · Phase 3 · Sheet (side panel), Drawer (mobile bottom sheet) · Deferred Sheet
+- [ ] FR-122 · Phase 3 · Popover, Hover Card · Deferred Popover · Deferred Hover Card
+- [ ] FR-123 · Phase 3 · Context Menu, Menubar · Deferred Context Menu
+- [ ] FR-130 · Phase 3 · Breadcrumb, Pagination · Deferred Pagination
 - [ ] FR-131 · Phase 3 · Navigation Menu
 - [ ] FR-132 · Phase 3 · Sidebar (collapsible, responsive)
 - [ ] FR-133 · Phase 3 · Accordion, Collapsible
-- [ ] FR-134 · Phase 3 · Command (⌘K palette)
-- [ ] FR-135 · Phase 3 · Scroll Area, Aspect Ratio, Resizable
+- [ ] FR-134 · Phase 3 · Command (⌘K palette) · Deferred Command
+- [ ] FR-135 · Phase 3 · Scroll Area, Aspect Ratio, Resizable · Deferred Resizable
 - [ ] FR-140 · Phase 3 · Render overlays through a **Portal**.
 - [ ] FR-141 · Phase 3 · Smart positioning with collision detection and auto-flip.
 - [ ] FR-142 · Phase 3 · **Focus trap** inside modals; restore focus to trigger on close.
@@ -108,7 +108,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] FR-151 · Phase 3 · Label/description/error linked via `aria-describedby` and `aria-invalid`.
 - [ ] FR-152 · Phase 3 · Live regions announce toasts and async status.
 - [ ] FR-153 · Phase 3 · Minimum 44×44px touch targets on mobile.
-- [ ] FR-160 · Phase 3 · Unified `Field` wrapper: label, description, error message, required indicator.
+- [ ] FR-160 · Phase 3 · Unified `Field` wrapper: label, description, error message, required indicator. · Deferred Field
 - [ ] FR-161 · Phase 3 · Integration with React Hook Form (and/or TanStack Form) and schema validation (Zod).
 - [ ] FR-162 · Phase 3 · Custom inputs (Select, Combobox, Switch) support native `name` + hidden inputs for plain `<form>` and Server Actions.
 - [ ] FR-163 · Phase 3 · Support form reset and default values.
@@ -137,55 +137,55 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 
 - [ ] P0 · Button
 - [ ] P0 · Input
-- [ ] P0 · Textarea
-- [ ] P0 · Label
-- [ ] P0 · Checkbox
-- [ ] P0 · Radio Group
-- [ ] P0 · Switch
-- [ ] P0 · Select
+- Deferred P0 · Textarea (owner deferred missing reference)
+- Deferred P0 · Label (owner deferred missing reference)
+- Deferred P0 · Checkbox (owner deferred missing reference)
+- Deferred P0 · Radio Group (owner deferred missing reference)
+- Deferred P0 · Switch (owner deferred missing reference)
+- Deferred P0 · Select (owner deferred missing reference)
 - [ ] P0 · Card
 - [ ] P0 · Badge
 - [ ] P0 · Avatar
 - [ ] P0 · Separator
 - [ ] P0 · Dialog
-- [ ] P0 · Dropdown Menu
+- Deferred P0 · Dropdown Menu (owner deferred missing reference)
 - [ ] P0 · Tooltip
 - [ ] P0 · Tabs
 - [ ] P0 · Toast
-- [ ] P0 · Skeleton
-- [ ] P0 · Spinner
-- [ ] P1 · Combobox
-- [ ] P1 · Slider
-- [ ] P1 · Toggle
+- Deferred P0 · Skeleton (owner deferred missing reference)
+- Deferred P0 · Spinner (owner deferred missing reference)
+- Deferred P1 · Combobox (owner deferred missing reference)
+- Deferred P1 · Slider (owner deferred missing reference)
+- Deferred P1 · Toggle (owner deferred missing reference)
 - [ ] P1 · Toggle Group
 - [ ] P1 · Input OTP
-- [ ] P1 · Calendar
-- [ ] P1 · Date Picker
-- [ ] P1 · Date Range Picker
+- Deferred P1 · Calendar (owner deferred missing reference)
+- Deferred P1 · Date Picker (owner deferred missing reference)
+- Deferred P1 · Date Range Picker (owner deferred missing reference)
 - [ ] P1 · Button Group
 - [ ] P1 · Icon Button
-- [ ] P1 · File Upload / Dropzone
+- Deferred P1 · File Upload / Dropzone (owner deferred missing reference)
 - [ ] P1 · Table
 - [ ] P1 · Alert
 - [ ] P1 · Progress
 - [ ] P1 · Typography
 - [ ] P1 · Kbd
-- [ ] P1 · Empty State
-- [ ] P1 · Alert Dialog
-- [ ] P1 · Sheet
+- Deferred P1 · Empty State (owner deferred missing reference)
+- Deferred P1 · Alert Dialog (owner deferred missing reference)
+- Deferred P1 · Sheet (owner deferred missing reference)
 - [ ] P1 · Drawer
-- [ ] P1 · Popover
-- [ ] P1 · Hover Card
-- [ ] P1 · Context Menu
+- Deferred P1 · Popover (owner deferred missing reference)
+- Deferred P1 · Hover Card (owner deferred missing reference)
+- Deferred P1 · Context Menu (owner deferred missing reference)
 - [ ] P1 · Menubar
 - [ ] P1 · Breadcrumb
-- [ ] P1 · Pagination
+- Deferred P1 · Pagination (owner deferred missing reference)
 - [ ] P1 · Navigation Menu
 - [ ] P1 · Sidebar
 - [ ] P1 · Accordion
 - [ ] P1 · Collapsible
-- [ ] P1 · Command
+- Deferred P1 · Command (owner deferred missing reference)
 - [ ] P1 · Scroll Area
 - [ ] P1 · Aspect Ratio
-- [ ] P1 · Resizable
-- [ ] P1 · Field
+- Deferred P1 · Resizable (owner deferred missing reference)
+- Deferred P1 · Field (owner deferred missing reference)

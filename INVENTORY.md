@@ -1,4 +1,4 @@
-# Nibfolio · Design inventory
+# Kharbasha · Design inventory
 
 **Phase 0 · 21 December 2026** · Evidence for FR-001–007, FR-030, FR-040–054 and NFR-02. This is a reference audit, not a component implementation.
 

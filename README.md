@@ -1,8 +1,8 @@
-# Nibfolio
+# Kharbasha
 
 A planned copy-in React UI kit with a hand-drawn paper aesthetic, Arabic and Latin type, logical layout and accessible interactions.
 
-**Phase 0** · Design review only. No installable release.
+**Development snapshot. No installable release.
 
 | Review order | Document |
 | --- | --- |
