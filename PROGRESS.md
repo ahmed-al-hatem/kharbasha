@@ -143,7 +143,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - Deferred P0 · Radio Group (owner deferred missing reference)
 - Deferred P0 · Switch (owner deferred missing reference)
 - Deferred P0 · Select (owner deferred missing reference)
-- [ ] P0 · Card
+- [x] P0 · Card
 - [ ] P0 · Badge
 - [ ] P0 · Avatar
 - [ ] P0 · Separator
