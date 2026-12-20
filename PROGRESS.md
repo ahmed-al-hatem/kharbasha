@@ -62,7 +62,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] FR-066 · Phase 2 · Separator
 - [x] FR-067 · Phase 2 · Dialog
 - [ ] FR-068 · Phase 2 · Dropdown Menu · Deferred Dropdown Menu
-- [ ] FR-069 · Phase 2 · Tooltip
+- [x] FR-069 · Phase 2 · Tooltip
 - [ ] FR-070 · Phase 2 · Tabs
 - [ ] FR-071 · Phase 2 · Toast
 - [ ] FR-072 · Phase 2 · Skeleton, Spinner · Deferred Skeleton · Deferred Spinner
@@ -149,7 +149,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P0 · Separator
 - [x] P0 · Dialog
 - Deferred P0 · Dropdown Menu (owner deferred missing reference)
-- [ ] P0 · Tooltip
+- [x] P0 · Tooltip
 - [ ] P0 · Tabs
 - [ ] P0 · Toast
 - Deferred P0 · Skeleton (owner deferred missing reference)

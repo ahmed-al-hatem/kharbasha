@@ -1,0 +1,8 @@
+@layer components {
+  .kh-tooltip {
+    z-index: var(--z-popover);
+    border: var(--stroke-thin) solid var(--border);
+    max-inline-size: min(var(--dialog-width), var(--radix-tooltip-content-available-width));
+    overflow-wrap: anywhere;
+  }
+}
