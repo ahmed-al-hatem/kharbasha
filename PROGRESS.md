@@ -63,7 +63,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-067 · Phase 2 · Dialog
 - [ ] FR-068 · Phase 2 · Dropdown Menu · Deferred Dropdown Menu
 - [x] FR-069 · Phase 2 · Tooltip
-- [ ] FR-070 · Phase 2 · Tabs
+- [x] FR-070 · Phase 2 · Tabs
 - [ ] FR-071 · Phase 2 · Toast
 - [ ] FR-072 · Phase 2 · Skeleton, Spinner · Deferred Skeleton · Deferred Spinner
 - [ ] FR-080 · Phase 2 · Integrate one icon library (e.g. Lucide) with consistent sizing and stroke width.
@@ -150,7 +150,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P0 · Dialog
 - Deferred P0 · Dropdown Menu (owner deferred missing reference)
 - [x] P0 · Tooltip
-- [ ] P0 · Tabs
+- [x] P0 · Tabs
 - [ ] P0 · Toast
 - Deferred P0 · Skeleton (owner deferred missing reference)
 - Deferred P0 · Spinner (owner deferred missing reference)
