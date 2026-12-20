@@ -146,7 +146,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P0 · Card
 - [x] P0 · Badge
 - [x] P0 · Avatar
-- [ ] P0 · Separator
+- [x] P0 · Separator
 - [x] P0 · Dialog
 - Deferred P0 · Dropdown Menu (owner deferred missing reference)
 - [ ] P0 · Tooltip
