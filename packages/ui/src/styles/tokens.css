@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @import "@kharbasha/tokens/tokens.css";
+@import "./button.css";
 @source "../components";
 @source "../lib";
 @layer base {
