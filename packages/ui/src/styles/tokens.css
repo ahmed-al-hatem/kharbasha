@@ -3,6 +3,7 @@
 @import "./button.css";
 @import "./card.css";
 @import "./badge.css";
+@import "./dialog.css";
 @source "../components";
 @source "../lib";
 @layer base {

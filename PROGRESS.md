@@ -60,7 +60,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] FR-064 · Phase 2 · Card
 - [ ] FR-065 · Phase 2 · Badge, Avatar
 - [ ] FR-066 · Phase 2 · Separator
-- [ ] FR-067 · Phase 2 · Dialog
+- [x] FR-067 · Phase 2 · Dialog
 - [ ] FR-068 · Phase 2 · Dropdown Menu · Deferred Dropdown Menu
 - [ ] FR-069 · Phase 2 · Tooltip
 - [ ] FR-070 · Phase 2 · Tabs
@@ -147,7 +147,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P0 · Badge
 - [x] P0 · Avatar
 - [ ] P0 · Separator
-- [ ] P0 · Dialog
+- [x] P0 · Dialog
 - Deferred P0 · Dropdown Menu (owner deferred missing reference)
 - [ ] P0 · Tooltip
 - [ ] P0 · Tabs
