@@ -2,6 +2,7 @@
 @import "@kharbasha/tokens/tokens.css";
 @import "./button.css";
 @import "./card.css";
+@import "./badge.css";
 @source "../components";
 @source "../lib";
 @layer base {
