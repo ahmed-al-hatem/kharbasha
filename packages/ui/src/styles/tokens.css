@@ -9,6 +9,7 @@
 @import "./tooltip.css";
 @import "./tabs.css";
 @import "./toast.css";
+@import "./table.css";
 @source "../components";
 @source "../lib";
 @layer base {

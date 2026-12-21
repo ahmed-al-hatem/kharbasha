@@ -82,7 +82,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] FR-104 · Phase 3 · Calendar, Date Picker, Date Range Picker · Deferred Calendar · Deferred Date Picker · Deferred Date Range Picker
 - [ ] FR-105 · Phase 3 · Button Group, Icon Button
 - [ ] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove) · Deferred File Upload / Dropzone
-- [ ] FR-110 · Phase 3 · Table (basic)
+- [x] FR-110 · Phase 3 · Table (basic)
 - [ ] FR-111 · Phase 3 · Alert
 - [ ] FR-112 · Phase 3 · Progress
 - [ ] FR-113 · Phase 3 · Typography components, Kbd
@@ -165,7 +165,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] P1 · Button Group
 - [ ] P1 · Icon Button
 - Deferred P1 · File Upload / Dropzone (owner deferred missing reference)
-- [ ] P1 · Table
+- [x] P1 · Table
 - [ ] P1 · Alert
 - [ ] P1 · Progress
 - [ ] P1 · Typography
