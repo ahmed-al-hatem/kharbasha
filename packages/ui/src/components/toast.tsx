@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Toast as Primitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "../lib/utils";
+import { useLocale } from "../lib/locale";
 
 const toast = cva(
   "kh-toast grid shrink-0 gap-2 rounded-mini text-start font-text shadow-small",
@@ -32,7 +33,13 @@ export function ToastProvider({
   swipeDirection = "down",
   ...props
 }: ToastProviderProps) {
-  return <Primitive.Provider swipeDirection={swipeDirection} {...props} />;
+  return (
+    <Primitive.Provider
+      label={useLocale().messages.notification}
+      swipeDirection={swipeDirection}
+      {...props}
+    />
+  );
 }
 
 export type ToastProps = ComponentProps<typeof Primitive.Root> &
@@ -65,6 +72,7 @@ export type ToastViewportProps = ComponentProps<typeof Primitive.Viewport>;
 export function ToastViewport({ className, ...props }: ToastViewportProps) {
   return (
     <Primitive.Viewport
+      label={useLocale().messages.notifications}
       {...props}
       className={cn(
         "kh-toast-viewport fixed flex flex-col gap-3 overflow-y-auto p-4",
@@ -90,9 +98,10 @@ const control =
 
 export type ToastCloseProps = ComponentProps<typeof Primitive.Close>;
 export function ToastClose({ className, children, ...props }: ToastCloseProps) {
+  const { messages } = useLocale();
   return (
     <Primitive.Close {...props} className={cn(control, className)}>
-      {children ?? "Close"}
+      {children ?? messages.close}
     </Primitive.Close>
   );
 }
