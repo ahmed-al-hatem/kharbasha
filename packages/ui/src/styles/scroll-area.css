@@ -1,0 +1,5 @@
+@layer components {
+  .kh-scroll [data-radix-scroll-area-viewport]:focus-visible {
+    outline-offset: calc(-1 * var(--focus-offset));
+  }
+}

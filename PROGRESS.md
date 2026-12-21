@@ -185,7 +185,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P1 · Accordion
 - [x] P1 · Collapsible
 - Deferred P1 · Command (owner deferred missing reference)
-- [ ] P1 · Scroll Area
+- [x] P1 · Scroll Area
 - [x] P1 · Aspect Ratio
 - Deferred P1 · Resizable (owner deferred missing reference)
 - Deferred P1 · Field (owner deferred missing reference)

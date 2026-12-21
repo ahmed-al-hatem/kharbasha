@@ -17,6 +17,7 @@
 @import "./accordion.css";
 @import "./collapsible.css";
 @import "./aspect-ratio.css";
+@import "./scroll-area.css";
 @source "../components";
 @source "../lib";
 @layer base {
