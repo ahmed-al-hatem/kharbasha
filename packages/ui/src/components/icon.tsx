@@ -14,12 +14,14 @@ export function Icon({
   className,
   ...props
 }: IconProps) {
+  // CSS variables are invalid in SVG presentation attributes (WebKit logs an
+  // error). The base stylesheet sizes icons through data-kh-icon with zero
+  // specificity, so component rules such as `.kh-button svg` still win.
   return (
     <Glyph
       aria-hidden={props["aria-label"] ? undefined : true}
       color="currentColor"
-      strokeWidth="var(--stroke)"
-      size={`var(--icon-${size})`}
+      data-kh-icon={size}
       className={cn("shrink-0", directional && "rtl:-scale-x-100", className)}
       {...props}
     />
