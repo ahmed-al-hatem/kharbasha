@@ -27,3 +27,9 @@ The owner selected Kharbasha and approved dark derivation, replaceable Arabic fo
 The token package lists computed color pairs and derivations. Adjust the Arabic font properties on the document root and swap the imports in the fonts entry. Components reference the stacks indirectly. Use the primary marker composited on paper for repeatable control fills. The illustrative grid and alpha strokes remain available for decorative use.
 
 P0 controls use the closest paper shape in INVENTORY.md. Avatar sizes are derived from spacing steps 9, 11 and 14. Toast uses the mini shape with steps 3, 4 and 6, capped at dialog width. Loading uses text and aria-busy while Spinner is deferred. Expose variants and sizes on the visible surface of portals. Retain the Radix root for state management and use native form attributes for Input.
+
+## Documentation and release review
+
+- FR-134 is deferred. Compose the shortcut with Dialog and Input. Search titles immediately and fetch a static index of the guides and component Markdown on first open. Enter selects the first match. Keep the guides in MDX and share API Markdown with the plain-text index.
+- FR-153 expands small controls on coarse pointers using the existing minimum target token. The docs header, rail and spacing use multiples of the source scale. The logo and smile are original pen illustrations. The English hero retains its measured line height in RTL. Keep progress counts and code LTR. Switching direction mirrors layout independently of copy language.
+- FR-194 resolves semantic paints for the optional static mode. Retain structural variables for layout and typography. Ship the private CLI via local pack until publication is explicitly requested.

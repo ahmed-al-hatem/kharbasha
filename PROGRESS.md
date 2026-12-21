@@ -107,14 +107,14 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-150 · Phase 3 · Roving tabindex and typeahead in menus and lists.
 - [x] FR-151 · Phase 3 · Label/description/error linked via `aria-describedby` and `aria-invalid`.
 - [x] FR-152 · Phase 3 · Live regions announce toasts and async status.
-- [ ] FR-153 · Phase 3 · Minimum 44×44px touch targets on mobile.
+- [x] FR-153 · Phase 3 · Minimum 44×44px touch targets on mobile.
 - [ ] FR-160 · Phase 3 · Unified `Field` wrapper: label, description, error message, required indicator. · Deferred Field
 - [x] FR-161 · Phase 3 · Integration with React Hook Form (and/or TanStack Form) and schema validation (Zod).
-- [ ] FR-162 · Phase 3 · Custom inputs (Select, Combobox, Switch) support native `name` + hidden inputs for plain `<form>` and Server Actions.
+- [ ] FR-162 · Phase 3 · Custom inputs (Select, Combobox, Switch) support native `name` + hidden inputs for plain `<form>` and Server Actions. · Deferred with Select, Combobox and Switch per owner
 - [x] FR-163 · Phase 3 · Support form reset and default values.
 - [x] FR-170 · Phase 3 · All built-in strings (Close, Next, No results…) are translatable.
 - [x] FR-171 · Phase 3 · Locale-aware date and number formatting (Calendar, Date Picker).
-- [ ] FR-180 · Phase 3 · All components work on mobile, tablet, desktop.
+- [x] FR-180 · Phase 3 · All components work on mobile, tablet, desktop.
 - [x] FR-181 · Phase 3 · Adaptive patterns: Dialog → Drawer on mobile; Sidebar collapses.
 - [x] FR-182 · Phase 3 · Touch & swipe support (Drawer, Carousel).
 - [x] FR-190 · Phase 3 · CLI `init`: sets up tokens, `cn` util, Tailwind config, and config file.
@@ -123,15 +123,15 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-193 · Phase 3 · Automatic resolution of inter-component dependencies (e.g. Combobox → Popover + Command).
 - [x] FR-194 · Phase 3 · Config file (`components.json`): path aliases, style, base color, CSS variables on/off, RTL on/off.
 - [x] FR-195 · Phase 3 · Compatible with Next.js (App Router), Vite, Remix; Tailwind v4.
-- [ ] FR-200 · Phase 4 · Live examples for each component with copy-code button.
-- [ ] FR-201 · Phase 4 · Props table, common recipes, keyboard shortcuts, a11y notes.
-- [ ] FR-202 · Phase 4 · Tokens/colors reference page.
-- [ ] FR-203 · Phase 4 · Docs site itself supports Light/Dark and LTR/RTL toggles.
+- [x] FR-200 · Phase 4 · Live examples for each component with copy-code button.
+- [x] FR-201 · Phase 4 · Props table, common recipes, keyboard shortcuts, a11y notes.
+- [x] FR-202 · Phase 4 · Tokens/colors reference page.
+- [x] FR-203 · Phase 4 · Docs site itself supports Light/Dark and LTR/RTL toggles.
 - [x] FR-210 · Phase 3 · Unit tests for component behavior.
 - [x] FR-211 · Phase 3 · Automated accessibility tests (axe).
 - [x] FR-212 · Phase 3 · Semantic versioning + changelog.
-- [ ] NFR-03 · Tree-shakable, small bundle; avoid unnecessary re-renders.
-- [ ] NFR-04 · Supports the latest two versions of major browsers.
+- [ ] NFR-03 · Tree-shakable, small bundle; avoid unnecessary re-renders. · Deferred profiling and bundle budget, see QA.md
+- [ ] NFR-04 · Supports the latest two versions of major browsers. · Deferred beyond Chromium pending cross-browser runs, see QA.md
 
 ## Separate component commits
 
@@ -197,3 +197,7 @@ All four pnpm commands passed. The suite contains 7 token checks and 34 UI tests
 ## Phase 3 gate
 
 Typecheck, lint, tests and build passed for the three workspace packages. All 18 approved P1 items are present. The registry contains the base, an icon helper and 28 named components. CLI tests cover fixture layouts. No public npm deployment. FR-162's named controls are deferred. OTP and Toggle Group participate in forms. FR-182 covers Drawer only. Full browser coverage is tracked separately.
+
+## Phases 4 and 5
+
+FR-200 through FR-203 are implemented for the 28 approved components. Documentation includes MDX guides, imported previews, generated search, Open Graph, sitemap and llms.txt. See [QA.md](QA.md) for the separate worktree review and contact points for further testing. All four root commands passed with 83 tests. The preview remains on dev pending NFR-03 profiling, NFR-04 browser coverage and clean installation verification. Every unchecked component entry is deferred for missing design by owner decision. No P2 or P3 components are included.
