@@ -28,29 +28,41 @@ export function SidebarRoot({
   ...props
 }: SidebarProps) {
   const [expanded, setExpanded] = useState(defaultOpen ?? true);
+  // Responsive mode: open on wide screens, collapsed below paper-900. Until
+  // the effect below reads the media query, CSS hides the content on narrow
+  // screens so the server render does not flash open and shift the page.
+  const responsive = open === undefined && defaultOpen === undefined;
+  const [pending, setPending] = useState(responsive);
   useEffect(() => {
-    if (open !== undefined || defaultOpen !== undefined || !window.matchMedia)
+    if (!responsive || !window.matchMedia) {
+      setPending(false);
       return;
+    }
     const width = getComputedStyle(document.documentElement)
       .getPropertyValue("--breakpoint-paper-900")
       .trim();
-    if (!width) return;
+    if (!width) {
+      setPending(false);
+      return;
+    }
     const mq = window.matchMedia("(max-width: " + width + ")");
     const sync = () => setExpanded(!mq.matches);
     sync();
+    setPending(false);
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
-  }, [open, defaultOpen]);
+  }, [responsive]);
   return (
     <Primitive.Root
       {...props}
       data-slot="sidebar"
+      data-pending={pending ? "" : undefined}
       open={open ?? expanded}
       onOpenChange={(value) => {
         if (open === undefined) setExpanded(value);
         onOpenChange?.(value);
       }}
-      className={cn(rail({ variant, size }), className)}
+      className={cn(rail({ variant, size }), "group/sidebar", className)}
     />
   );
 }
@@ -75,7 +87,10 @@ export function SidebarContent({
   return (
     <Primitive.Content
       {...props}
-      className={cn("flex flex-col gap-2 px-3 pb-2", className)}
+      className={cn(
+        "flex flex-col gap-2 px-3 pb-2 max-paper-900:group-data-pending/sidebar:hidden",
+        className,
+      )}
     />
   );
 }
