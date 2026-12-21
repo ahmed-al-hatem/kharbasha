@@ -1,0 +1,17 @@
+@layer components {
+  .kh-progress {
+    outline: var(--grid-stroke) solid var(--border);
+  }
+  .kh-progress-fill[data-state="indeterminate"] {
+    background: repeating-linear-gradient(
+      calc(1turn / 4),
+      currentColor 0 var(--space-1),
+      transparent var(--space-1) var(--space-2)
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kh-progress-fill[data-state="loading"] {
+      transition: inline-size var(--duration-fill) var(--ease-paper);
+    }
+  }
+}

@@ -84,7 +84,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove) · Deferred File Upload / Dropzone
 - [x] FR-110 · Phase 3 · Table (basic)
 - [x] FR-111 · Phase 3 · Alert
-- [ ] FR-112 · Phase 3 · Progress
+- [x] FR-112 · Phase 3 · Progress
 - [ ] FR-113 · Phase 3 · Typography components, Kbd
 - [ ] FR-114 · Phase 3 · Empty State · Deferred Empty State
 - [ ] FR-120 · Phase 3 · Alert Dialog · Deferred Alert Dialog
@@ -167,7 +167,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - Deferred P1 · File Upload / Dropzone (owner deferred missing reference)
 - [x] P1 · Table
 - [x] P1 · Alert
-- [ ] P1 · Progress
+- [x] P1 · Progress
 - [ ] P1 · Typography
 - [ ] P1 · Kbd
 - Deferred P1 · Empty State (owner deferred missing reference)
