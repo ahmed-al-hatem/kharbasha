@@ -1,12 +1,12 @@
 @layer components {
-  .kb-card {
+  .kh-card {
     border: var(--stroke) solid var(--border);
   }
-  .kb-card[data-variant="outline"] {
+  .kh-card[data-variant="outline"] {
     border-width: var(--stroke-thin);
     border-color: var(--muted-foreground);
   }
-  .kb-card:is(:any-link, button):is(
+  .kh-card:is(:any-link, button):is(
       :disabled,
       [aria-disabled="true"],
       [aria-busy="true"]
@@ -14,21 +14,21 @@
     cursor: not-allowed;
     border-style: dashed;
   }
-  .kb-card[aria-busy="true"] {
+  .kh-card[aria-busy="true"] {
     cursor: progress;
   }
-  .kb-card[aria-invalid="true"] {
+  .kh-card[aria-invalid="true"] {
     border-color: var(--destructive);
   }
-  .kb-card:is([aria-pressed="true"], [aria-current="page"]) {
+  .kh-card:is([aria-pressed="true"], [aria-current="page"]) {
     background-color: var(--primary);
     color: var(--primary-foreground);
   }
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-    .kb-card:is(:any-link, button) {
+    .kh-card:is(:any-link, button) {
       transition: transform var(--duration-normal) var(--ease-paper);
     }
-    .kb-card:is(:any-link, button):hover:not(
+    .kh-card:is(:any-link, button):hover:not(
         :disabled,
         [aria-disabled="true"],
         [aria-busy="true"]
@@ -37,7 +37,7 @@
         rotate(var(--tilt-hover));
       box-shadow: var(--shadow-card-hover);
     }
-    .kb-card:is(:any-link, button):active:not(
+    .kh-card:is(:any-link, button):active:not(
         :disabled,
         [aria-disabled="true"],
         [aria-busy="true"]

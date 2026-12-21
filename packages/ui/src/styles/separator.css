@@ -1,19 +1,19 @@
 @layer components {
-  .kb-separator-thin {
-    --kb-rule: var(--stroke-thin);
+  .kh-separator-thin {
+    --kh-rule: var(--stroke-thin);
   }
-  .kb-separator-normal {
-    --kb-rule: var(--stroke);
+  .kh-separator-normal {
+    --kh-rule: var(--stroke);
   }
-  .kb-separator-bold {
-    --kb-rule: var(--stroke-bold);
+  .kh-separator-bold {
+    --kh-rule: var(--stroke-bold);
   }
-  .kb-separator[data-orientation="horizontal"] {
+  .kh-separator[data-orientation="horizontal"] {
     inline-size: 100%;
-    border-block-start-width: var(--kb-rule);
+    border-block-start-width: var(--kh-rule);
   }
-  .kb-separator[data-orientation="vertical"] {
+  .kh-separator[data-orientation="vertical"] {
     align-self: stretch;
-    border-inline-start-width: var(--kb-rule);
+    border-inline-start-width: var(--kh-rule);
   }
 }

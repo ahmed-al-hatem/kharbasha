@@ -33,3 +33,12 @@ P0 controls use the closest paper shape in INVENTORY.md. Avatar sizes are derive
 - FR-134 is deferred. Compose the shortcut with Dialog and Input. Search titles immediately and fetch a static index of the guides and component Markdown on first open. Enter selects the first match. Keep the guides in MDX and share API Markdown with the plain-text index.
 - FR-153 expands small controls on coarse pointers using the existing minimum target token. The docs header, rail and spacing use multiples of the source scale. The logo and smile are original pen illustrations. The English hero retains its measured line height in RTL. Keep progress counts and code LTR. Switching direction mirrors layout independently of copy language.
 - FR-194 resolves semantic paints for the optional static mode. Retain structural variables for layout and typography. Ship the private CLI via local pack until publication is explicitly requested.
+
+## Handover review decisions · 21 December 2026
+
+Recorded after the independent review in [REVIEW.md](REVIEW.md). The owner approved the fix plan on 21 December 2026.
+
+13. **P0 before P1 (rule 5).** The approved deferral of 26 absent designs included nine P0 components. The owner approved building them now: Textarea and Label (FR-061), Checkbox, Radio Group and Switch (FR-062), Select (FR-063), Dropdown Menu (FR-068), Skeleton and Spinner (FR-072). They have no direct reference. Each derives its shape from the closest paper control in INVENTORY.md: Input for fields, Card mini corners for panels, the Menubar panel for menus. Every derivation stays token-only.
+14. **Design deviations recorded, not reverted.** The landing heading uses a yellow marker stroke where DESIGN.md has the red marker underline. The task card, pen logo and smile sticker on the landing page are original illustrations by the previous agent. They remain until the owner asks otherwise.
+15. **Shadow direction in RTL.** Offset shadows keep a fixed light source (positive x offset) in both directions. Mirroring is not applied. This is a provisional default and awaits the owner's confirmation.
+16. **One CSS class prefix.** Component classes use `kh-` only. The former `kb-` classes (button, badge, card, input, separator) were renamed.

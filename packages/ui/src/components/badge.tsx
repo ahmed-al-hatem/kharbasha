@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 export const badgeVariants = cva(
-  "kb-badge inline-flex w-fit items-center gap-1 font-text font-semibold rtl:leading-ar",
+  "kh-badge inline-flex w-fit items-center gap-1 font-text font-semibold rtl:leading-ar",
   {
     variants: {
       variant: {
