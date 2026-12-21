@@ -1,0 +1,43 @@
+import { ColorSamples, Scale, TypeSamples } from "./token-table"
+
+
+
+# Foundations
+
+Open a notebook and the hierarchy is already there. Ink carries the words, a swipe of marker draws attention, and the edge of the paper separates one idea from the next.
+
+## Colors
+
+Use a surface with its matching text token. For example, combine `bg-primary` with `text-primary-foreground`. The two swatches show the same role on light and dark paper.
+
+<ColorSamples />
+
+Ratios use WCAG relative luminance. **AA** means at least 4.5∶1 for ordinary text. The palette tab compares each raw color with ink after compositing transparent strokes on paper. A low result there means the color needs a different partner or a purely decorative role.
+
+## Typography
+
+Caveat and Marhey give headings their handwritten shape. Shantell Sans and Noto Sans Arabic keep paragraphs legible. JetBrains Mono distinguishes code from prose.
+
+<TypeSamples />
+
+Change `--font-hand-ar` and `--font-text-ar` on the root to substitute Arabic families. Load their font files and check the vowel marks at every heading size.
+
+<Scale group="type" />
+
+## Spacing
+
+Start with `space-1` and count up in equal steps. The optical values preserve details such as the uneven padding around a keycap. Keep these exceptions local to the recipe that needs them.
+
+<Scale group="space" />
+
+## Shape
+
+Use **paper** for a loose contour and **mini** for a tighter outline. A hard shadow gives an action depth. The pressed shadow moves closer to the paper.
+
+<Scale group="shape" />
+
+## Motion
+
+A button lifts on hover, then settles when pressed. Keep the ink and label readable throughout. For reduced motion, preserve the final state and skip the travel.
+
+<Scale group="motion" />
