@@ -106,13 +106,21 @@ export function MenubarSubContent({
     </Primitive.Portal>
   );
 }
+export function MenubarMenu(props: ComponentProps<typeof Primitive.Menu>) {
+  return <Primitive.Menu {...props} />;
+}
+
+export function MenubarSub(props: ComponentProps<typeof Primitive.Sub>) {
+  return <Primitive.Sub {...props} />;
+}
+
 export const Menubar = Object.assign(MenubarRoot, {
   Root: MenubarRoot,
-  Menu: Primitive.Menu,
+  Menu: MenubarMenu,
   Trigger: MenubarTrigger,
   Content: MenubarContent,
   Item: MenubarItem,
-  Sub: Primitive.Sub,
+  Sub: MenubarSub,
   SubTrigger: MenubarSubTrigger,
   SubContent: MenubarSubContent,
 });
