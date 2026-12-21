@@ -1,0 +1,31 @@
+@layer components {
+  .kh-accordion {
+    --kh-accordion-pad: var(--optical-14);
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-accordion-sm { --kh-accordion-pad: var(--space-2); }
+  .kh-accordion-lg { --kh-accordion-pad: var(--space-5); }
+  .kh-accordion-trigger {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    min-block-size: var(--touch-target);
+    padding-inline: var(--optical-18);
+    padding-block: var(--kh-accordion-pad);
+    text-align: start;
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-mini);
+    cursor: pointer;
+  }
+  .kh-accordion-trigger::after { content: "+" / ""; }
+  .kh-accordion-trigger[data-state="open"]::after { content: "−" / ""; }
+  .kh-accordion-trigger:enabled:is(:hover, :active) {
+    text-decoration: underline wavy;
+  }
+  .kh-accordion-trigger:disabled {
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+}
