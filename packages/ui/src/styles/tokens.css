@@ -15,6 +15,7 @@
 @import "./icon-button.css";
 @import "./button-group.css";
 @import "./accordion.css";
+@import "./collapsible.css";
 @source "../components";
 @source "../lib";
 @layer base {

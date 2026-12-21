@@ -183,7 +183,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] P1 · Navigation Menu
 - [ ] P1 · Sidebar
 - [x] P1 · Accordion
-- [ ] P1 · Collapsible
+- [x] P1 · Collapsible
 - Deferred P1 · Command (owner deferred missing reference)
 - [ ] P1 · Scroll Area
 - [ ] P1 · Aspect Ratio

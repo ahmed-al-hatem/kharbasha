@@ -1,0 +1,31 @@
+@layer components {
+  .kh-collapsible {
+    --kh-collapsible-pad: var(--optical-14);
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-collapsible-sm { --kh-collapsible-pad: var(--space-2); }
+  .kh-collapsible-lg { --kh-collapsible-pad: var(--space-5); }
+  .kh-collapsible-trigger {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    min-block-size: var(--touch-target);
+    padding-inline: var(--optical-18);
+    padding-block: var(--kh-collapsible-pad);
+    text-align: start;
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-mini);
+    cursor: pointer;
+  }
+  .kh-collapsible-trigger::after { content: "+" / ""; }
+  .kh-collapsible-trigger[data-state="open"]::after { content: "−" / ""; }
+  .kh-collapsible-trigger:enabled:is(:hover, :active) {
+    text-decoration: underline wavy;
+  }
+  .kh-collapsible-trigger:disabled {
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+}
