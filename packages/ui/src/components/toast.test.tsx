@@ -34,6 +34,9 @@ it("announces a polite status and supports F8, Tab and Enter", async () => {
     "aria-live",
     "polite",
   );
+  await waitFor(() =>
+    expect(screen.getByRole("status")).toHaveTextContent("Saved"),
+  );
   expect(
     (await axe(container, { rules: { "color-contrast": { enabled: false } } }))
       .violations,
