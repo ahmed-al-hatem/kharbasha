@@ -10,14 +10,26 @@
 
 ## 1. النشر على npm (الحزمة `kharbasha` فقط)
 `@kharbasha/ui` و`@kharbasha/tokens` حزم داخلية: يصل كودها للمستخدم عبر الـregistry المضمّن في الـCLI، فتبقى `private`.
-- [ ] حجز الاسم: `kharbasha` غير مستخدم على npm حتى الآن (الرد 404).
-- [ ] حساب npm مع تفعيل 2FA. ويُفضَّل النشر من GitHub Actions مع npm provenance بدل النشر اليدوي.
-- [ ] في `packages/cli/package.json`: حذف `"private": true`، وإضافة `"publishConfig": { "access": "public", "provenance": true }`.
-- [ ] تحديث `packages/cli/README.md` ليستخدم `npx kharbasha@latest init` بدل tarball المحلي.
-- [ ] تحديث نصوص الموقع: "Private preview · Install the local CLI first" في `apps/docs/app/page.tsx` والدليل.
-- [ ] `pnpm --filter kharbasha build && (cd packages/cli && npm publish --dry-run)`، ثم مراجعة قائمة الملفات (المتوقع: 4 ملفات + 39 مدخلاً، بحجم ~38 KB).
-- [ ] النشر بوسم `0.1.0`، ثم وسم Git `v0.1.0`، ثم GitHub Release بمحتوى `CHANGELOG.md`.
-- [ ] اختبار بعد النشر: `npx kharbasha@0.1.0 init` في مشروع Next.js ومشروع Vite جديدين.
+
+### مُجهَّز (فرع `chore/npm-release`، PR مسودة إلى `dev`)
+- [x] `packages/cli/package.json`: حُذف `private`، وأُضيف `publishConfig` = `{ "access": "public", "provenance": true }`. مع provenance، النشر لا يعمل إلا من GitHub Actions.
+- [x] `.github/workflows/release.yml`: ينشر **فقط** عند دفع وسم `v*.*.*`. يتحقق أن الوسم يطابق إصدار الحزمة، ويشغّل typecheck وlint وtest، ثم `npm publish --provenance --access public`. يعمل داخل بيئة GitHub اسمها `npm`.
+- [x] `.github/workflows/ci.yml`: الفحوصات الأربعة على كل push وPR إلى `dev` و`main`.
+- [x] تحويل README وREADME الـCLI والدليل والموقع إلى `npx kharbasha@latest`.
+- [x] `npm publish --dry-run`: الحزمة `kharbasha@0.1.0`، بحجم 38.2 KB و44 ملفاً، ووصول عام. وactionlint بلا ملاحظات.
+- [x] محاكاة `npx --package=<tgz> kharbasha init --rtl` ثم `add checkbox select` في مشروع فارغ: تعمل.
+
+### خطوات المالك (مرة واحدة، على npmjs.com وGitHub)
+- [ ] حساب npm مع **2FA** مفعّل.
+- [ ] إنشاء **Environment** باسم `npm` في GitHub (Settings ← Environments)، ويُفضَّل إضافة نفسك كـ"Required reviewer" ليتطلب كل نشر موافقتك.
+- [ ] النشر الأول: أنشئ في npm **Granular Access Token** بصلاحية Read and write، مقيّداً بأقصر مدة. احفظه كـsecret اسمه `NPM_TOKEN` في بيئة `npm` فقط. **لا تكتبه في المحادثة أو في أي ملف.**
+- [ ] بعد النشر الأول: فعّل **Trusted Publishing** في إعدادات الحزمة على npmjs.com (GitHub Actions، المستودع `ahmed-al-hatem/kharbasha`، الملف `release.yml`، البيئة `npm`)، ثم احذف الـtoken والـsecret.
+
+### تسلسل الإصدار (بموافقتك عند كل خطوة)
+1. دمج PR `chore/npm-release` في `dev`، والتحقق من نجاح CI.
+2. تحديث تاريخ الإصدار في `CHANGELOG.md`، ثم وسم `v0.1.0` على `dev` ودفعه. هذا يشغّل `release.yml` وينشر.
+3. التحقق: `npx kharbasha@0.1.0 init` في مشروعين جديدين، وصفحة الحزمة على npm تُظهر provenance.
+4. دمج `dev` في `main` ليحدّث الموقع نصوصه إلى `npx kharbasha@latest`، ثم GitHub Release بمحتوى `CHANGELOG.md`.
 
 ## 2. الدومين
 - [x] `sitemap.xml` (41 رابطاً) و`llms.txt` وصورة Open Graph تستخدم `https://kharbasha.ahmadhatem.dev`. كل الصفحات ترجع 200، و0 أخطاء console.

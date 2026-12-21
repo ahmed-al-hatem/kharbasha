@@ -1,13 +1,15 @@
 # Kharbasha CLI
 
-Use a React 19 TypeScript project with a Tailwind v4 build pipeline and Node 22.12 or newer. The package is private. From the repository root run `pnpm --filter kharbasha build`. Then switch to the consumer project and use the path to that checkout.
+Copy hand-drawn, accessible React components into your project as source you own. Docs: [kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev).
+
+Use a React 19 TypeScript project with a Tailwind v4 build pipeline and Node 22.12 or newer.
 
 ```sh
-node /path/to/kharbasha/packages/cli/bin.mjs init --rtl
-node /path/to/kharbasha/packages/cli/bin.mjs add button dialog
+npx kharbasha@latest init --rtl
+npx kharbasha@latest add button dialog
 ```
 
-Alternatively, pack the built CLI locally, install the tarball in the consumer and run `npx kharbasha init` and `npx kharbasha add button`. No hosted registry is needed.
+The component registry ships inside this package, so no hosted registry or network call is needed beyond installing npm dependencies.
 
 The installer selects pnpm or Yarn by lockfile and otherwise uses npm. Add `--no-install` to print missing packages instead. It preserves existing project dependencies and component edits. Review conflicting local files when the installer reports them.
 

@@ -6,7 +6,7 @@ Like [shadcn/ui](https://ui.shadcn.com), Kharbasha is **not a dependency**. A sm
 
 ![Kharbasha landing page in light mode](.github/readme/home-light.png)
 
-> **Status: private preview, version 0.1.0.** The CLI is not published on npm yet. Install it from a local tarball (see [Install](#install)). Docs: **[kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev)**.
+> **Version 0.1.0.** [![npm](https://img.shields.io/npm/v/kharbasha)](https://www.npmjs.com/package/kharbasha) Docs: **[kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev)**.
 
 ## The name
 
@@ -29,21 +29,14 @@ Like [shadcn/ui](https://ui.shadcn.com), Kharbasha is **not a dependency**. A sm
 
 Requirements: React 19, TypeScript, Tailwind CSS v4 and Node 22.12 or newer. Tested with Next.js 16 (App Router) and Vite 8.
 
-Until the package is on npm, build the CLI tarball from this repository:
+In your project:
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm --filter kharbasha build
-(cd packages/cli && pnpm pack)   # → packages/cli/kharbasha-0.1.0.tgz
+npx kharbasha@latest init            # add --rtl for a right-to-left app
+npx kharbasha@latest add button dialog select
 ```
 
-Then, in your project:
-
-```sh
-npm install -D /path/to/kharbasha-0.1.0.tgz
-npx kharbasha init            # add --rtl for a right-to-left app
-npx kharbasha add button dialog select
-```
+To pin the CLI version, install it with `npm install -D kharbasha` and run `npx kharbasha`.
 
 `init` writes `components.json`, the tokens, the base stylesheet, the providers and the `cn` helper. `add` copies components and the components they depend on (for example, Button brings Spinner), and installs their npm dependencies. Then:
 

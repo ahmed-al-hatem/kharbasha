@@ -1,6 +1,5 @@
 {
   "name": "kharbasha",
-  "private": true,
   "version": "0.1.0",
   "keywords": [
     "react",
@@ -44,5 +43,9 @@
     "test": "node --test cli.test.mjs",
     "lint": "eslint *.mjs",
     "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

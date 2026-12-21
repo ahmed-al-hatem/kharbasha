@@ -1,0 +1,59 @@
+name: Release
+
+# Publishes the kharbasha CLI to npm when a version tag such as v0.1.0 is
+# pushed. Nothing else triggers a publish.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  id-token: write # npm provenance and trusted publishing (OIDC)
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tag must match the CLI version
+        run: |
+          version=$(node -p "require('./packages/cli/package.json').version")
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match packages/cli version ${version}"
+            exit 1
+          fi
+
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm --filter kharbasha build
+
+      - name: List package contents
+        working-directory: packages/cli
+        run: npm pack --dry-run
+
+      - name: Publish to npm
+        working-directory: packages/cli
+        # Uses trusted publishing (OIDC) when it is configured on npmjs.com.
+        # Otherwise it falls back to the NPM_TOKEN secret of the "npm" environment.
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
