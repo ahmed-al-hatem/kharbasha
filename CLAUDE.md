@@ -8,7 +8,7 @@
 - "خربشة" كلمة شامية للرسم العفوي بخط اليد (scribble)، وهي هوية التصميم.
 - المستودع `ahmed-al-hatem/kharbasha` (Private). العمل على `dev`.
 
-## هوية التصميم (المرجع التفصيلي: `DESIGN.md`)
+## هوية التصميم (المرجع التفصيلي: `reference/DESIGN.md` في المستودع الخاص `ahmed-al-hatem/kharbasha-handoff-archive`، والمرجع الأصلي هو TwinDesk لـInukaAsith، مذكور في قسم Credits)
 دفتر مدرسة مربّعات: ورق كريمي بشبكة خفيفة، خطوط يدوية للعناوين، حدود مرسومة غير مستقيمة تماماً،
 ظلال صلبة مزاحة (offset hard shadows)، تظليل ماركر خلف الكلمات المهمة وخط ماركر أحمر تحت العناوين،
 شرائط تشبه الشريط اللاصق، وbadges بألوان باستيل.
@@ -49,7 +49,7 @@ React Hook Form + Zod · Vitest + Testing Library + vitest-axe · Next.js App Ro
 - `packages/tokens` توليد `tokens.css`/`tokens.json` · `packages/ui` المكوّنات (`src/components`) ·
   `packages/cli` الـCLI (`bin.mjs`, `install.mjs`, `generate.mjs`) · `apps/docs` موقع Next.js ·
   `registry/` سجل JSON مولَّد · `docs/` و`examples/` محتوى صفحات المكوّنات · `.github/readme/` صور README.
-- ملفات الحالة: `PROGRESS.md` · `DECISIONS.md` · `QA.md` · `GAPS.md` · `CHANGELOG.md`.
+- ملفات الحالة: `PROGRESS.md` · `DECISIONS.md` · `QA.md` · `CHANGELOG.md` · `RELEASE.md`.
 
 ## الأوامر (من الجذر، pnpm 11.25.0، Node ≥ 22.12)
 ```sh

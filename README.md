@@ -62,7 +62,13 @@ pnpm --filter @kharbasha/docs dev   # http://localhost:3000
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 
-Project records: [DESIGN.md](DESIGN.md) (visual reference), [ui-kit-requirements.md](ui-kit-requirements.md) (FR list), [DECISIONS.md](DECISIONS.md), [PROGRESS.md](PROGRESS.md), [QA.md](QA.md) (browser, size, Lighthouse and install results) and [CHANGELOG.md](CHANGELOG.md).
+Project records: [ui-kit-requirements.md](ui-kit-requirements.md) (FR list), [DECISIONS.md](DECISIONS.md), [PROGRESS.md](PROGRESS.md), [QA.md](QA.md) (browser, size, Lighthouse and install results) and [CHANGELOG.md](CHANGELOG.md).
+
+## Credits
+
+Kharbasha's visual language (the squared-paper palette, ink and pencil colors, marker highlights, hand-drawn radii and offset shadows, and the Caveat and Shantell Sans pairing) is based on the landing page of [TwinDesk](https://github.com/InukaAsith/TwinDesk) by [InukaAsith](https://github.com/InukaAsith). Thank you for the inspiration. Kharbasha's components, tokens pipeline, dark theme, RTL support and CLI are its own work.
+
+Built on [Radix UI](https://www.radix-ui.com), [Tailwind CSS](https://tailwindcss.com), [class-variance-authority](https://cva.style) and [Lucide](https://lucide.dev); the copy-in model follows [shadcn/ui](https://ui.shadcn.com). Fonts: Caveat, Shantell Sans, JetBrains Mono, Marhey and Noto Sans Arabic.
 
 ## License
 
