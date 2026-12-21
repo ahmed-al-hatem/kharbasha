@@ -10,6 +10,7 @@
 @import "./tabs.css";
 @import "./toast.css";
 @import "./table.css";
+@import "./alert.css";
 @source "../components";
 @source "../lib";
 @layer base {

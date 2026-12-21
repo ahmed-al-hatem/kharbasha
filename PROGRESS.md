@@ -83,7 +83,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] FR-105 · Phase 3 · Button Group, Icon Button
 - [ ] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove) · Deferred File Upload / Dropzone
 - [x] FR-110 · Phase 3 · Table (basic)
-- [ ] FR-111 · Phase 3 · Alert
+- [x] FR-111 · Phase 3 · Alert
 - [ ] FR-112 · Phase 3 · Progress
 - [ ] FR-113 · Phase 3 · Typography components, Kbd
 - [ ] FR-114 · Phase 3 · Empty State · Deferred Empty State
@@ -166,7 +166,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] P1 · Icon Button
 - Deferred P1 · File Upload / Dropzone (owner deferred missing reference)
 - [x] P1 · Table
-- [ ] P1 · Alert
+- [x] P1 · Alert
 - [ ] P1 · Progress
 - [ ] P1 · Typography
 - [ ] P1 · Kbd
