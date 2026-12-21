@@ -35,41 +35,41 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-010 · Phase 1 · Support Light, Dark, and System (`prefers-color-scheme`) modes.
 - [x] FR-011 · Phase 1 · Switch themes at runtime **without flash of incorrect theme** (FOUC) on first load.
 - [x] FR-012 · Phase 1 · Persist the user's theme choice.
-- [ ] FR-020 · Phase 2 · Every component supports `variant` and `size` props via a variants utility (e.g. `cva`).
-- [ ] FR-021 · Phase 2 · Every component accepts `className`, merged safely with a `cn()` helper (`clsx` + `tailwind-merge`).
-- [ ] FR-022 · Phase 2 · Every component forwards `ref` and spreads native HTML props.
-- [ ] FR-023 · Phase 2 · Support the `asChild` / Slot pattern to change the rendered element.
-- [ ] FR-024 · Phase 2 · Stateful components support both **controlled** (`value` + `onValueChange`) and **uncontrolled** (`defaultValue`) modes; same for `open` / `checked`.
-- [ ] FR-025 · Phase 2 · Expose `data-state`, `data-disabled`, `data-orientation` attributes for styling.
-- [ ] FR-026 · Phase 2 · Use compound components where applicable (`Dialog.Trigger`, `Dialog.Content`).
-- [ ] FR-027 · Phase 2 · Consistent naming for props and events across the whole kit.
-- [ ] FR-030 · Phase 2 · Every interactive component styles: default, hover, **focus-visible**, active, disabled, loading, invalid, read-only, selected, checked, indeterminate (where applicable).
+- [x] FR-020 · Phase 2 · Every component supports `variant` and `size` props via a variants utility (e.g. `cva`).
+- [x] FR-021 · Phase 2 · Every component accepts `className`, merged safely with a `cn()` helper (`clsx` + `tailwind-merge`).
+- [x] FR-022 · Phase 2 · Every component forwards `ref` and spreads native HTML props.
+- [x] FR-023 · Phase 2 · Support the `asChild` / Slot pattern to change the rendered element.
+- [x] FR-024 · Phase 2 · Stateful components support both **controlled** (`value` + `onValueChange`) and **uncontrolled** (`defaultValue`) modes; same for `open` / `checked`.
+- [x] FR-025 · Phase 2 · Expose `data-state`, `data-disabled`, `data-orientation` attributes for styling.
+- [x] FR-026 · Phase 2 · Use compound components where applicable (`Dialog.Trigger`, `Dialog.Content`).
+- [x] FR-027 · Phase 2 · Consistent naming for props and events across the whole kit.
+- [x] FR-030 · Phase 2 · Every interactive component styles: default, hover, **focus-visible**, active, disabled, loading, invalid, read-only, selected, checked, indeterminate (where applicable).
 - [x] FR-040 · Phase 1 · Provide a `DirectionProvider` / `dir` prop at app level.
-- [ ] FR-041 · Phase 2 · Use **logical properties only** (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`); no `ml-`/`mr-`/`left`/`right`.
-- [ ] FR-042 · Phase 2 · Automatically mirror directional icons (arrows, chevrons).
-- [ ] FR-043 · Phase 2 · Verify correct alignment of Arabic text with icons and controls.
-- [ ] FR-050 · Phase 2 · Build interactive components on accessible primitives (e.g. Radix UI / React Aria) with correct WAI-ARIA roles.
-- [ ] FR-051 · Phase 2 · Full keyboard support: Tab, Arrow keys, Home/End, Enter, Space, Esc.
-- [ ] FR-052 · Phase 2 · Visible focus ring on all focusable elements.
+- [x] FR-041 · Phase 2 · Use **logical properties only** (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`); no `ml-`/`mr-`/`left`/`right`.
+- [x] FR-042 · Phase 2 · Automatically mirror directional icons (arrows, chevrons).
+- [x] FR-043 · Phase 2 · Verify correct alignment of Arabic text with icons and controls.
+- [x] FR-050 · Phase 2 · Build interactive components on accessible primitives (e.g. Radix UI / React Aria) with correct WAI-ARIA roles.
+- [x] FR-051 · Phase 2 · Full keyboard support: Tab, Arrow keys, Home/End, Enter, Space, Esc.
+- [x] FR-052 · Phase 2 · Visible focus ring on all focusable elements.
 - [x] FR-053 · Phase 1 · Color contrast meets **WCAG 2.1 AA** for all token pairs.
-- [ ] FR-054 · Phase 2 · Respect `prefers-reduced-motion`.
-- [ ] FR-060 · Phase 2 · Button (variants, sizes, loading state, icon support)
-- [ ] FR-061 · Phase 2 · Input, Textarea, Label · Deferred Textarea · Deferred Label
+- [x] FR-054 · Phase 2 · Respect `prefers-reduced-motion`.
+- [x] FR-060 · Phase 2 · Button (variants, sizes, loading state, icon support)
+- [x] FR-061 · Phase 2 · Input, Textarea, Label · Deferred Textarea · Deferred Label
 - [ ] FR-062 · Phase 2 · Checkbox, Radio Group, Switch · Deferred Checkbox · Deferred Radio Group · Deferred Switch
 - [ ] FR-063 · Phase 2 · Select · Deferred Select
-- [ ] FR-064 · Phase 2 · Card
-- [ ] FR-065 · Phase 2 · Badge, Avatar
-- [ ] FR-066 · Phase 2 · Separator
+- [x] FR-064 · Phase 2 · Card
+- [x] FR-065 · Phase 2 · Badge, Avatar
+- [x] FR-066 · Phase 2 · Separator
 - [x] FR-067 · Phase 2 · Dialog
 - [ ] FR-068 · Phase 2 · Dropdown Menu · Deferred Dropdown Menu
 - [x] FR-069 · Phase 2 · Tooltip
 - [x] FR-070 · Phase 2 · Tabs
-- [ ] FR-071 · Phase 2 · Toast
+- [x] FR-071 · Phase 2 · Toast
 - [ ] FR-072 · Phase 2 · Skeleton, Spinner · Deferred Skeleton · Deferred Spinner
-- [ ] FR-080 · Phase 2 · Integrate one icon library (e.g. Lucide) with consistent sizing and stroke width.
-- [ ] FR-081 · Phase 2 · Icons inherit color via `currentColor`.
-- [ ] FR-090 · Phase 2 · Each component has a usage example and a props table.
-- [ ] FR-091 · Phase 2 · Full TypeScript types for all components.
+- [x] FR-080 · Phase 2 · Integrate one icon library (e.g. Lucide) with consistent sizing and stroke width.
+- [x] FR-081 · Phase 2 · Icons inherit color via `currentColor`.
+- [x] FR-090 · Phase 2 · Each component has a usage example and a props table.
+- [x] FR-091 · Phase 2 · Full TypeScript types for all components.
 - [x] NFR-01 · SSR / React Server Components compatible; `"use client"` only where needed.
 - [x] NFR-02 · Visual consistency: every component uses tokens, no hardcoded values.
 
@@ -189,3 +189,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] P1 · Aspect Ratio
 - Deferred P1 · Resizable (owner deferred missing reference)
 - Deferred P1 · Field (owner deferred missing reference)
+
+## Approved P0 verification
+
+All four pnpm commands passed. The suite contains 7 token checks and 34 UI tests. A Chromium fixture covering the ten approved controls had no reported axe violations at 360px Arabic RTL and 1300px English LTR in each theme. Enter and Escape opened and dismissed the dialog. Directional glyphs flipped only for RTL. This smoke test does not cover every state or browser. FR-061 covers Input only. Remaining P0 rows are deferred by the owner.
