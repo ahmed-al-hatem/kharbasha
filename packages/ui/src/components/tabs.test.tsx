@@ -41,3 +41,16 @@ it("waits for controlled selection in manual activation mode", async () => {
   expect(onValueChange).toHaveBeenCalledWith("third")
   expect(screen.getByRole("tabpanel")).toHaveTextContent("Start")
 })
+
+it("jumps to the last enabled tab with End and activates it automatically", async () => {
+  const user = userEvent.setup()
+  const onValueChange = vi.fn()
+  render(<Example defaultValue="first" onValueChange={onValueChange} />)
+  await user.tab()
+  await user.keyboard("{End}")
+  await waitFor(() => expect(screen.getByRole("tab", { name: "Three" })).toHaveFocus())
+  expect(onValueChange).toHaveBeenCalledWith("third")
+  expect(screen.getByRole("tab", { name: "Three" })).toHaveAttribute("aria-selected", "true")
+  await user.tab()
+  expect(screen.getByRole("tabpanel")).toHaveFocus()
+})

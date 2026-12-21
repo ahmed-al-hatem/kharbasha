@@ -36,3 +36,35 @@ it("requests controlled opening without changing its own value", async () => {
   expect(onOpenChange).toHaveBeenCalledWith(true)
   expect(screen.getByRole("button")).toHaveAttribute("data-state", "closed")
 })
+
+it("traps Tab and Shift+Tab inside the open dialog and closes from the overlay", async () => {
+  const user = userEvent.setup()
+  const onOpenChange = vi.fn()
+  render(<>
+    <button>Outside</button>
+    <Dialog defaultOpen onOpenChange={onOpenChange}>
+      <Dialog.Content>
+        <Dialog.Title>Rename page</Dialog.Title>
+        <Dialog.Description>Pick a new title</Dialog.Description>
+        <input aria-label="Title" />
+        <Dialog.Close>Cancel</Dialog.Close>
+      </Dialog.Content>
+    </Dialog>
+  </>)
+  const field = screen.getByRole("textbox", { name: "Title" })
+  const cancel = screen.getByRole("button", { name: "Cancel" })
+  await waitFor(() => expect(field).toHaveFocus())
+  await user.tab()
+  expect(cancel).toHaveFocus()
+  await user.tab()
+  // Focus wraps inside the dialog and never reaches the page behind it.
+  expect(screen.getByRole("button", { name: "Outside", hidden: true })).not.toHaveFocus()
+  expect(screen.getByRole("dialog").contains(document.activeElement)).toBe(true)
+  await user.tab({ shift: true })
+  expect(screen.getByRole("dialog").contains(document.activeElement)).toBe(true)
+  const overlay = document.querySelector(".kh-dialog-overlay")
+  expect(overlay).not.toBeNull()
+  await user.pointer({ keys: "[MouseLeft]", target: overlay! })
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+  expect(onOpenChange).toHaveBeenCalledWith(false)
+})
