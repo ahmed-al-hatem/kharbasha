@@ -23,7 +23,7 @@
 | الوضع الداكن | مشتق من ألوان الورق والحبر، مع فحص التباين |
 | التباين | درجات دلالية متوافقة مع WCAG AA |
 | عناصر موقع التوثيق الإضافية | تُبنى داخل الـkit نفسه |
-| GitHub | Private حتى اكتمال المشروع |
+| GitHub | **عام** منذ 2026-12-21 (كان Private حتى الإصدار) |
 | `main` | لا يُدمج فيه شيء قبل التحقق النهائي وموافقة المالك |
 | الترخيص | MIT |
 
@@ -81,7 +81,7 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - `handoff/` نُقل إلى `ahmed-al-hatem/kharbasha-handoff-archive` (خاص)، وحُذف من هنا (2026-12-21) دون إعادة كتابة التاريخ، فما زال في الـcommit `f4dfbb6`.
 - **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`. أي إصدار لاحق: رفع `version` في `packages/cli/package.json` وتحديث CHANGELOG، ثم وسم `vX.Y.Z` بموافقة المالك.
 - **هذه الجلسة لا تستطيع إنشاء الوسوم** (403 عبر Git والـAPI)، فالمالك هو من ينشئ الوسم.
-- معلّق: جعل المستودع عاماً.
+- المستودع عام. معلّق عند المالك: حماية `main`، وPrivate vulnerability reporting.
 - تحسين صغير لاحق: روابط preload للخطوط تتكرر مرتين في `<head>` (React يرفعها)، وهذا غير ضار.
 - الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 

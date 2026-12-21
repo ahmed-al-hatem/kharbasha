@@ -40,6 +40,8 @@
 - [ ] اختياري: تحويل `kharbasha-docs.vercel.app` إلى الدومين الرئيسي.
 
 ## 3. جعل المستودع عاماً
+- [x] **المستودع عام** (2026-12-21، قرار المالك). ترخيص TwinDesk هو GPL-3.0، والمطابق فقط 20 تعريف لون. التفاصيل في DECISIONS بند 20.
+- [ ] **المالك:** حماية `main` بـruleset (حالياً غير محمي)، وتفعيل Private vulnerability reporting (حالياً معطّل، و`SECURITY.md` يحيل إليه)، وإضافة topics للمستودع.
 - [x] **مجلد `handoff/`** نُقل إلى المستودع الخاص [`ahmed-al-hatem/kharbasha-handoff-archive`](https://github.com/ahmed-al-hatem/kharbasha-handoff-archive) (تحققت من مطابقة الـ29 ملفاً بـSHA-256)، ثم حُذف من هنا (2026-12-21). لم يُعَد كتابة التاريخ، فالمحتوى ما زال في الـcommit `f4dfbb6`، وهو بلا أسرار حسب فحص gitleaks.
 - [x] الملفات المرجعية الخمسة (`DESIGN.md` و`INVENTORY.md` و`EVIDENCE.md` و`GAPS.md` و`CONTRAST.md`) تحلّل موقع TwinDesk. نُقلت إلى `reference/` في الأرشيف الخاص (2026-12-21)، وأُضيف قسم Credits في README. **المالك:** يتحقق من ترخيص TwinDesk قبل جعل المستودع عاماً.
 - [ ] إعادة فحص الأسرار مباشرة قبل التحويل: `gitleaks git --log-opts="--all"`. آخر نتيجة: 0.
