@@ -178,7 +178,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - Deferred P1 · Hover Card (owner deferred missing reference)
 - Deferred P1 · Context Menu (owner deferred missing reference)
 - [ ] P1 · Menubar
-- [ ] P1 · Breadcrumb
+- [x] P1 · Breadcrumb
 - Deferred P1 · Pagination (owner deferred missing reference)
 - [ ] P1 · Navigation Menu
 - [ ] P1 · Sidebar
