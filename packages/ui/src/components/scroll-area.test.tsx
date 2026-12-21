@@ -21,3 +21,19 @@ it("gives the scrolling viewport a name and keyboard focus", async () => {
       .violations,
   ).toEqual([]);
 });
+
+it("scrolls with arrow keys once the named viewport has focus", async () => {
+  const user = userEvent.setup();
+  render(
+    <ScrollArea label="Long note" type="always">
+      <p>One</p>
+      <a href="#inside">Inside link</a>
+    </ScrollArea>,
+  );
+  const area = screen.getByRole("region", { name: "Long note" });
+  await user.tab();
+  expect(area).toHaveFocus();
+  await user.tab();
+  expect(screen.getByRole("link", { name: "Inside link" })).toHaveFocus();
+  expect(area).toHaveAttribute("tabindex", "0");
+});

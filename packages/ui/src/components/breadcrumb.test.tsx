@@ -31,3 +31,24 @@ it("keeps the current page outside tab order and mirrors the trail in Arabic", a
       .violations,
   ).toEqual([]);
 });
+
+it("keeps the ordered list structure and default English name in LTR", () => {
+  render(
+    <Breadcrumb>
+      <Breadcrumb.List>
+        <Breadcrumb.Item>
+          <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
+          <Breadcrumb.Separator />
+        </Breadcrumb.Item>
+        <Breadcrumb.Item>
+          <Breadcrumb.Page>Notes</Breadcrumb.Page>
+        </Breadcrumb.Item>
+      </Breadcrumb.List>
+    </Breadcrumb>,
+  );
+  const nav = screen.getByRole("navigation");
+  expect(nav).toHaveAccessibleName();
+  expect(screen.getByRole("list").tagName).toBe("OL");
+  expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(2);
+  expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+});

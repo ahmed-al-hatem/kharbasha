@@ -45,3 +45,40 @@ it("supports roving focus, typeahead, disabled items and Escape", async () => {
       .violations,
   ).toEqual([]);
 });
+
+it("opens submenus toward the inline end and moves between menus while open", async () => {
+  const user = userEvent.setup();
+  render(
+    <Menubar aria-label="Application">
+      <Menubar.Menu>
+        <Menubar.Trigger>File</Menubar.Trigger>
+        <Menubar.Content>
+          <Menubar.Sub>
+            <Menubar.SubTrigger>Export</Menubar.SubTrigger>
+            <Menubar.SubContent>
+              <Menubar.Item>PDF</Menubar.Item>
+            </Menubar.SubContent>
+          </Menubar.Sub>
+        </Menubar.Content>
+      </Menubar.Menu>
+      <Menubar.Menu>
+        <Menubar.Trigger>View</Menubar.Trigger>
+        <Menubar.Content>
+          <Menubar.Item>Grid</Menubar.Item>
+        </Menubar.Content>
+      </Menubar.Menu>
+    </Menubar>,
+  );
+  await user.tab();
+  await user.keyboard("{ArrowDown}");
+  await waitFor(() => expect(screen.getByText("Export")).toHaveFocus());
+  await user.keyboard("{ArrowRight}");
+  await waitFor(() => expect(screen.getByText("PDF")).toHaveFocus());
+  await user.keyboard("{ArrowLeft}");
+  await waitFor(() => expect(screen.getByText("Export")).toHaveFocus());
+  await user.keyboard("{ArrowRight}");
+  await waitFor(() => expect(screen.getByText("PDF")).toHaveFocus());
+  // From an item without a submenu, the inline-end arrow moves to the next menu.
+  await user.keyboard("{ArrowRight}");
+  await waitFor(() => expect(screen.getByText("View")).toHaveAttribute("data-state", "open"));
+});

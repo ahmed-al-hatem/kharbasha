@@ -19,3 +19,15 @@ it("applies the notebook frame ratio and allows focusable content", async () => 
   expect(ref.current?.parentElement?.style.paddingBottom).toBe("100%");
   expect(ref.current).toHaveClass("kh-frame-contain");
 });
+
+it("accepts custom ratios and cover fit for media", () => {
+  const ref = createRef<HTMLDivElement>();
+  render(
+    <AspectRatio ref={ref} ratio={16 / 9} fit="cover">
+      <img src="data:," alt="Notebook" />
+    </AspectRatio>,
+  );
+  expect(ref.current?.parentElement?.style.paddingBottom).toBe("56.25%");
+  expect(ref.current).toHaveClass("kh-frame-cover");
+  expect(screen.getByRole("img", { name: "Notebook" })).toBeInTheDocument();
+});
