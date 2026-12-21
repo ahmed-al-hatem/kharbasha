@@ -144,7 +144,10 @@ export default function Home() {
                   <Button
                     size="sm"
                     variant="secondary"
-                    onClick={() => save("")}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      save("");
+                    }}
                   >
                     <Icon icon={Undo2} directional />
                     Undo
@@ -159,7 +162,7 @@ export default function Home() {
                     maxLength={45}
                     placeholder="Build a prototype"
                   />
-                  <Button type="submit">
+                  <Button key="add-task" type="submit">
                     <Icon icon={Plus} />
                     Add
                   </Button>
