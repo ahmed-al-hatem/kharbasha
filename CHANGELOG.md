@@ -4,7 +4,7 @@ All notable changes to Kharbasha are recorded here. The project follows [Semanti
 
 ## 0.1.0 · 2026-12-21
 
-First public version of the `kharbasha` CLI on npm, published from GitHub Actions with provenance.
+First public version of the [`kharbasha`](https://www.npmjs.com/package/kharbasha) CLI on npm, published from GitHub Actions with provenance.
 
 ### Components
 

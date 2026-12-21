@@ -25,11 +25,15 @@
 - [ ] النشر الأول: أنشئ في npm **Granular Access Token** بصلاحية Read and write، مقيّداً بأقصر مدة. احفظه كـsecret اسمه `NPM_TOKEN` في بيئة `npm` فقط. **لا تكتبه في المحادثة أو في أي ملف.**
 - [ ] بعد النشر الأول: فعّل **Trusted Publishing** في إعدادات الحزمة على npmjs.com (GitHub Actions، المستودع `ahmed-al-hatem/kharbasha`، الملف `release.yml`، البيئة `npm`)، ثم احذف الـtoken والـsecret.
 
-### تسلسل الإصدار (بموافقتك عند كل خطوة)
-1. دمج PR `chore/npm-release` في `dev`، والتحقق من نجاح CI.
-2. تحديث تاريخ الإصدار في `CHANGELOG.md`، ثم وسم `v0.1.0` على `dev` ودفعه. هذا يشغّل `release.yml` وينشر.
-3. التحقق: `npx kharbasha@0.1.0 init` في مشروعين جديدين، وصفحة الحزمة على npm تُظهر provenance.
-4. دمج `dev` في `main` ليحدّث الموقع نصوصه إلى `npx kharbasha@latest`، ثم GitHub Release بمحتوى `CHANGELOG.md`.
+### تسلسل الإصدار
+- [x] PR #4 دُمج في `dev`، وCI نجح على `f71e60c`.
+- [x] تاريخ الإصدار في `CHANGELOG.md`: 2026-12-21.
+- [x] الوسم `v0.1.0` على `f71e60c`. أنشأه المالك، لأن الجلسة ممنوعة من إنشاء الوسوم. شغّل `release.yml` (run 50869436849) بعد موافقة المالك، ونجحت كل الخطوات.
+- [x] **`kharbasha@0.1.0` منشور على npm** (`latest`)، مع provenance (SLSA v1). الـintegrity مطابق للتجربة الجافة المحلية.
+- [x] `npx kharbasha@0.1.0 init` ثم `add button dialog select` من npm مباشرة، في مشروعين جديدين (Next.js وVite): البناء ناجح، والثيم والوضع الداكن وRTL وDialog وSelect تعمل، وaxe 0، وأخطاء console 0.
+- [ ] **المالك:** تفعيل Trusted Publishing على npm (`ahmed-al-hatem/kharbasha`، `release.yml`، البيئة `npm`)، ثم Publishing access = "Require 2FA and disallow tokens"، ثم حذف الـtoken من npm والـsecret `NPM_TOKEN` من GitHub.
+- [ ] دمج `dev` في `main` لتحديث نصوص الموقع إلى `npx kharbasha@latest`.
+- [ ] GitHub Release للوسم `v0.1.0` بمحتوى `CHANGELOG.md`، يُنشأ من واجهة GitHub.
 
 ## 2. الدومين
 - [x] `sitemap.xml` (41 رابطاً) و`llms.txt` وصورة Open Graph تستخدم `https://kharbasha.ahmadhatem.dev`. كل الصفحات ترجع 200، و0 أخطاء console.
