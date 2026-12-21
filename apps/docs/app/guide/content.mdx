@@ -1,0 +1,43 @@
+import {Snippet} from '../copy'
+
+
+
+# Getting started
+
+Kharbasha copies React 19 components into your repository. Start with one button. Edit its source, then add the controls you need.
+
+## Install
+
+Use Node 24, TypeScript and Tailwind v4. From the private checkout, pack the CLI locally. The package is not published to npm.
+
+<Snippet value={"pnpm install --frozen-lockfile\npnpm --filter kharbasha build\ncd packages/cli\npnpm pack"}/>
+
+In your application, install the local tarball. Run the second command only after the install succeeds.
+
+<Snippet value={"npm install -D /path/to/kharbasha/packages/cli/kharbasha-0.1.0.tgz\nnpx kharbasha init\nnpx kharbasha add button"}/>
+
+**Next.js App Router** uses the Tailwind v4 PostCSS plugin. Import the generated styles/kharbasha/index.css and styles/kharbasha/fonts in your root layout. Keep a single Tailwind entry. Place ThemeScript in the head and wrap the body content with the generated provider. Use suppressHydrationWarning on the html element.
+
+**Vite** uses the Tailwind v4 Vite plugin. Import the same two files in main.tsx. Mount the provider around App. For a pre-paint theme preference, place the static bootstrap from the generated theme script in the document head.
+
+## Configuration
+
+The CLI detects src, Remix app or a project root. Set aliases before copying. This example of components.json targets src.
+
+<Snippet value={JSON.stringify({style:'paper',baseColor:'ink',rtl:false,cssVariables:true,aliases:{components:'src/components/ui',providers:'src/providers',lib:'src/lib',styles:'src/styles/kharbasha'}},null,2)}/>
+
+Pass `--no-install` to review dependencies manually. The installer preserves edited files. Use `--no-css-variables` for resolved semantic paints while retaining layout tokens.
+
+## Themes
+
+The provider follows the system until you choose light or dark. Use `useTheme()` in a client component and call `setTheme("system")` to restore automatic switching. To change a color, check its foreground partner in both themes.
+
+## Direction
+
+Initialize with `--rtl` for right-to-left layouts. Match the document direction on the server and the provider. Keep numbers and code isolated from surrounding text. Set the language independently from direction.
+
+## Typography
+
+Load the supplied fonts once. Replace the Arabic families by changing the font imports and overriding the two properties below on the root.
+
+<Snippet value={'html {\n  --font-hand-ar: "Marhey";\n  --font-text-ar: "Noto Sans Arabic";\n}'}/>

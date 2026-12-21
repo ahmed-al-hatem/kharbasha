@@ -1,0 +1,25 @@
+{
+  "name": "menubar",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "lucide-react@0.555.0",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base",
+    "icon"
+  ],
+  "files": [
+    {
+      "path": "components/menubar.tsx",
+      "content": "\"use client\";\nimport { Menubar as Primitive } from \"radix-ui\";\nimport { ChevronRight } from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\nimport { Icon } from \"./icon\";\n\nconst bar = cva(\"flex flex-wrap gap-1 rounded-mini font-text font-medium\", {\n  variants: {\n    variant: {\n      paper: \"bg-card text-card-foreground shadow-small\",\n      note: \"bg-accent text-accent-foreground\",\n    },\n    size: { sm: \"text-sm\", md: \"text-dialog\", lg: \"text-lg\" },\n  },\n  defaultVariants: { variant: \"paper\", size: \"md\" },\n});\nconst action =\n  \"kh-menu-action flex min-h-touch-target cursor-pointer items-center gap-2 rounded-lg px-optical-10 py-1 text-start data-disabled:line-through data-disabled:cursor-not-allowed\";\nconst panel =\n  \"kh-menu-panel rounded-mini bg-popover text-popover-foreground p-2 shadow-paper font-text text-dialog\";\nexport type MenubarProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof bar>;\nexport function MenubarRoot({\n  size,\n  variant,\n  className,\n  ...props\n}: MenubarProps) {\n  return (\n    <Primitive.Root\n      className={cn(bar({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\nexport function MenubarTrigger({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Trigger>) {\n  return <Primitive.Trigger className={cn(action, className)} {...props} />;\n}\ntype PortalProps = {\n  portalContainer?: ComponentProps<typeof Primitive.Portal>[\"container\"];\n};\nexport function MenubarContent({\n  className,\n  portalContainer,\n  forceMount,\n  ...props\n}: ComponentProps<typeof Primitive.Content> & PortalProps) {\n  return (\n    <Primitive.Portal forceMount={forceMount} container={portalContainer}>\n      <Primitive.Content\n        forceMount={forceMount}\n        align=\"start\"\n        className={cn(panel, className)}\n        {...props}\n      />\n    </Primitive.Portal>\n  );\n}\nexport function MenubarItem({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Item>) {\n  return <Primitive.Item className={cn(action, className)} {...props} />;\n}\nexport function MenubarSubTrigger({\n  className,\n  asChild,\n  children,\n  ...props\n}: ComponentProps<typeof Primitive.SubTrigger>) {\n  return (\n    <Primitive.SubTrigger\n      className={cn(action, \"justify-between\", className)}\n      asChild={asChild}\n      {...props}\n    >\n      {asChild ? (\n        children\n      ) : (\n        <>\n          {children}\n          <Icon icon={ChevronRight} directional />\n        </>\n      )}\n    </Primitive.SubTrigger>\n  );\n}\nexport function MenubarSubContent({\n  className,\n  portalContainer,\n  forceMount,\n  ...props\n}: ComponentProps<typeof Primitive.SubContent> & PortalProps) {\n  return (\n    <Primitive.Portal forceMount={forceMount} container={portalContainer}>\n      <Primitive.SubContent\n        forceMount={forceMount}\n        className={cn(panel, className)}\n        {...props}\n      />\n    </Primitive.Portal>\n  );\n}\nexport function MenubarMenu(props: ComponentProps<typeof Primitive.Menu>) {\n  return <Primitive.Menu {...props} />;\n}\n\nexport function MenubarSub(props: ComponentProps<typeof Primitive.Sub>) {\n  return <Primitive.Sub {...props} />;\n}\n\nexport const Menubar = Object.assign(MenubarRoot, {\n  Root: MenubarRoot,\n  Menu: MenubarMenu,\n  Trigger: MenubarTrigger,\n  Content: MenubarContent,\n  Item: MenubarItem,\n  Sub: MenubarSub,\n  SubTrigger: MenubarSubTrigger,\n  SubContent: MenubarSubContent,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/menubar.css",
+      "content": "@layer components {\n  .kh-menu-panel {\n    border: var(--stroke) solid var(--border);\n    z-index: var(--z-popover);\n    overflow: auto;\n    max-inline-size: var(--radix-menubar-content-available-width);\n    max-block-size: var(--radix-menubar-content-available-height);\n  }\n  .kh-menu-action:not([data-disabled]):is([data-highlighted], [data-state=\"open\"], :hover, :active) {\n    background-color: var(--primary);\n    color: var(--primary-foreground);\n    text-decoration: underline;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

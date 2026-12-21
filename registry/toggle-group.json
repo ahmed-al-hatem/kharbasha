@@ -1,0 +1,23 @@
+{
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/toggle-group.tsx",
+      "content": "\"use client\";\nimport { ToggleGroup as Primitive } from \"radix-ui\";\nimport { useRef, useState, useEffect, type ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\nconst segmented = cva(\n  \"kh-segmented inline-flex max-w-full flex-wrap gap-1 p-1 rounded-mini font-text text-foreground\",\n  {\n    variants: {\n      variant: { paper: \"bg-card shadow-small\", muted: \"bg-muted\" },\n      size: { sm: \"text-sm\", md: \"text-base\", lg: \"text-lg\" },\n    },\n    defaultVariants: { variant: \"paper\", size: \"md\" },\n  },\n);\nexport type ToggleGroupProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof segmented> & { name?: string; form?: string };\nexport function ToggleGroupRoot({\n  name,\n  form,\n  variant,\n  size,\n  className,\n  orientation = \"horizontal\",\n  ...props\n}: ToggleGroupProps) {\n  const [choice, setChoice] = useState(\n    () => props.defaultValue ?? (props.type === \"single\" ? \"\" : []),\n  );\n  const selected = props.value ?? choice;\n  const anchor = useRef<HTMLInputElement>(null);\n  useEffect(() => {\n    const owner = anchor.current?.form;\n    if (!owner) return;\n    const reset = (event: Event) =>\n      queueMicrotask(() => {\n        if (!event.defaultPrevented)\n          setChoice(props.defaultValue ?? (props.type === \"single\" ? \"\" : []));\n      });\n    owner.addEventListener(\"reset\", reset);\n    return () => owner.removeEventListener(\"reset\", reset);\n  }, [props.defaultValue, props.type, form]);\n  const root = {\n    className: cn(\n      segmented({ variant, size }),\n      orientation === \"vertical\" && \"flex-col\",\n      className,\n    ),\n    orientation,\n    \"data-slot\": \"toggle-group\",\n    \"data-orientation\": orientation,\n    \"data-disabled\": props.disabled ? \"\" : undefined,\n  };\n  return (\n    <>\n      {props.type === \"single\" ? (\n        <Primitive.Root\n          {...props}\n          {...root}\n          role=\"radiogroup\"\n          defaultValue={undefined}\n          value={selected as string}\n          onValueChange={(v: string) => {\n            if (props.value === undefined) setChoice(v);\n            props.onValueChange?.(v);\n          }}\n        />\n      ) : (\n        <Primitive.Root\n          {...props}\n          {...root}\n          defaultValue={undefined}\n          value={selected as string[]}\n          onValueChange={(v: string[]) => {\n            if (props.value === undefined) setChoice(v);\n            props.onValueChange?.(v);\n          }}\n        />\n      )}\n      <input type=\"hidden\" ref={anchor} form={form} />\n      {name &&\n        (Array.isArray(selected) ? selected : [selected]).map((v) => (\n          <input\n            type=\"hidden\"\n            key={v}\n            name={name}\n            form={form}\n            value={v}\n            disabled={props.disabled}\n          />\n        ))}\n    </>\n  );\n}\nexport type ToggleGroupItemProps = ComponentProps<typeof Primitive.Item>;\nexport function ToggleGroupItem({ className, ...props }: ToggleGroupItemProps) {\n  return (\n    <Primitive.Item\n      className={cn(\n        \"min-h-touch-target min-w-touch-target cursor-pointer px-3 py-1 rounded-mini hover:underline active:shadow-pressed disabled:cursor-not-allowed disabled:line-through\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\nexport const ToggleGroup = Object.assign(ToggleGroupRoot, {\n  Root: ToggleGroupRoot,\n  Item: ToggleGroupItem,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/toggle-group.css",
+      "content": "@layer components {\n  .kh-segmented {\n    border: var(--stroke) solid var(--border);\n  }\n}\n@layer components {\n  .kh-segmented [data-state=\"on\"] {\n    background-color: var(--primary);\n    color: var(--primary-foreground);\n    font-weight: var(--font-weight-bold);\n    box-shadow: var(--shadow-small);\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

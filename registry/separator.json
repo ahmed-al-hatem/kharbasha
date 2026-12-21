@@ -1,0 +1,23 @@
+{
+  "name": "separator",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/separator.tsx",
+      "content": "import type { ComponentPropsWithRef } from \"react\";\nimport { Separator as Primitive } from \"radix-ui\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nexport const separatorVariants = cva(\"kh-separator shrink-0\", {\n  variants: {\n    variant: { default: \"border-dashed\", solid: \"border-solid\" },\n    size: {\n      sm: \"kh-separator-thin\",\n      md: \"kh-separator-normal\",\n      lg: \"kh-separator-bold\",\n    },\n    decorative: { true: \"border-faint\", false: \"border-border\" },\n  },\n  defaultVariants: { variant: \"default\", size: \"md\", decorative: true },\n});\nexport type SeparatorProps = ComponentPropsWithRef<typeof Primitive.Root> &\n  Omit<VariantProps<typeof separatorVariants>, \"decorative\">;\nexport function Separator({\n  orientation = \"horizontal\",\n  decorative = true,\n  variant,\n  size,\n  className,\n  ...props\n}: SeparatorProps) {\n  return (\n    <Primitive.Root\n      data-slot=\"separator\"\n      data-size={size ?? \"md\"}\n      data-variant={variant ?? \"default\"}\n      orientation={orientation}\n      decorative={decorative}\n      className={cn(\n        separatorVariants({ variant, size, decorative }),\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/separator.css",
+      "content": "@layer components {\n  .kh-separator-thin {\n    --kh-rule: var(--stroke-thin);\n  }\n  .kh-separator-normal {\n    --kh-rule: var(--stroke);\n  }\n  .kh-separator-bold {\n    --kh-rule: var(--stroke-bold);\n  }\n  .kh-separator[data-orientation=\"horizontal\"] {\n    inline-size: 100%;\n    border-block-start-width: var(--kh-rule);\n  }\n  .kh-separator[data-orientation=\"vertical\"] {\n    align-self: stretch;\n    border-inline-start-width: var(--kh-rule);\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

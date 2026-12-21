@@ -1,0 +1,16 @@
+{
+  "name": "@kharbasha/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json"
+  },
+  "scripts": {
+    "build": "node generate.mjs",
+    "lint": "node --check tokens.test.mjs && node generate.mjs --check",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test tokens.test.mjs"
+  }
+}

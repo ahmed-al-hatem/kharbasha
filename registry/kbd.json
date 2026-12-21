@@ -1,0 +1,23 @@
+{
+  "name": "kbd",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/kbd.tsx",
+      "content": "import { Slot } from \"radix-ui\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport { cn } from \"../lib/utils\";\n\nconst kbd = cva(\n  \"kh-kbd inline-flex items-center whitespace-nowrap font-mono leading-normal rtl:leading-ar\",\n  {\n    variants: {\n      variant: {\n        key: \"kh-key bg-secondary text-secondary-foreground\",\n        flat: \"rounded-sm bg-accent text-accent-foreground\",\n      },\n      size: {\n        sm: \"text-xs px-1\",\n        md: \"text-chip kh-key-md\",\n        lg: \"text-base px-2 py-1\",\n      },\n    },\n    defaultVariants: { variant: \"key\", size: \"md\" },\n  },\n);\nexport type KbdProps = ComponentPropsWithRef<\"kbd\"> &\n  VariantProps<typeof kbd> & { asChild?: boolean };\nexport function Kbd({\n  variant,\n  size,\n  asChild,\n  dir = \"auto\",\n  className,\n  ...props\n}: KbdProps) {\n  const Root = asChild ? Slot.Root : \"kbd\";\n  return (\n    <Root\n      {...props}\n      data-slot=\"kbd\"\n      dir={dir}\n      className={cn(kbd({ size, variant }), className)}\n    />\n  );\n}\n\nexport function KbdGroup({\n  dir = \"ltr\",\n  className,\n  ...props\n}: ComponentPropsWithRef<\"span\">) {\n  return (\n    <span\n      {...props}\n      dir={dir}\n      className={cn(\"inline-flex flex-wrap items-center gap-1\", className)}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/kbd.css",
+      "content": "@layer components {\n  .kh-kbd {\n    unicode-bidi: isolate;\n  }\n  .kh-key {\n    border-radius: var(--optical-6);\n    border: var(--stroke-thin) solid var(--border);\n    border-block-end-width: var(--stroke-bold);\n  }\n  .kh-key-md {\n    padding-block: var(--grid-stroke);\n    padding-inline: var(--optical-6);\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

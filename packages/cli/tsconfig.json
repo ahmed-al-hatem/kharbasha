@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "allowJs": true,
+    "checkJs": true,
+    "types": ["node"],
+    "skipLibCheck": true,
+    "typeRoots": ["../ui/node_modules/@types"]
+  },
+  "include": ["bin.mjs", "install.mjs", "generate.mjs"]
+}

@@ -1,0 +1,19 @@
+@layer components {
+  .kh-separator-thin {
+    --kh-rule: var(--stroke-thin);
+  }
+  .kh-separator-normal {
+    --kh-rule: var(--stroke);
+  }
+  .kh-separator-bold {
+    --kh-rule: var(--stroke-bold);
+  }
+  .kh-separator[data-orientation="horizontal"] {
+    inline-size: 100%;
+    border-block-start-width: var(--kh-rule);
+  }
+  .kh-separator[data-orientation="vertical"] {
+    align-self: stretch;
+    border-inline-start-width: var(--kh-rule);
+  }
+}

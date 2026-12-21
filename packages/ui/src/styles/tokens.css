@@ -1,0 +1,58 @@
+@import "tailwindcss" source(none);
+@import "@kharbasha/tokens/tokens.css";
+@import "./button.css";
+@import "./card.css";
+@import "./badge.css";
+@import "./dialog.css";
+@import "./separator.css";
+@import "./input.css";
+@import "./tooltip.css";
+@import "./tabs.css";
+@import "./toast.css";
+@import "./table.css";
+@import "./alert.css";
+@import "./progress.css";
+@import "./icon-button.css";
+@import "./button-group.css";
+@import "./accordion.css";
+@import "./collapsible.css";
+@import "./aspect-ratio.css";
+@import "./scroll-area.css";
+@import "./kbd.css";
+@import "./toggle-group.css";
+@import "./navigation-menu.css";
+@import "./menubar.css";
+@import "./input-otp.css";
+@import "./label.css";
+@import "./textarea.css";
+@import "./checkbox.css";
+@import "./radio-group.css";
+@import "./switch.css";
+@import "./select.css";
+@import "./dropdown-menu.css";
+@import "./skeleton.css";
+@import "./spinner.css";
+@source "../components";
+@source "../lib";
+@layer base {
+  :focus-visible { outline: var(--focus-width) dashed var(--ring); outline-offset: var(--focus-offset); }
+  body { background-color: var(--background); color: var(--foreground); font-family: var(--font-text); font-size: var(--text-base); }
+}
+@layer base {
+  :lang(ar):where(body,button,input,h1,h2,h3,h4,p) {line-height: var(--leading-ar);}
+  @media (prefers-reduced-motion: reduce) {
+    :where([data-slot], [class*="kh-"], [data-radix-popper-content-wrapper]) {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+@media (any-pointer: coarse) {
+  :is(button, a, input, [role="button"]):is([data-slot], [class*="kh-"]),
+  :is([data-slot="sidebar"], [data-slot="breadcrumb"], [data-slot="toggle-group"]) :is(button, a) {
+    min-inline-size: var(--touch-target);
+    min-block-size: var(--touch-target);
+    &:where(a) { display: inline-flex; }
+    align-items: center;
+  }
+}

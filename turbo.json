@@ -1,0 +1,46 @@
+{
+  "globalPassThroughEnv": ["pnpm_config_verify_deps_before_run", "NEXT_TELEMETRY_DISABLED"],
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "env": ["DOCS_ORIGIN", "VERCEL_BRANCH_URL", "VERCEL_URL"],
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "lint": {
+      "dependsOn": [
+        "^lint"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^test"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
+    "@kharbasha/tokens#build": {
+      "outputs": [
+        "tokens.css",
+        "tokens.json"
+      ]
+    }
+  },
+  "globalDependencies": [
+    "packages/ui/src/**",
+    "packages/ui/package.json",
+    "packages/tokens/tokens.css",
+    "packages/tokens/tokens.json",
+    "examples/**",
+    "docs/**"
+  ]
+}

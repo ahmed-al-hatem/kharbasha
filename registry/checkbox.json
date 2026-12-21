@@ -1,0 +1,25 @@
+{
+  "name": "checkbox",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "lucide-react@0.555.0",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base",
+    "icon"
+  ],
+  "files": [
+    {
+      "path": "components/checkbox.tsx",
+      "content": "\"use client\";\nimport { Checkbox as Primitive } from \"radix-ui\";\nimport { Check, Minus } from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\nimport { Icon } from \"./icon\";\n\nexport const checkboxVariants = cva(\n  \"kh-checkbox peer inline-grid shrink-0 place-items-center cursor-pointer rounded-sm border-border bg-input text-input-foreground shadow-pressed disabled:cursor-not-allowed\",\n  {\n    variants: {\n      size: { sm: \"size-4\", md: \"size-5\", lg: \"size-6\" },\n    },\n    defaultVariants: { size: \"md\" },\n  },\n);\n\nexport type CheckboxProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof checkboxVariants> & {\n    invalid?: boolean;\n    loading?: boolean;\n  };\n\nexport function Checkbox({\n  size,\n  className,\n  invalid,\n  loading,\n  disabled,\n  \"aria-invalid\": ariaInvalid,\n  ...props\n}: CheckboxProps) {\n  const iconSize = size === \"lg\" ? \"md\" : \"sm\";\n  return (\n    <Primitive.Root\n      data-slot=\"checkbox\"\n      data-size={size ?? \"md\"}\n      aria-invalid={invalid ?? ariaInvalid}\n      aria-busy={loading || undefined}\n      disabled={disabled || loading}\n      className={cn(checkboxVariants({ size }), className)}\n      {...props}\n    >\n      <Primitive.Indicator className=\"kh-checkbox-indicator grid size-full place-items-center\">\n        {props.checked === \"indeterminate\" ? (\n          <Icon icon={Minus} size={iconSize} />\n        ) : (\n          <Icon icon={Check} size={iconSize} />\n        )}\n      </Primitive.Indicator>\n    </Primitive.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/checkbox.css",
+      "content": "@layer components {\n  .kh-checkbox {\n    border: var(--stroke) solid var(--border);\n  }\n  .kh-checkbox > .kh-checkbox-indicator > svg {\n    inline-size: 80%;\n    block-size: 80%;\n  }\n  .kh-checkbox:enabled:hover {\n    border-color: var(--ring);\n  }\n  .kh-checkbox:enabled:active {\n    box-shadow: none;\n  }\n}\n@layer utilities {\n  .kh-checkbox:is([data-state=\"checked\"], [data-state=\"indeterminate\"]) {\n    background-color: var(--primary);\n    color: var(--primary-foreground);\n  }\n  .kh-checkbox:disabled {\n    background-color: var(--muted);\n    color: var(--muted-foreground);\n    border-style: dashed;\n    box-shadow: none;\n  }\n  .kh-checkbox[aria-busy=\"true\"] {\n    cursor: progress;\n    border-style: dotted;\n  }\n  .kh-checkbox[aria-invalid]:not([aria-invalid=\"false\"]) {\n    border-color: var(--destructive);\n    border-style: dashed;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

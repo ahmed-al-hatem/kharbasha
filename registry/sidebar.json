@@ -1,0 +1,18 @@
+{
+  "name": "sidebar",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/sidebar.tsx",
+      "content": "\"use client\";\nimport { Collapsible as Primitive } from \"radix-ui\";\nimport { useState, useEffect, type ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nconst rail = cva(\"flex min-w-0 flex-col gap-2 rounded-mini text-start\", {\n  variants: {\n    variant: {\n      paper: \"bg-card text-card-foreground shadow-paper\",\n      note: \"bg-accent text-accent-foreground shadow-small\",\n    },\n    size: { sm: \"p-2 text-sm\", md: \"p-3 text-base\", lg: \"p-4 text-lg\" },\n  },\n  defaultVariants: { variant: \"paper\", size: \"md\" },\n});\n\nexport type SidebarProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof rail>;\n\nexport function SidebarRoot({\n  variant,\n  size,\n  className,\n  open,\n  defaultOpen,\n  onOpenChange,\n  ...props\n}: SidebarProps) {\n  const [expanded, setExpanded] = useState(defaultOpen ?? true);\n  useEffect(() => {\n    if (open !== undefined || defaultOpen !== undefined || !window.matchMedia)\n      return;\n    const width = getComputedStyle(document.documentElement)\n      .getPropertyValue(\"--breakpoint-paper-900\")\n      .trim();\n    if (!width) return;\n    const mq = window.matchMedia(\"(max-width: \" + width + \")\");\n    const sync = () => setExpanded(!mq.matches);\n    sync();\n    mq.addEventListener(\"change\", sync);\n    return () => mq.removeEventListener(\"change\", sync);\n  }, [open, defaultOpen]);\n  return (\n    <Primitive.Root\n      {...props}\n      data-slot=\"sidebar\"\n      open={open ?? expanded}\n      onOpenChange={(value) => {\n        if (open === undefined) setExpanded(value);\n        onOpenChange?.(value);\n      }}\n      className={cn(rail({ variant, size }), className)}\n    />\n  );\n}\nexport function SidebarTrigger({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Trigger>) {\n  return (\n    <Primitive.Trigger\n      {...props}\n      className={cn(\n        \"min-h-touch-target cursor-pointer rounded-md px-3 text-start font-bold hover:underline disabled:cursor-not-allowed disabled:line-through\",\n        className,\n      )}\n    />\n  );\n}\nexport function SidebarContent({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Content\n      {...props}\n      className={cn(\"flex flex-col gap-2 px-3 pb-2\", className)}\n    />\n  );\n}\nexport const Sidebar = Object.assign(SidebarRoot, {\n  Root: SidebarRoot,\n  Trigger: SidebarTrigger,\n  Content: SidebarContent,\n});\n",
+      "type": "registry:ui"
+    }
+  ]
+}

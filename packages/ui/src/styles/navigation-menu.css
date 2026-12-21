@@ -1,0 +1,19 @@
+@layer components {
+  .kh-navigation-list[data-orientation="vertical"] { flex-direction: column; }
+  .kh-navigation-trigger[data-state="open"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .kh-navigation-trigger[data-state="open"] svg { scale: 1 -1; }
+  .kh-navigation-content {
+    border: var(--stroke) solid var(--border);
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 100%;
+    max-inline-size: 100%;
+    z-index: var(--z-dropdown);
+  }
+  @media (max-width: theme(--breakpoint-paper-560)) {
+    .kh-navigation-content { position: static; }
+  }
+}

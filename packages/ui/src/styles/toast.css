@@ -1,0 +1,43 @@
+@layer components {
+  .kh-toast-viewport {
+    z-index: var(--z-toast);
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    inline-size: min(100%, var(--dialog-width));
+    max-block-size: 100dvb;
+  }
+
+  .kh-toast-viewport:empty {
+    pointer-events: none;
+  }
+
+  .kh-toast {
+    border: var(--stroke-thin) solid var(--border);
+    pointer-events: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .kh-toast-medium {
+    font-size: var(--text-dialog);
+    line-height: var(--leading-dialog);
+  }
+
+  .kh-toast-control {
+    min-inline-size: var(--touch-target);
+    min-block-size: var(--touch-target);
+  }
+
+  .kh-toast[aria-busy="true"] {
+    border-style: dashed;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kh-toast[data-swipe="move"] {
+      translate: var(--radix-toast-swipe-move-x) var(--radix-toast-swipe-move-y);
+    }
+
+    .kh-toast[data-swipe="cancel"] {
+      transition: translate var(--duration-fast) var(--ease-paper);
+    }
+  }
+}

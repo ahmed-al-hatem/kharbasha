@@ -1,0 +1,18 @@
+{
+  "name": "avatar",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/avatar.tsx",
+      "content": "\"use client\";\n\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { Avatar as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"../lib/utils\";\n\nconst avatar = cva(\n  \"inline-grid shrink-0 place-items-center overflow-hidden rounded-circle font-text font-bold align-middle\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-faint text-ink\",\n        accent: \"bg-accent text-accent-foreground\",\n        info: \"bg-info text-info-foreground\",\n      },\n      size: {\n        sm: \"size-9 text-sm\",\n        md: \"size-11 text-lg\",\n        lg: \"size-14 text-xl\",\n      },\n    },\n    defaultVariants: { variant: \"default\", size: \"md\" },\n  },\n);\n\nexport type AvatarProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof avatar>;\n\nexport function AvatarRoot({\n  variant,\n  size,\n  className,\n  ...props\n}: AvatarProps) {\n  return (\n    <Primitive.Root\n      {...props}\n      className={cn(avatar({ variant, size }), className)}\n    />\n  );\n}\n\nexport type AvatarImageProps = ComponentProps<typeof Primitive.Image> & {\n  alt: string;\n};\n\nexport function AvatarImage({ className, ...props }: AvatarImageProps) {\n  return (\n    <Primitive.Image\n      {...props}\n      className={cn(\"size-full object-cover\", className)}\n    />\n  );\n}\n\nexport type AvatarFallbackProps = ComponentProps<typeof Primitive.Fallback>;\n\nexport function AvatarFallback({ className, ...props }: AvatarFallbackProps) {\n  return (\n    <Primitive.Fallback\n      {...props}\n      className={cn(\"grid size-full place-items-center\", className)}\n    />\n  );\n}\n\nexport const Avatar = Object.assign(AvatarRoot, {\n  Root: AvatarRoot,\n  Image: AvatarImage,\n  Fallback: AvatarFallback,\n});\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# Kharbasha UI — ذاكرة المشروع
+
+> يُقرأ في كل جلسة. مختصر ودقيق. حدّثه عند تغيّر قرار أو إنجاز مرحلة.
+> آخر تحديث: 2026-12-21 (المهمة 0 والمهمة 1: مراجعة مستقلة بعد الاستلام من وكيل سابق).
+
+## الفكرة
+- **Kharbasha UI (خربشة)**: UI Kit بأسلوب shadcn/ui. الكود يُنسخ إلى مشروع المطوّر عبر CLI ويصبح ملكه.
+- "خربشة" كلمة شامية للرسم العفوي بخط اليد (scribble)، وهي هوية التصميم.
+- المستودع `ahmed-al-hatem/kharbasha` (Private). العمل على `dev`.
+
+## هوية التصميم (المرجع التفصيلي: `DESIGN.md`)
+دفتر مدرسة مربّعات: ورق كريمي بشبكة خفيفة، خطوط يدوية للعناوين، حدود مرسومة غير مستقيمة تماماً،
+ظلال صلبة مزاحة (offset hard shadows)، تظليل ماركر خلف الكلمات المهمة وخط ماركر أحمر تحت العناوين،
+شرائط تشبه الشريط اللاصق، وbadges بألوان باستيل.
+
+## القرارات المعتمدة من المالك
+| القرار | المعتمد |
+|---|---|
+| الاسم | Kharbasha (الاسم المبدئي في المرحلة 0 كان Nibfolio وتغيّر) |
+| النطاق | البدء بالمكوّنات ذات التصميم، واستكمال حالات وأحجام الـ16 ذات التصميم الجزئي |
+| المكوّنات الناقصة | مكوّنات P0 التسعة بُنيت بموافقة المالك (2026-12-21)، و17 من P1 ما زالت مؤجلة |
+| الخط العربي | Marhey + Noto Sans Arabic، قابل للتغيير لاحقاً |
+| الوضع الداكن | مشتق من ألوان الورق والحبر، مع فحص التباين |
+| التباين | درجات دلالية متوافقة مع WCAG AA |
+| عناصر موقع التوثيق الإضافية | تُبنى داخل الـkit نفسه |
+| GitHub | Private حتى اكتمال المشروع |
+| `main` | لا يُدمج فيه شيء قبل التحقق النهائي وموافقة المالك |
+
+**قرار معلّق:** اتجاه الظل المزاح في RTL ثابت مؤقتاً (`DECISIONS.md` بند 15) حتى يؤكد المالك.
+
+## القواعد الثابتة
+1. التصميم يحكم الشكل، والمتطلبات (`ui-kit-requirements.md`) تحكم السلوك. أي تعارض يُسجّل في `DECISIONS.md`.
+2. Tokens فقط: لا hex ولا px ولا قيم Tailwind اعتباطية (`[...]`) داخل المكوّنات.
+3. RTL: logical properties فقط. ممنوع `ml-` `mr-` `pl-` `pr-` `left-` `right-` `text-left` `text-right`.
+4. Accessibility: Radix للسلوك التفاعلي، تباين WCAG AA، كيبورد كامل، focus-visible واضح.
+5. الأولوية صارمة: كل P0 قبل أي شيء آخر.
+6. Git: بادئات `feat/` `fix/` `refactor/` `chore/` `wip/` للفروع والـcommits. كل إصلاح في فرع منفصل يُدمج في `dev`.
+7. لا أسرار (مفاتيح، توكنز، كلمات مرور) في أي ملف بالمستودع.
+8. اسأل المالك قبل: الدمج في `main`، النشر على npm، جعل المستودع عاماً، نشر production، حذف ملفات أو مكوّنات،
+   إعادة كتابة تاريخ Git، أو تغيير أي قرار من الجدول أعلاه.
+9. لا تثق بادعاءات الوكيل السابق (`handoff/`) دون تحقق فعلي بأوامر.
+
+## الـStack
+React 19 + TypeScript strict · Tailwind CSS v4 + CSS variables · Radix UI · cva + clsx + tailwind-merge · Lucide ·
+React Hook Form + Zod · Vitest + Testing Library + vitest-axe · Next.js App Router + MDX · pnpm workspaces + Turborepo.
+
+## البنية
+- `packages/tokens` توليد `tokens.css`/`tokens.json` · `packages/ui` المكوّنات (`src/components`) ·
+  `packages/cli` الـCLI (`bin.mjs`, `install.mjs`, `generate.mjs`) · `apps/docs` موقع Next.js ·
+  `registry/` سجل JSON مولَّد · `docs/` و`examples/` محتوى صفحات المكوّنات · `handoff/` أرشيف التسليم (لا يُنشر).
+- ملفات الحالة: `PROGRESS.md` · `DECISIONS.md` · `QA.md` · `GAPS.md` · `CHANGELOG.md`.
+
+## الأوامر (من الجذر، pnpm 11.25.0، Node ≥ 22.12)
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter @kharbasha/docs dev     # موقع التوثيق محلياً
+pnpm typecheck
+pnpm lint                              # يشمل scripts/check-styles.mjs
+pnpm test
+pnpm build
+# بناء tarball للـCLI (الناتج packages/cli/kharbasha-0.1.0.tgz):
+pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
+```
+
+## الحالة
+- المهمة 0 (هذا الملف): ✅
+- المهمة 1 (مراجعة مستقلة): ✅ التقرير في `REVIEW.md`.
+- المهمة 2 (الإصلاحات): ✅ كل P0 مكتمل (19 من 19)، و37 مكوّناً إجمالاً، و109 اختبارات ناجحة. التفاصيل في `REVIEW.md` §6.
+- المهمة 3 (Vercel): 🔄 مشروع `kharbasha-docs` (`prj_pMoLK5DwHmtjZyWR3zth1ddQnOSA`) في فريق `ahmed-al-hatems-projects`،
+  مربوط بـGitHub. فرع `main` = Production، و`dev` والفروع الأخرى = Preview. Root Directory هو `apps/docs`، والبناء
+  `cd ../.. && pnpm turbo run build --filter=@kharbasha/docs...` على Node 22.x. الحماية: Vercel Authentication (Standard
+  Protection)، أي أن المعاينات محمية والدومين المخصص عام. `DOCS_ORIGIN` مضبوط للـProduction فقط، والمعاينات تستخدم
+  `VERCEL_BRANCH_URL`. الدومين `kharbasha.ahmadhatem.dev` ينتظر سجل CNAME في Cloudflare يضيفه المالك (DNS only).
+- المهام 4–5 (QA، تجهيز الإصدار): لم تبدأ.
+
+## ملاحظات تقنية
+- مكوّن جديد = `components/x.tsx` + `styles/x.css` (يُستورد في `styles/tokens.css`، والـlint يتحقق) + `x.test.tsx`
+  + `examples/x.tsx` + `docs/x.md` + إدخال في `apps/docs/app/catalog.ts` و`demos.tsx` + تحديث العدد في
+  `apps/docs/tests/site.test.mjs`، ثم `pnpm --filter kharbasha registry`.
+- قواعد حالات المكوّن (checked وغيرها) التي يجب أن تتغلب على كلاسات Tailwind تُكتب في `@layer utilities`.
+- عطّل التليمتري محلياً: `TURBO_TELEMETRY_DISABLED=1 NEXT_TELEMETRY_DISABLED=1`.

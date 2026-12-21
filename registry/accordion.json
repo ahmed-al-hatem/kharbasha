@@ -1,0 +1,23 @@
+{
+  "name": "accordion",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/accordion.tsx",
+      "content": "\"use client\";\nimport { Accordion as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nconst root = cva(\"kh-accordion font-text text-foreground rounded-mini\", {\n  variants: {\n    variant: {\n      paper: \"bg-card text-card-foreground\",\n      note: \"bg-accent text-accent-foreground\",\n    },\n    size: {\n      sm: \"kh-accordion-sm text-sm\",\n      md: \"text-base\",\n      lg: \"kh-accordion-lg text-lg\",\n    },\n  },\n  defaultVariants: { variant: \"paper\", size: \"md\" },\n});\nexport type AccordionProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof root>;\nexport function AccordionRoot({\n  variant,\n  size,\n  className,\n  ...props\n}: AccordionProps) {\n  return (\n    <Primitive.Root\n      className={cn(root({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\nexport function AccordionItem({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Item>) {\n  return (\n    <Primitive.Item className={cn(\"rounded-mini\", className)} {...props} />\n  );\n}\nexport function AccordionTrigger({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Trigger>) {\n  return (\n    <Primitive.Header>\n      <Primitive.Trigger\n        className={cn(\"kh-accordion-trigger\", className)}\n        {...props}\n      />\n    </Primitive.Header>\n  );\n}\nexport function AccordionContent({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Content\n      className={cn(\"px-optical-18 pb-4\", className)}\n      {...props}\n    />\n  );\n}\nexport const Accordion = Object.assign(AccordionRoot, {\n  Root: AccordionRoot,\n  Item: AccordionItem,\n  Trigger: AccordionTrigger,\n  Content: AccordionContent,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/accordion.css",
+      "content": "@layer components {\n  .kh-accordion {\n    --kh-accordion-pad: var(--optical-14);\n    border: var(--stroke) solid var(--border);\n  }\n  .kh-accordion-sm { --kh-accordion-pad: var(--space-2); }\n  .kh-accordion-lg { --kh-accordion-pad: var(--space-5); }\n  .kh-accordion-trigger {\n    display: flex;\n    gap: var(--space-3);\n    align-items: center;\n    justify-content: space-between;\n    inline-size: 100%;\n    min-block-size: var(--touch-target);\n    padding-inline: var(--optical-18);\n    padding-block: var(--kh-accordion-pad);\n    text-align: start;\n    font-weight: var(--font-weight-semibold);\n    border-radius: var(--radius-mini);\n    cursor: pointer;\n  }\n  .kh-accordion-trigger::after { content: \"+\" / \"\"; }\n  .kh-accordion-trigger[data-state=\"open\"]::after { content: \"−\" / \"\"; }\n  .kh-accordion-trigger:enabled:is(:hover, :active) {\n    text-decoration: underline wavy;\n  }\n  .kh-accordion-trigger:disabled {\n    text-decoration: line-through;\n    cursor: not-allowed;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

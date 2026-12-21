@@ -1,0 +1,30 @@
+@layer components {
+  .kh-tabs, .kh-tabs-panel { min-inline-size: 0; }
+  .kh-tabs[data-orientation="horizontal"],
+  .kh-tabs-list[data-orientation="vertical"] { flex-direction: column; }
+  .kh-tabs-list {
+    border: var(--stroke) solid var(--border);
+    max-inline-size: 100%;
+  }
+  .kh-tabs-paper {
+    --tab-fill: var(--card);
+    --tab-label: var(--card-foreground);
+  }
+  .kh-tabs-note {
+    --tab-fill: var(--accent);
+    --tab-label: var(--accent-foreground);
+  }
+  .kh-tab {
+    min-block-size: var(--touch-target);
+    min-inline-size: var(--touch-target);
+    overflow-wrap: anywhere;
+  }
+  .kh-tab[data-state="active"] {
+    background-color: var(--tab-fill);
+    color: var(--tab-label);
+    font-weight: var(--font-weight-semibold);
+    box-shadow: var(--shadow-small);
+    text-decoration: underline;
+  }
+  .kh-tab:enabled:active { box-shadow: var(--shadow-pressed); }
+}

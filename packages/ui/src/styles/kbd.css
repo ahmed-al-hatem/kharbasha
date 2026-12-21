@@ -1,0 +1,14 @@
+@layer components {
+  .kh-kbd {
+    unicode-bidi: isolate;
+  }
+  .kh-key {
+    border-radius: var(--optical-6);
+    border: var(--stroke-thin) solid var(--border);
+    border-block-end-width: var(--stroke-bold);
+  }
+  .kh-key-md {
+    padding-block: var(--grid-stroke);
+    padding-inline: var(--optical-6);
+  }
+}

@@ -1,0 +1,31 @@
+@layer components {
+  .kh-input {
+    border-width: var(--stroke);
+    border-style: solid;
+  }
+  .kh-input:enabled:not([readonly]):hover {
+    border-color: var(--ring);
+  }
+  .kh-input:enabled:not([readonly]):active {
+    outline: var(--stroke) solid var(--ring);
+  }
+}
+@layer utilities {
+  .kh-input:is([readonly], :disabled) {
+    background-color: var(--muted);
+    color: var(--foreground);
+    box-shadow: none;
+  }
+  .kh-input:disabled {
+    color: var(--muted-foreground);
+    border-style: dashed;
+  }
+  .kh-input[aria-busy="true"] {
+    cursor: progress;
+    border-style: dotted;
+  }
+  .kh-input[aria-invalid]:not([aria-invalid="false"]):enabled {
+    border-color: var(--destructive);
+    border-style: dashed;
+  }
+}

@@ -1,0 +1,22 @@
+@layer components {
+  .kh-table-frame {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-table-row > :is(th, td) {
+    padding-block: var(--space-2);
+    padding-inline: var(--optical-10);
+  }
+  .kh-table[data-size="sm"] .kh-table-row > :is(th, td) {
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+  }
+  .kh-table[data-size="lg"] .kh-table-row > :is(th, td) {
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4);
+  }
+  .kh-table-row + .kh-table-row,
+  .kh-table thead + tbody,
+  .kh-table tfoot {
+    border-block-start: var(--stroke-thin) dashed var(--border);
+  }
+}

@@ -1,0 +1,38 @@
+@layer components {
+  .kh-spinner {
+    inline-size: var(--icon-md);
+    block-size: var(--icon-md);
+  }
+  .kh-spinner-sm {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+  }
+  .kh-spinner-lg {
+    inline-size: var(--icon-lg);
+    block-size: var(--icon-lg);
+  }
+  .kh-spinner.kh-spinner > svg {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+  .kh-spinner-track,
+  .kh-spinner-stroke {
+    stroke: currentColor;
+    stroke-width: var(--stroke-bold);
+    stroke-linecap: round;
+  }
+  .kh-spinner-track {
+    opacity: 0.25;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kh-spinner.kh-spinner > svg {
+      animation: kh-spin var(--duration-fade) linear infinite;
+    }
+  }
+}
+@keyframes kh-spin {
+  to {
+    rotate: 1turn;
+  }
+}

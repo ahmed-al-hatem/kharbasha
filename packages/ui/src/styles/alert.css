@@ -1,0 +1,5 @@
+@layer components {
+  .kh-alert {
+    border: var(--stroke) solid var(--border);
+  }
+}

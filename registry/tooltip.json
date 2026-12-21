@@ -1,0 +1,23 @@
+{
+  "name": "tooltip",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/tooltip.tsx",
+      "content": "\"use client\"\n\nimport { Tooltip as Primitive } from \"radix-ui\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport type { ComponentProps } from \"react\"\nimport { cn } from \"../lib/utils\"\nimport { useDirection } from \"../providers\"\n\nconst caption = cva(\"kh-tooltip rounded-mini shadow-small font-hand font-bold rtl:leading-ar\", {\n  variants: {\n    variant: { note: \"bg-accent text-accent-foreground\", paper: \"bg-popover text-popover-foreground\" },\n    size: { sm: \"px-2 py-1 text-lg\", md: \"px-3 py-2 text-xl\", lg: \"px-4 py-3 text-2xl\" },\n  },\n  defaultVariants: { variant: \"note\", size: \"md\" },\n})\n\nexport type TooltipProps = ComponentProps<typeof Primitive.Root>\nexport type TooltipContentProps = ComponentProps<typeof Primitive.Content> & VariantProps<typeof caption> & {\n  portalContainer?: ComponentProps<typeof Primitive.Portal>[\"container\"]\n}\n\nexport function TooltipContent({ className, variant, size, dir, portalContainer, forceMount, ...props }: TooltipContentProps) {\n  const direction = useDirection(dir === \"rtl\" || dir === \"ltr\" ? dir : undefined)\n  return (\n    <Primitive.Portal container={portalContainer} forceMount={forceMount}>\n      <Primitive.Content dir={direction} className={cn(caption({ variant, size }), className)} {...props} />\n    </Primitive.Portal>\n  )\n}\n\nexport const TooltipProvider = Primitive.Provider\nexport const TooltipTrigger = Primitive.Trigger\nexport const Tooltip = Object.assign(function Tooltip(props: TooltipProps) {\n  return <Primitive.Root {...props} />\n}, {\n  Provider: TooltipProvider, Root: Primitive.Root, Trigger: TooltipTrigger, Content: TooltipContent,\n})\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/tooltip.css",
+      "content": "@layer components {\n  .kh-tooltip {\n    z-index: var(--z-popover);\n    border: var(--stroke-thin) solid var(--border);\n    max-inline-size: min(var(--dialog-width), var(--radix-tooltip-content-available-width));\n    overflow-wrap: anywhere;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+@layer utilities {
+  .kh-button-group[data-variant="joined"] {
+    gap: 0;
+    & > [data-slot] {
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+      rotate: none;
+    }
+    & > :focus-visible {
+      position: relative;
+      z-index: var(--z-dropdown);
+    }
+    &[data-orientation="horizontal"] {
+      & > :first-child {
+        border-start-start-radius: var(--radius-lg);
+        border-end-start-radius: var(--radius-lg);
+      }
+      & > :last-child {
+        border-start-end-radius: var(--radius-lg);
+        border-end-end-radius: var(--radius-lg);
+      }
+      & > :not(:first-child) {
+        border-inline-start-width: 0;
+      }
+    }
+    &[data-orientation="vertical"] {
+      & > :first-child {
+        border-start-start-radius: var(--radius-lg);
+        border-start-end-radius: var(--radius-lg);
+      }
+      & > :last-child {
+        border-end-start-radius: var(--radius-lg);
+        border-end-end-radius: var(--radius-lg);
+      }
+      & > :not(:first-child) {
+        border-block-start-width: 0;
+      }
+    }
+  }
+}

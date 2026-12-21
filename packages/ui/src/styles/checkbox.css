@@ -1,0 +1,35 @@
+@layer components {
+  .kh-checkbox {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-checkbox > .kh-checkbox-indicator > svg {
+    inline-size: 80%;
+    block-size: 80%;
+  }
+  .kh-checkbox:enabled:hover {
+    border-color: var(--ring);
+  }
+  .kh-checkbox:enabled:active {
+    box-shadow: none;
+  }
+}
+@layer utilities {
+  .kh-checkbox:is([data-state="checked"], [data-state="indeterminate"]) {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .kh-checkbox:disabled {
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .kh-checkbox[aria-busy="true"] {
+    cursor: progress;
+    border-style: dotted;
+  }
+  .kh-checkbox[aria-invalid]:not([aria-invalid="false"]) {
+    border-color: var(--destructive);
+    border-style: dashed;
+  }
+}

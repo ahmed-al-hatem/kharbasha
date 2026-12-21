@@ -1,0 +1,23 @@
+{
+  "name": "tabs",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/tabs.tsx",
+      "content": "\"use client\"\n\nimport { Tabs as Primitive } from \"radix-ui\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport type { ComponentProps } from \"react\"\nimport { cn } from \"../lib/utils\"\n\nconst tabs = cva(\"kh-tabs flex gap-3\", {\n  variants: {\n    size: { sm: \"text-sm\", md: \"text-dialog\", lg: \"text-lg\" },\n    variant: { paper: \"kh-tabs-paper\", note: \"kh-tabs-note\" },\n  },\n  defaultVariants: { size: \"md\", variant: \"paper\" },\n})\n\nexport type TabsProps = ComponentProps<typeof Primitive.Root> & VariantProps<typeof tabs>\n\nexport function TabsRoot({ variant, size, className, ...props }: TabsProps) {\n  return <Primitive.Root className={cn(tabs({ variant, size }), className)} {...props} />\n}\n\nexport function TabsList({ className, ...props }: ComponentProps<typeof Primitive.List>) {\n  return <Primitive.List className={cn(\n    \"kh-tabs-list flex flex-wrap gap-2 self-start rounded-mini p-2 bg-muted text-foreground\",\n    className,\n  )} {...props} />\n}\n\nexport function TabsTrigger({ className, ...props }: ComponentProps<typeof Primitive.Trigger>) {\n  return <Primitive.Trigger className={cn(\n    \"kh-tab cursor-pointer rounded-mini px-3 py-2 enabled:hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground\",\n    className,\n  )} {...props} />\n}\n\nexport function TabsContent({ className, ...props }: ComponentProps<typeof Primitive.Content>) {\n  return <Primitive.Content className={cn(\"kh-tabs-panel flex-1\", className)} {...props} />\n}\n\nexport const Tabs = Object.assign(TabsRoot, {\n  Root: TabsRoot, List: TabsList, Trigger: TabsTrigger, Content: TabsContent,\n})\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/tabs.css",
+      "content": "@layer components {\n  .kh-tabs, .kh-tabs-panel { min-inline-size: 0; }\n  .kh-tabs[data-orientation=\"horizontal\"],\n  .kh-tabs-list[data-orientation=\"vertical\"] { flex-direction: column; }\n  .kh-tabs-list {\n    border: var(--stroke) solid var(--border);\n    max-inline-size: 100%;\n  }\n  .kh-tabs-paper {\n    --tab-fill: var(--card);\n    --tab-label: var(--card-foreground);\n  }\n  .kh-tabs-note {\n    --tab-fill: var(--accent);\n    --tab-label: var(--accent-foreground);\n  }\n  .kh-tab {\n    min-block-size: var(--touch-target);\n    min-inline-size: var(--touch-target);\n    overflow-wrap: anywhere;\n  }\n  .kh-tab[data-state=\"active\"] {\n    background-color: var(--tab-fill);\n    color: var(--tab-label);\n    font-weight: var(--font-weight-semibold);\n    box-shadow: var(--shadow-small);\n    text-decoration: underline;\n  }\n  .kh-tab:enabled:active { box-shadow: var(--shadow-pressed); }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

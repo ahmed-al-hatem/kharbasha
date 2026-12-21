@@ -1,0 +1,23 @@
+{
+  "name": "icon-button",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/icon-button.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ComponentPropsWithRef, ReactElement, Ref } from \"react\";\nimport { Slot } from \"radix-ui\";\nimport { cn } from \"../lib/utils\";\n\nconst action = cva(\n  \"kh-icon-button relative inline-grid shrink-0 place-items-center rounded-circle border-border font-text hover:bg-primary hover:text-primary-foreground active:shadow-pressed data-disabled:cursor-not-allowed data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:shadow-none\",\n  {\n    variants: {\n      variant: {\n        paper: \"bg-card text-card-foreground shadow-small\",\n        marker: \"bg-primary text-primary-foreground shadow-paper\",\n      },\n      size: { sm: \"size-touch-target\", md: \"kh-icon-button-md\", lg: \"size-14\" },\n    },\n    defaultVariants: { size: \"md\", variant: \"paper\" },\n  },\n);\nexport type IconButtonProps = Omit<\n  ComponentPropsWithRef<\"button\">,\n  \"ref\" | \"aria-label\"\n> &\n  VariantProps<typeof action> & {\n    \"aria-label\": string;\n    loading?: boolean;\n  } & (\n    | { asChild: true; ref?: Ref<HTMLElement>; children: ReactElement }\n    | { asChild?: false; ref?: Ref<HTMLButtonElement> }\n  );\n\nexport function IconButton({\n  asChild,\n  variant,\n  size,\n  className,\n  loading,\n  disabled,\n  type,\n  ref,\n  ...props\n}: IconButtonProps) {\n  const blocked = disabled || loading;\n  const attrs = {\n    ...props,\n    className: cn(action({ variant, size }), className),\n    \"aria-busy\": loading || undefined,\n    \"data-state\": loading ? \"loading\" : disabled ? \"disabled\" : \"idle\",\n    \"data-disabled\": blocked ? \"\" : undefined,\n    \"data-slot\": \"icon-button\",\n  };\n  if (asChild)\n    return (\n      <Slot.Root\n        {...attrs}\n        ref={ref}\n        inert={blocked || undefined}\n        aria-disabled={blocked || undefined}\n      />\n    );\n  return (\n    <button {...attrs} ref={ref} type={type ?? \"button\"} disabled={blocked} />\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/icon-button.css",
+      "content": "@layer components {\n  .kh-icon-button {\n    border: var(--stroke) solid var(--border);\n    cursor: pointer;\n  }\n  .kh-icon-button-md {\n    inline-size: calc(var(--touch-target) + var(--stroke));\n    block-size: calc(var(--touch-target) + var(--stroke));\n  }\n  .kh-icon-button[data-disabled] {\n    border-style: dashed;\n  }\n  .kh-icon-button[aria-busy] {\n    cursor: progress;\n    border-style: dotted;\n  }\n  @media (hover: hover) and (prefers-reduced-motion: no-preference) {\n    .kh-icon-button {\n      transition: rotate var(--duration-normal) var(--ease-paper);\n    }\n    .kh-icon-button:not([data-disabled]):hover {\n      rotate: var(--tilt-hover);\n    }\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}
