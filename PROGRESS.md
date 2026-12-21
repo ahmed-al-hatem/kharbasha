@@ -201,3 +201,9 @@ Typecheck, lint, tests and build passed for the three workspace packages. All 18
 ## Phases 4 and 5
 
 FR-200 through FR-203 are implemented for the 28 approved components. Documentation includes MDX guides, imported previews, generated search, Open Graph, sitemap and llms.txt. See [QA.md](QA.md) for the separate worktree review and contact points for further testing. All four root commands passed with 83 tests. The preview remains on dev pending NFR-03 profiling, NFR-04 browser coverage and clean installation verification. Every unchecked component entry is deferred for missing design by owner decision. No P2 or P3 components are included.
+
+## Handover review · 21 December 2026 (Claude Code)
+
+- [x] Task 0 · `CLAUDE.md` created with context, approved decisions, fixed rules and commands.
+- [x] Task 1 · Independent review in [REVIEW.md](REVIEW.md). typecheck, lint, test (83/83) and build pass. axe 0 violations in 128 Chromium snapshots. gitleaks 0 across dev, main and the worktree bundle.
+- [ ] P0 gate is **open**: 9 of 19 P0 components are missing (FR-061 Textarea and Label, FR-062, FR-063, FR-068, FR-072). Awaiting owner decision before fixes.
