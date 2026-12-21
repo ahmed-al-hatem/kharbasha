@@ -39,7 +39,7 @@
 7. لا أسرار (مفاتيح، توكنز، كلمات مرور) في أي ملف بالمستودع.
 8. اسأل المالك قبل: الدمج في `main`، النشر على npm، جعل المستودع عاماً، نشر production، حذف ملفات أو مكوّنات،
    إعادة كتابة تاريخ Git، أو تغيير أي قرار من الجدول أعلاه.
-9. لا تثق بادعاءات الوكيل السابق (`handoff/`) دون تحقق فعلي بأوامر.
+9. لا تثق بادعاءات الوكيل السابق دون تحقق فعلي بأوامر. تسليمه (`handoff/`) نُقل إلى المستودع الخاص `ahmed-al-hatem/kharbasha-handoff-archive`.
 
 ## الـStack
 React 19 + TypeScript strict · Tailwind CSS v4 + CSS variables · Radix UI · cva + clsx + tailwind-merge · Lucide ·
@@ -48,7 +48,7 @@ React Hook Form + Zod · Vitest + Testing Library + vitest-axe · Next.js App Ro
 ## البنية
 - `packages/tokens` توليد `tokens.css`/`tokens.json` · `packages/ui` المكوّنات (`src/components`) ·
   `packages/cli` الـCLI (`bin.mjs`, `install.mjs`, `generate.mjs`) · `apps/docs` موقع Next.js ·
-  `registry/` سجل JSON مولَّد · `docs/` و`examples/` محتوى صفحات المكوّنات · `handoff/` أرشيف التسليم (لا يُنشر).
+  `registry/` سجل JSON مولَّد · `docs/` و`examples/` محتوى صفحات المكوّنات · `.github/readme/` صور README.
 - ملفات الحالة: `PROGRESS.md` · `DECISIONS.md` · `QA.md` · `GAPS.md` · `CHANGELOG.md`.
 
 ## الأوامر (من الجذر، pnpm 11.25.0، Node ≥ 22.12)
@@ -67,18 +67,20 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - المهمة 0 (هذا الملف): ✅
 - المهمة 1 (مراجعة مستقلة): ✅ التقرير في `REVIEW.md`.
 - المهمة 2 (الإصلاحات): ✅ كل P0 مكتمل (19 من 19)، و37 مكوّناً إجمالاً، و109 اختبارات ناجحة. التفاصيل في `REVIEW.md` §6.
-- المهمة 3 (Vercel): ✅ (عدا DNS) مشروع `kharbasha-docs` (`prj_pMoLK5DwHmtjZyWR3zth1ddQnOSA`) في فريق `ahmed-al-hatems-projects`،
+- المهمة 3 (Vercel): ✅ مشروع `kharbasha-docs` (`prj_pMoLK5DwHmtjZyWR3zth1ddQnOSA`) في فريق `ahmed-al-hatems-projects`،
   مربوط بـGitHub. فرع `main` = Production، و`dev` والفروع الأخرى = Preview. Root Directory هو `apps/docs`، والبناء
   `cd ../.. && pnpm turbo run build --filter=@kharbasha/docs...` على Node 22.x. الحماية: Vercel Authentication (Standard
   Protection)، أي أن المعاينات محمية والدومين المخصص عام. `DOCS_ORIGIN` مضبوط للـProduction فقط، والمعاينات تستخدم
-  `VERCEL_BRANCH_URL`. الدومين `kharbasha.ahmadhatem.dev` ينتظر سجل CNAME في Cloudflare يضيفه المالك (DNS only).
+  `VERCEL_BRANCH_URL`. الدومين `https://kharbasha.ahmadhatem.dev` **يعمل** (CNAME في Cloudflare بوضع DNS only، وشهادة Let's Encrypt).
   PR #1 (`dev` → `main`) دُمج بموافقة المالك. **أي دمج لاحق في `main` يحتاج موافقة جديدة** لأنه ينشر production.
 - المهمة 4 (QA): ✅ Chromium وFirefox وWebKit: 0 مخالفات axe في 164 لقطة لكل محرك، و5/5 اختبارات كيبورد. Lighthouse:
   desktop 100 في كل الفئات، وmobile أداء 96 و91، وCLS 0. التثبيت النظيف في Next.js وVite ناجح. التفاصيل في `QA.md`.
 - المهمة 5 (تجهيز الإصدار): ✅ README وCHANGELOG وبيانات `package.json`، والحزمة نظيفة (`publint` يمر). خطوات النشر العام
-  في `RELEASE.md`، وكل خطوة تحتاج موافقة. PR الإصدار `dev` → `main` مفتوح **ولا يُدمج** دون موافقة المالك.
+  في `RELEASE.md`، وكل خطوة تحتاج موافقة. PR #2 (`dev` → `main`) دُمج بموافقة المالك في 2026-12-21 (`4b41c59`)، وproduction محدَّث وREADY.
 - الترخيص: MIT (قرار المالك، 2026-12-21).
-- قرار معلّق: مصير `handoff/` قبل جعل المستودع عاماً.
+- `handoff/` نُقل إلى `ahmed-al-hatem/kharbasha-handoff-archive` (خاص)، وحُذف من هنا (2026-12-21) دون إعادة كتابة التاريخ، فما زال في الـcommit `f4dfbb6`.
+- معلّق: النشر على npm، وجعل المستودع عاماً. انظر `RELEASE.md`.
+- تحسين صغير لاحق: روابط preload للخطوط تتكرر مرتين في `<head>` (React يرفعها)، وهذا غير ضار.
 - الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 
 ## ملاحظات تقنية
