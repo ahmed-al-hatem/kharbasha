@@ -66,7 +66,12 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - المهمة 0 (هذا الملف): ✅
 - المهمة 1 (مراجعة مستقلة): ✅ التقرير في `REVIEW.md`.
 - المهمة 2 (الإصلاحات): ✅ كل P0 مكتمل (19 من 19)، و37 مكوّناً إجمالاً، و109 اختبارات ناجحة. التفاصيل في `REVIEW.md` §6.
-- المهام 3–5 (Vercel Preview، QA، تجهيز الإصدار): لم تبدأ.
+- المهمة 3 (Vercel): 🔄 مشروع `kharbasha-docs` (`prj_pMoLK5DwHmtjZyWR3zth1ddQnOSA`) في فريق `ahmed-al-hatems-projects`،
+  مربوط بـGitHub. فرع `main` = Production، و`dev` والفروع الأخرى = Preview. Root Directory هو `apps/docs`، والبناء
+  `cd ../.. && pnpm turbo run build --filter=@kharbasha/docs...` على Node 22.x. الحماية: Vercel Authentication (Standard
+  Protection)، أي أن المعاينات محمية والدومين المخصص عام. `DOCS_ORIGIN` مضبوط للـProduction فقط، والمعاينات تستخدم
+  `VERCEL_BRANCH_URL`. الدومين `kharbasha.ahmadhatem.dev` ينتظر سجل CNAME في Cloudflare يضيفه المالك (DNS only).
+- المهام 4–5 (QA، تجهيز الإصدار): لم تبدأ.
 
 ## ملاحظات تقنية
 - مكوّن جديد = `components/x.tsx` + `styles/x.css` (يُستورد في `styles/tokens.css`، والـlint يتحقق) + `x.test.tsx`

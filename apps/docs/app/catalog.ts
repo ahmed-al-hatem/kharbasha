@@ -63,4 +63,7 @@ export const pages = [
   ...slugs.map((s) => ["/components/" + s, label(s)]),
   ["/blocks", "Blocks"],
 ];
-export const origin = process.env.DOCS_ORIGIN || "http://localhost:3000";
+// DOCS_ORIGIN is set for Production on Vercel. Previews fall back to their branch URL.
+const vercelHost = process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+export const origin =
+  process.env.DOCS_ORIGIN || (vercelHost ? "https://" + vercelHost : "http://localhost:3000");
