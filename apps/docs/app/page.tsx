@@ -90,7 +90,7 @@ export default function Home() {
         </div>
         <div className="desk">
           <div className="aside-note">
-            Try it out!
+            <bdi>Try it out!</bdi>
             <svg viewBox="0 0 90 50" aria-hidden="true">
               <path d="M5 6 Q45 2 75 40 L55 34 M75 40 74 21" />
             </svg>
