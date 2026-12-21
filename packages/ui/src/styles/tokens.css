@@ -18,6 +18,7 @@
 @import "./collapsible.css";
 @import "./aspect-ratio.css";
 @import "./scroll-area.css";
+@import "./kbd.css";
 @source "../components";
 @source "../lib";
 @layer base {

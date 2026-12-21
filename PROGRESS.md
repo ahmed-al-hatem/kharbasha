@@ -85,7 +85,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-110 · Phase 3 · Table (basic)
 - [x] FR-111 · Phase 3 · Alert
 - [x] FR-112 · Phase 3 · Progress
-- [ ] FR-113 · Phase 3 · Typography components, Kbd
+- [x] FR-113 · Phase 3 · Typography components, Kbd
 - [ ] FR-114 · Phase 3 · Empty State · Deferred Empty State
 - [ ] FR-120 · Phase 3 · Alert Dialog · Deferred Alert Dialog
 - [ ] FR-121 · Phase 3 · Sheet (side panel), Drawer (mobile bottom sheet) · Deferred Sheet
@@ -169,7 +169,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P1 · Alert
 - [x] P1 · Progress
 - [x] P1 · Typography
-- [ ] P1 · Kbd
+- [x] P1 · Kbd
 - Deferred P1 · Empty State (owner deferred missing reference)
 - Deferred P1 · Alert Dialog (owner deferred missing reference)
 - Deferred P1 · Sheet (owner deferred missing reference)
