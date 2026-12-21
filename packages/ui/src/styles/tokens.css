@@ -38,3 +38,12 @@
     }
   }
 }
+@media (any-pointer: coarse) {
+  :is(button, a, input, [role="button"]):is([data-slot], [class*="kh-"], [class*="kb-"]),
+  :is([data-slot="sidebar"], [data-slot="breadcrumb"], [data-slot="toggle-group"]) :is(button, a) {
+    min-inline-size: var(--touch-target);
+    min-block-size: var(--touch-target);
+    &:where(a) { display: inline-flex; }
+    align-items: center;
+  }
+}

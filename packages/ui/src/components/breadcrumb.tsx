@@ -25,6 +25,7 @@ export function BreadcrumbRoot({
 }: BreadcrumbProps) {
   return (
     <nav
+      data-slot="breadcrumb"
       aria-label="Breadcrumb"
       className={cn(trail({ size, variant }), className)}
       {...props}

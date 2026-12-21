@@ -79,7 +79,7 @@
     },
     {
       "path": "styles/base.css",
-      "content": "@layer base {\n  :focus-visible { outline: var(--focus-width) dashed var(--ring); outline-offset: var(--focus-offset); }\n  body { background-color: var(--background); color: var(--foreground); font-family: var(--font-text); font-size: var(--text-base); }\n}\n@layer base {\n  :lang(ar):where(body,button,input,h1,h2,h3,h4,p) {line-height: var(--leading-ar);}\n  @media (prefers-reduced-motion: reduce) {\n    :where([data-slot], [class*=\"kh-\"], [class*=\"kb-\"], [data-radix-popper-content-wrapper]) {\n      transition: none !important;\n      animation: none !important;\n    }\n  }\n}\n",
+      "content": "@layer base {\n  :focus-visible { outline: var(--focus-width) dashed var(--ring); outline-offset: var(--focus-offset); }\n  body { background-color: var(--background); color: var(--foreground); font-family: var(--font-text); font-size: var(--text-base); }\n}\n@layer base {\n  :lang(ar):where(body,button,input,h1,h2,h3,h4,p) {line-height: var(--leading-ar);}\n  @media (prefers-reduced-motion: reduce) {\n    :where([data-slot], [class*=\"kh-\"], [class*=\"kb-\"], [data-radix-popper-content-wrapper]) {\n      transition: none !important;\n      animation: none !important;\n    }\n  }\n}\n@media (any-pointer: coarse) {\n  :is(button, a, input, [role=\"button\"]):is([data-slot], [class*=\"kh-\"], [class*=\"kb-\"]),\n  :is([data-slot=\"sidebar\"], [data-slot=\"breadcrumb\"], [data-slot=\"toggle-group\"]) :is(button, a) {\n    min-inline-size: var(--touch-target);\n    min-block-size: var(--touch-target);\n    &:where(a) { display: inline-flex; }\n    align-items: center;\n  }\n}\n",
       "type": "registry:style"
     }
   ]
