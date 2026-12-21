@@ -168,7 +168,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P1 · Table
 - [x] P1 · Alert
 - [x] P1 · Progress
-- [ ] P1 · Typography
+- [x] P1 · Typography
 - [ ] P1 · Kbd
 - Deferred P1 · Empty State (owner deferred missing reference)
 - Deferred P1 · Alert Dialog (owner deferred missing reference)
