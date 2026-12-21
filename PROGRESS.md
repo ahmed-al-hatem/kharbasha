@@ -180,7 +180,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] P1 · Menubar
 - [x] P1 · Breadcrumb
 - Deferred P1 · Pagination (owner deferred missing reference)
-- [ ] P1 · Navigation Menu
+- [x] P1 · Navigation Menu
 - [x] P1 · Sidebar
 - [x] P1 · Accordion
 - [x] P1 · Collapsible
