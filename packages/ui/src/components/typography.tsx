@@ -1,5 +1,5 @@
 import { Slot } from "radix-ui";
-import type { ComponentPropsWithRef } from "react";
+import { createElement, type HTMLAttributes, type Ref } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
@@ -29,8 +29,9 @@ const type = cva("wrap-anywhere rtl:leading-ar", {
   },
   defaultVariants: { variant: "body" },
 });
-export type TypographyProps = ComponentPropsWithRef<"span"> &
-  VariantProps<typeof type> & { asChild?: boolean };
+export type TypographyProps = HTMLAttributes<HTMLElement> & {
+  ref?: Ref<HTMLElement>;
+} & VariantProps<typeof type> & { asChild?: boolean };
 export function Typography({
   asChild,
   variant,
@@ -40,12 +41,11 @@ export function Typography({
 }: TypographyProps) {
   const tag = variant ?? "body";
   const Component = asChild ? Slot.Root : elements[tag];
-  return (
-    <Component
-      {...props}
-      data-slot="typography"
-      data-variant={tag}
-      className={cn(type({ variant: tag, size }), className)}
-    />
-  );
+  const attributes = {
+    ...props,
+    "data-slot": "typography",
+    "data-variant": tag,
+    className: cn(type({ variant: tag, size }), className),
+  };
+  return createElement(Component, attributes);
 }
