@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { slugs } from "../app/catalog.ts";
 test("each route has a real demo, source registry, props and usage", () => {
-  assert.equal(new Set(slugs).size, 33);
+  assert.equal(new Set(slugs).size, 34);
   for (const slug of slugs) {
     const doc = readFileSync("../../docs/" + slug + ".md", "utf8");
     assert.ok(doc.includes("|") && doc.includes("```"), slug);

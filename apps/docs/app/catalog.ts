@@ -10,6 +10,7 @@ export const groups = {
     "checkbox",
     "radio-group",
     "switch",
+    "select",
     "toggle-group",
   ],
   Display: [
