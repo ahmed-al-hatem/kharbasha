@@ -56,7 +56,7 @@ Source: `dev` after `fix/icon-svg-size` and `fix/docs-font-cls`. Local productio
 
 Keyboard smoke: Dialog open, Tab trap and Escape focus return; Select keyboard choice; Dropdown Menu End and Escape; theme and RTL toggles; Ctrl+K search to a component page. Edge uses Chromium. Real Safari on macOS/iOS, prior browser versions, screen readers and touch devices were not tested.
 
-Screenshots at 1440 × 900 match `handoff/screenshots/Kharbasha.png`: 0.5% (Chromium), 1.7% (WebKit) and 2.1% (Firefox) of pixels differ, mostly the component count (28 → 37) and font rasterization.
+Screenshots at 1440 × 900 match `handoff/screenshots/Kharbasha.png` (now in the private archive repo `ahmed-al-hatem/kharbasha-handoff-archive`): 0.5% (Chromium), 1.7% (WebKit) and 2.1% (Firefox) of pixels differ, mostly the component count (28 → 37) and font rasterization.
 
 Fixed during QA: `Icon` passed `var(--icon-*)` as SVG presentation attributes, which WebKit rejects with an error per icon. Icons are now sized in CSS through `[data-kh-icon]` with zero specificity.
 

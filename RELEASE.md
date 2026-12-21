@@ -24,7 +24,7 @@
 - [ ] اختياري: تحويل `kharbasha-docs.vercel.app` إلى الدومين الرئيسي.
 
 ## 3. جعل المستودع عاماً
-- [ ] **مجلد `handoff/`:** فيه تقارير الوكيل السابق، و`worktrees.bundle` (تاريخ Git الكامل للفروع المحلية، فحصته gitleaks بلا أسرار)، ولقطات شاشة. القرار: حذفه، أو نقله إلى مستودع خاص منفصل، أو إبقاؤه. **الحذف يحتاج موافقتك.**
+- [x] **مجلد `handoff/`** نُقل إلى المستودع الخاص [`ahmed-al-hatem/kharbasha-handoff-archive`](https://github.com/ahmed-al-hatem/kharbasha-handoff-archive) (تحققت من مطابقة الـ29 ملفاً بـSHA-256)، ثم حُذف من هنا (2026-12-21). لم يُعَد كتابة التاريخ، فالمحتوى ما زال في الـcommit `f4dfbb6`، وهو بلا أسرار حسب فحص gitleaks.
 - [ ] الملفات المرجعية `DESIGN.md` و`INVENTORY.md` و`EVIDENCE.md` تصف موقعاً مرجعياً خارجياً. راجع إن كان نشرها عاماً مناسباً.
 - [ ] إعادة فحص الأسرار مباشرة قبل التحويل: `gitleaks git --log-opts="--all"`. آخر نتيجة: 0.
 - [ ] إضافة `CONTRIBUTING.md` و`SECURITY.md` وقوالب Issues.
