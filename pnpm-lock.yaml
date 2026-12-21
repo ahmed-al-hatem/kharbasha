@@ -35,6 +35,9 @@ importers:
       typescript-eslint:
         specifier: 8.48.1
         version: 8.48.1(eslint@9.39.1(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
+      zod:
+        specifier: 4.3.5
+        version: 4.3.5
 
   packages/tokens: {}
 
