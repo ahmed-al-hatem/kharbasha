@@ -23,6 +23,11 @@
 @import "./navigation-menu.css";
 @import "./menubar.css";
 @import "./input-otp.css";
+@import "./label.css";
+@import "./textarea.css";
+@import "./checkbox.css";
+@import "./radio-group.css";
+@import "./switch.css";
 @source "../components";
 @source "../lib";
 @layer base {

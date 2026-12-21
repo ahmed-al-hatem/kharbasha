@@ -1,0 +1,7 @@
+@layer components {
+  .kh-label[data-disabled],
+  .kh-label:has(+ :disabled) {
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+  }
+}

@@ -25,3 +25,10 @@ for (const dir of ["components", "styles", "lib"]) {
       });
   }
 }
+// Every component stylesheet must be imported by the entry stylesheet.
+const entry = readFileSync(join(root, "styles/tokens.css"), "utf8");
+for (const file of readdirSync(join(root, "styles")))
+  if (file.endsWith(".css") && file !== "tokens.css" && !entry.includes('"./' + file + '"')) {
+    console.error(join(root, "styles", file), "not imported by styles/tokens.css");
+    process.exitCode = 1;
+  }

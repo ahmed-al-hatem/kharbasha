@@ -1,0 +1,33 @@
+@layer components {
+  .kh-radio {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-radio:enabled:hover {
+    border-color: var(--ring);
+  }
+  .kh-radio-dot {
+    inline-size: 50%;
+    block-size: 50%;
+    background-color: var(--primary-foreground);
+  }
+  .kh-radio:enabled:active {
+    box-shadow: none;
+  }
+}
+@layer utilities {
+  .kh-radio[data-state="checked"] {
+    background-color: var(--primary);
+  }
+  .kh-radio:disabled {
+    background-color: var(--muted);
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .kh-radio:disabled .kh-radio-dot {
+    background-color: var(--muted-foreground);
+  }
+  .kh-radio-group[aria-invalid]:not([aria-invalid="false"]) .kh-radio {
+    border-color: var(--destructive);
+    border-style: dashed;
+  }
+}

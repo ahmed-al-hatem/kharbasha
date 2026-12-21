@@ -1,0 +1,48 @@
+@layer components {
+  .kh-switch {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-switch[data-size="sm"] { --switch-travel: var(--space-4); }
+  .kh-switch[data-size="md"] { --switch-travel: var(--space-5); }
+  .kh-switch[data-size="lg"] { --switch-travel: var(--space-6); }
+  .kh-switch-thumb {
+    border: var(--stroke-thin) solid var(--border);
+    translate: 0;
+  }
+  .kh-switch[data-state="checked"] .kh-switch-thumb {
+    translate: var(--switch-travel);
+  }
+  .kh-switch[data-state="checked"]:dir(rtl) .kh-switch-thumb {
+    translate: calc(var(--switch-travel) * -1);
+  }
+  .kh-switch:enabled:hover {
+    border-color: var(--ring);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kh-switch-thumb {
+      transition: translate var(--duration-fast) var(--ease-paper);
+    }
+  }
+}
+@layer utilities {
+  .kh-switch[data-state="checked"] {
+    background-color: var(--primary);
+  }
+  .kh-switch:disabled {
+    border-style: dashed;
+    box-shadow: none;
+    opacity: 1;
+  }
+  .kh-switch:disabled .kh-switch-thumb {
+    background-color: var(--muted);
+    border-style: dashed;
+  }
+  .kh-switch[aria-busy="true"] {
+    cursor: progress;
+    border-style: dotted;
+  }
+  .kh-switch[aria-invalid]:not([aria-invalid="false"]) {
+    border-color: var(--destructive);
+    border-style: dashed;
+  }
+}

@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Snippet } from "./copy";
+import { slugs } from "./catalog";
 const features = [
   [
     Languages,
@@ -68,7 +69,7 @@ export default function Home() {
             for the web<span className="dot">.</span>
           </Typography>
           <Typography variant="lead">
-            A collection of 28 accessible React components with paper edges, ink
+            A collection of {slugs.length} accessible React components with paper edges, ink
             shadows and code you own.
           </Typography>
           <div className="actions">

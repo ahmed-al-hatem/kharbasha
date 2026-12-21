@@ -5,6 +5,11 @@ export const groups = {
     "icon-button",
     "input",
     "input-otp",
+    "textarea",
+    "label",
+    "checkbox",
+    "radio-group",
+    "switch",
     "toggle-group",
   ],
   Display: [

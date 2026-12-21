@@ -1,0 +1,23 @@
+{
+  "name": "radio-group",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/radio-group.tsx",
+      "content": "\"use client\";\nimport { RadioGroup as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\nimport { useDirection } from \"../providers\";\n\nexport const radioVariants = cva(\n  \"kh-radio inline-grid shrink-0 place-items-center cursor-pointer rounded-circle border-border bg-input shadow-pressed disabled:cursor-not-allowed\",\n  {\n    variants: {\n      size: { sm: \"size-4\", md: \"size-5\", lg: \"size-6\" },\n    },\n    defaultVariants: { size: \"md\" },\n  },\n);\n\nexport type RadioGroupProps = ComponentProps<typeof Primitive.Root> & {\n  invalid?: boolean;\n};\n\nexport function RadioGroupRoot({\n  className,\n  orientation = \"vertical\",\n  dir,\n  invalid,\n  \"aria-invalid\": ariaInvalid,\n  ...props\n}: RadioGroupProps) {\n  const direction = useDirection(dir);\n  return (\n    <Primitive.Root\n      data-slot=\"radio-group\"\n      dir={direction}\n      orientation={orientation}\n      aria-invalid={invalid ?? ariaInvalid}\n      className={cn(\n        \"kh-radio-group flex gap-3 font-text text-foreground\",\n        orientation === \"vertical\" ? \"flex-col\" : \"flex-row flex-wrap\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport type RadioGroupItemProps = ComponentProps<typeof Primitive.Item> &\n  VariantProps<typeof radioVariants>;\n\nexport function RadioGroupItem({\n  size,\n  className,\n  ...props\n}: RadioGroupItemProps) {\n  return (\n    <Primitive.Item\n      data-slot=\"radio-group-item\"\n      data-size={size ?? \"md\"}\n      className={cn(radioVariants({ size }), className)}\n      {...props}\n    >\n      <Primitive.Indicator className=\"kh-radio-dot block rounded-circle\" />\n    </Primitive.Item>\n  );\n}\n\nexport const RadioGroup = Object.assign(RadioGroupRoot, {\n  Root: RadioGroupRoot,\n  Item: RadioGroupItem,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/radio-group.css",
+      "content": "@layer components {\n  .kh-radio {\n    border: var(--stroke) solid var(--border);\n  }\n  .kh-radio:enabled:hover {\n    border-color: var(--ring);\n  }\n  .kh-radio-dot {\n    inline-size: 50%;\n    block-size: 50%;\n    background-color: var(--primary-foreground);\n  }\n  .kh-radio:enabled:active {\n    box-shadow: none;\n  }\n}\n@layer utilities {\n  .kh-radio[data-state=\"checked\"] {\n    background-color: var(--primary);\n  }\n  .kh-radio:disabled {\n    background-color: var(--muted);\n    border-style: dashed;\n    box-shadow: none;\n  }\n  .kh-radio:disabled .kh-radio-dot {\n    background-color: var(--muted-foreground);\n  }\n  .kh-radio-group[aria-invalid]:not([aria-invalid=\"false\"]) .kh-radio {\n    border-color: var(--destructive);\n    border-style: dashed;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

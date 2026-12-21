@@ -1,0 +1,23 @@
+{
+  "name": "switch",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/switch.tsx",
+      "content": "\"use client\";\nimport { Switch as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nexport const switchVariants = cva(\n  \"kh-switch inline-flex shrink-0 items-center cursor-pointer rounded-full border-border bg-muted p-0.5 shadow-pressed disabled:cursor-not-allowed\",\n  {\n    variants: {\n      size: {\n        sm: \"h-5 w-9\",\n        md: \"h-6 w-11\",\n        lg: \"h-7 w-13\",\n      },\n    },\n    defaultVariants: { size: \"md\" },\n  },\n);\n\nexport type SwitchProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof switchVariants> & {\n    invalid?: boolean;\n    loading?: boolean;\n  };\n\nexport function Switch({\n  size,\n  className,\n  invalid,\n  loading,\n  disabled,\n  \"aria-invalid\": ariaInvalid,\n  ...props\n}: SwitchProps) {\n  return (\n    <Primitive.Root\n      data-slot=\"switch\"\n      data-size={size ?? \"md\"}\n      aria-invalid={invalid ?? ariaInvalid}\n      aria-busy={loading || undefined}\n      disabled={disabled || loading}\n      className={cn(switchVariants({ size }), className)}\n      {...props}\n    >\n      <Primitive.Thumb className=\"kh-switch-thumb block aspect-square h-full rounded-circle bg-card\" />\n    </Primitive.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/switch.css",
+      "content": "@layer components {\n  .kh-switch {\n    border: var(--stroke) solid var(--border);\n  }\n  .kh-switch[data-size=\"sm\"] { --switch-travel: var(--space-4); }\n  .kh-switch[data-size=\"md\"] { --switch-travel: var(--space-5); }\n  .kh-switch[data-size=\"lg\"] { --switch-travel: var(--space-6); }\n  .kh-switch-thumb {\n    border: var(--stroke-thin) solid var(--border);\n    translate: 0;\n  }\n  .kh-switch[data-state=\"checked\"] .kh-switch-thumb {\n    translate: var(--switch-travel);\n  }\n  .kh-switch[data-state=\"checked\"]:dir(rtl) .kh-switch-thumb {\n    translate: calc(var(--switch-travel) * -1);\n  }\n  .kh-switch:enabled:hover {\n    border-color: var(--ring);\n  }\n  @media (prefers-reduced-motion: no-preference) {\n    .kh-switch-thumb {\n      transition: translate var(--duration-fast) var(--ease-paper);\n    }\n  }\n}\n@layer utilities {\n  .kh-switch[data-state=\"checked\"] {\n    background-color: var(--primary);\n  }\n  .kh-switch:disabled {\n    border-style: dashed;\n    box-shadow: none;\n    opacity: 1;\n  }\n  .kh-switch:disabled .kh-switch-thumb {\n    background-color: var(--muted);\n    border-style: dashed;\n  }\n  .kh-switch[aria-busy=\"true\"] {\n    cursor: progress;\n    border-style: dotted;\n  }\n  .kh-switch[aria-invalid]:not([aria-invalid=\"false\"]) {\n    border-color: var(--destructive);\n    border-style: dashed;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}
