@@ -39,6 +39,12 @@
   body { background-color: var(--background); color: var(--foreground); font-family: var(--font-text); font-size: var(--text-base); }
 }
 @layer base {
+  :where(svg[data-kh-icon]) { stroke-width: var(--stroke); }
+  :where(svg[data-kh-icon="sm"]) { inline-size: var(--icon-sm); block-size: var(--icon-sm); }
+  :where(svg[data-kh-icon="md"]) { inline-size: var(--icon-md); block-size: var(--icon-md); }
+  :where(svg[data-kh-icon="lg"]) { inline-size: var(--icon-lg); block-size: var(--icon-lg); }
+}
+@layer base {
   :lang(ar):where(body,button,input,h1,h2,h3,h4,p) {line-height: var(--leading-ar);}
   @media (prefers-reduced-motion: reduce) {
     :where([data-slot], [class*="kh-"], [data-radix-popper-content-wrapper]) {
