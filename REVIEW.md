@@ -1,5 +1,7 @@
 # مراجعة مستقلة بعد الاستلام — Kharbasha UI
 
+> ملاحظة (2026-12-21): مجلد `handoff/` المشار إليه هنا نُقل إلى المستودع الخاص [`ahmed-al-hatem/kharbasha-handoff-archive`](https://github.com/ahmed-al-hatem/kharbasha-handoff-archive).
+
 - التاريخ: 2026-12-21 · الفرع: `dev` · المراجَع: `89a8617` (+ commit التسليم `f4dfbb6`)
 - البيئة: Node 22.23.5، pnpm 11.25.0، Chromium (Playwright). كل الأرقام أدناه من أوامر شُغّلت فعلاً في هذه المراجعة.
 - لم يُعدَّل أي كود تشغيلي. أُضيف فقط `CLAUDE.md` وهذا الملف.
