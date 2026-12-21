@@ -1,0 +1,14 @@
+@layer components {
+  .kh-menu-panel {
+    border: var(--stroke) solid var(--border);
+    z-index: var(--z-popover);
+    overflow: auto;
+    max-inline-size: var(--radix-menubar-content-available-width);
+    max-block-size: var(--radix-menubar-content-available-height);
+  }
+  .kh-menu-action:not([data-disabled]):is([data-highlighted], [data-state="open"], :hover, :active) {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    text-decoration: underline;
+  }
+}

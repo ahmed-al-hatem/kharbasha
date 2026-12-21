@@ -21,6 +21,7 @@
 @import "./kbd.css";
 @import "./toggle-group.css";
 @import "./navigation-menu.css";
+@import "./menubar.css";
 @source "../components";
 @source "../lib";
 @layer base {
