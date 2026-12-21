@@ -52,3 +52,22 @@ it("allows a parent to control visibility", async () => {
   expect(onOpenChange).toHaveBeenCalledWith(true);
   expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "false");
 });
+
+it("hides responsive content on narrow screens until the media query is read", async () => {
+  const { renderToString } = await import("react-dom/server");
+  const html = renderToString(
+    <Sidebar>
+      <Sidebar.Trigger>Menu</Sidebar.Trigger>
+      <Sidebar.Content>Links</Sidebar.Content>
+    </Sidebar>,
+  );
+  // Server output: marked pending, content hidden below paper-900 by CSS only.
+  expect(html).toContain("data-pending");
+  expect(html).toContain("max-paper-900:group-data-pending/sidebar:hidden");
+  render(
+    <Sidebar defaultOpen>
+      <Sidebar.Trigger>Menu</Sidebar.Trigger>
+    </Sidebar>,
+  );
+  expect(screen.getByRole("button").closest("[data-slot=sidebar]")).not.toHaveAttribute("data-pending");
+});
