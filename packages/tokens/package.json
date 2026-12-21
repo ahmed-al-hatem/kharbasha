@@ -2,7 +2,7 @@
   "name": "@kharbasha/tokens",
   "version": "0.1.0",
   "description": "Kharbasha design tokens as CSS variables and JSON",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Ahmed Al-Hatem",
   "homepage": "https://kharbasha.ahmadhatem.dev",
   "bugs": {

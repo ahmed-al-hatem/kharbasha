@@ -1,7 +1,7 @@
 {
   "name": "kharbasha-workspace",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Ahmed Al-Hatem",
   "homepage": "https://kharbasha.ahmadhatem.dev",
   "bugs": {

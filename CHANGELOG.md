@@ -39,8 +39,11 @@ First version. Not published on npm.
 - Lighthouse: 100 in every category on desktop; mobile performance 96 (home) and 91 (component page); cumulative layout shift 0.
 - Clean installs verified in new Next.js 16 and Vite 8 projects.
 
+### License
+
+- Released under the MIT License.
+
 ### Known limits
 
 - Not yet tested on real Safari devices, prior browser versions, screen readers or touch hardware.
 - 17 P1 components are deferred until they have designs, including Combobox, Popover, Command, Calendar and Date Picker.
-- License not yet chosen.
