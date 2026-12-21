@@ -1,0 +1,23 @@
+{
+  "name": "label",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/label.tsx",
+      "content": "\"use client\";\nimport { Label as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nexport const labelVariants = cva(\n  \"kh-label inline-flex items-center gap-1 font-text font-semibold text-foreground leading-normal select-none rtl:leading-ar\",\n  {\n    variants: {\n      size: { sm: \"text-sm\", md: \"text-base\", lg: \"text-lg\" },\n    },\n    defaultVariants: { size: \"md\" },\n  },\n);\n\nexport type LabelProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof labelVariants> & {\n    /** Shows a visual marker. Keep `required` on the control itself. */\n    required?: boolean;\n    disabled?: boolean;\n  };\n\nexport function Label({\n  size,\n  required,\n  disabled,\n  className,\n  children,\n  ...props\n}: LabelProps) {\n  return (\n    <Primitive.Root\n      data-slot=\"label\"\n      data-disabled={disabled ? \"\" : undefined}\n      className={cn(labelVariants({ size }), className)}\n      {...props}\n    >\n      {children}\n      {required && (\n        <span aria-hidden=\"true\" className=\"kh-label-required text-destructive\">\n          *\n        </span>\n      )}\n    </Primitive.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/label.css",
+      "content": "@layer components {\n  .kh-label[data-disabled],\n  .kh-label:has(+ :disabled) {\n    color: var(--muted-foreground);\n    cursor: not-allowed;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

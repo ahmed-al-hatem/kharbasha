@@ -1,6 +1,11 @@
 "use client";
 import dynamic from "next/dynamic";
 const demos: Record<string, React.ComponentType> = {
+  "label": dynamic(() => import("../../../examples/label")),
+  "textarea": dynamic(() => import("../../../examples/textarea")),
+  "checkbox": dynamic(() => import("../../../examples/checkbox")),
+  "radio-group": dynamic(() => import("../../../examples/radio-group")),
+  "switch": dynamic(() => import("../../../examples/switch")),
   accordion: dynamic(() => import("../../../examples/accordion")),
   alert: dynamic(() => import("../../../examples/alert")),
   "aspect-ratio": dynamic(() => import("../../../examples/aspect-ratio")),

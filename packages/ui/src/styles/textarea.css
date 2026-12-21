@@ -1,0 +1,31 @@
+@layer components {
+  .kh-textarea {
+    border-width: var(--stroke);
+    border-style: solid;
+  }
+  .kh-textarea:enabled:not([readonly]):hover {
+    border-color: var(--ring);
+  }
+  .kh-textarea:enabled:not([readonly]):active {
+    outline: var(--stroke) solid var(--ring);
+  }
+}
+@layer utilities {
+  .kh-textarea:is([readonly], :disabled) {
+    background-color: var(--muted);
+    color: var(--foreground);
+    box-shadow: none;
+  }
+  .kh-textarea:disabled {
+    color: var(--muted-foreground);
+    border-style: dashed;
+  }
+  .kh-textarea[aria-busy="true"] {
+    cursor: progress;
+    border-style: dotted;
+  }
+  .kh-textarea[aria-invalid]:not([aria-invalid="false"]):enabled {
+    border-color: var(--destructive);
+    border-style: dashed;
+  }
+}
