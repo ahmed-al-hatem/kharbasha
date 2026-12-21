@@ -173,7 +173,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - Deferred P1 · Empty State (owner deferred missing reference)
 - Deferred P1 · Alert Dialog (owner deferred missing reference)
 - Deferred P1 · Sheet (owner deferred missing reference)
-- [ ] P1 · Drawer
+- [x] P1 · Drawer
 - Deferred P1 · Popover (owner deferred missing reference)
 - Deferred P1 · Hover Card (owner deferred missing reference)
 - Deferred P1 · Context Menu (owner deferred missing reference)

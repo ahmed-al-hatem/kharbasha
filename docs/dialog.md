@@ -21,3 +21,5 @@ Use a short title and a visible close action. The panel includes its portal and 
 | Title, Description | asChild, className, ref, native props | Supply an accessible name and summary. |
 
 Enter or Space activates the trigger. Tab stays inside a modal. Escape closes and returns focus. Open and closed states use data-state. Keep the close label localized. During submission, place a busy state on the submitting action.
+
+On mobile widths below the paper-560 breakpoint the default adaptive presentation becomes a bottom drawer. Pass presentation="dialog" to keep the centered panel or swipeToClose={false} to disable the gesture. Content with asChild omits the handle.

@@ -1,3 +1,4 @@
+"use client";
 import { Sidebar } from "../packages/ui/src/components/sidebar";
 export default function Example() {
   return (
