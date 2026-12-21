@@ -3,7 +3,7 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "build": {
-      "env": ["DOCS_ORIGIN"],
+      "env": ["DOCS_ORIGIN", "VERCEL_BRANCH_URL", "VERCEL_URL"],
       "dependsOn": [
         "^build"
       ],
