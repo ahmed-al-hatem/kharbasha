@@ -2,7 +2,7 @@
 
 ## Release boundary
 
-The [approved inventory](GAPS.md) covers 10 P0 and 18 P1 components. The 26 missing designs remain on hold, including Command and Field. The documentation uses Dialog and Input for search. No public registry deployment or promotion to main.
+The approved inventory (GAPS.md, now in the private archive) covers 10 P0 and 18 P1 components. The 26 missing designs remain on hold, including Command and Field. The documentation uses Dialog and Input for search. No public registry deployment or promotion to main.
 
 ## Reproduction
 
