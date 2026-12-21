@@ -112,7 +112,7 @@ export default function Home() {
             <Typography variant="chapter">Project notes</Typography>
             <div className="line">
               <span>Tasks complete</span>
-              <strong>{saved ? 3 : 2} / 4</strong>
+              <strong dir="ltr">{saved ? 3 : 2} / 4</strong>
             </div>
             <Progress
               aria-label="Tasks complete"
@@ -139,14 +139,14 @@ export default function Home() {
                 <div className="line">
                   <span className="task">
                     <Icon icon={Check} />
-                    {saved}
+                    <bdi>{saved}</bdi>
                   </span>
                   <Button
                     size="sm"
                     variant="secondary"
                     onClick={() => save("")}
                   >
-                    <Icon icon={Undo2} />
+                    <Icon icon={Undo2} directional />
                     Undo
                   </Button>
                 </div>

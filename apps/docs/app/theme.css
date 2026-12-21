@@ -525,3 +525,10 @@ aside [data-slot="card"] {
 .hero h1:lang(en) {
   line-height: var(--text-hero--line-height);
 }
+.intro :is(h1, p), .prose > p, .features p {
+  unicode-bidi: plaintext;
+}
+.task {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
