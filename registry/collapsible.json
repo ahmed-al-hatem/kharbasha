@@ -1,0 +1,23 @@
+{
+  "name": "collapsible",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/collapsible.tsx",
+      "content": "\"use client\";\nimport { Collapsible as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nconst root = cva(\"kh-collapsible font-text text-foreground rounded-mini\", {\n  variants: {\n    variant: {\n      paper: \"bg-card text-card-foreground\",\n      note: \"bg-accent text-accent-foreground\",\n    },\n    size: {\n      sm: \"kh-collapsible-sm text-sm\",\n      md: \"text-base\",\n      lg: \"kh-collapsible-lg text-lg\",\n    },\n  },\n  defaultVariants: { variant: \"paper\", size: \"md\" },\n});\nexport type CollapsibleProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof root>;\nexport function CollapsibleRoot({\n  variant,\n  size,\n  className,\n  ...props\n}: CollapsibleProps) {\n  return (\n    <Primitive.Root\n      className={cn(root({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\n\nexport function CollapsibleTrigger({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Trigger>) {\n  return (\n    <Primitive.Trigger\n      className={cn(\"kh-collapsible-trigger\", className)}\n      {...props}\n    />\n  );\n}\nexport function CollapsibleContent({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Content\n      className={cn(\"px-optical-18 pb-4\", className)}\n      {...props}\n    />\n  );\n}\nexport const Collapsible = Object.assign(CollapsibleRoot, {\n  Root: CollapsibleRoot,\n  Trigger: CollapsibleTrigger,\n  Content: CollapsibleContent,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/collapsible.css",
+      "content": "@layer components {\n  .kh-collapsible {\n    --kh-collapsible-pad: var(--optical-14);\n    border: var(--stroke) solid var(--border);\n  }\n  .kh-collapsible-sm { --kh-collapsible-pad: var(--space-2); }\n  .kh-collapsible-lg { --kh-collapsible-pad: var(--space-5); }\n  .kh-collapsible-trigger {\n    display: flex;\n    gap: var(--space-3);\n    align-items: center;\n    justify-content: space-between;\n    inline-size: 100%;\n    min-block-size: var(--touch-target);\n    padding-inline: var(--optical-18);\n    padding-block: var(--kh-collapsible-pad);\n    text-align: start;\n    font-weight: var(--font-weight-semibold);\n    border-radius: var(--radius-mini);\n    cursor: pointer;\n  }\n  .kh-collapsible-trigger::after { content: \"+\" / \"\"; }\n  .kh-collapsible-trigger[data-state=\"open\"]::after { content: \"−\" / \"\"; }\n  .kh-collapsible-trigger:enabled:is(:hover, :active) {\n    text-decoration: underline wavy;\n  }\n  .kh-collapsible-trigger:disabled {\n    text-decoration: line-through;\n    cursor: not-allowed;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

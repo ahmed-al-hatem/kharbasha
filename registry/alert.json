@@ -1,0 +1,24 @@
+{
+  "name": "alert",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "lucide-react@0.555.0"
+  ],
+  "registryDependencies": [
+    "base",
+    "icon"
+  ],
+  "files": [
+    {
+      "path": "components/alert.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport { CircleCheck, CircleAlert, Info, TriangleAlert } from \"lucide-react\";\nimport { Icon } from \"./icon\";\nimport { cn } from \"../lib/utils\";\n\nconst icons = {\n  info: Info,\n  success: CircleCheck,\n  warning: TriangleAlert,\n  error: CircleAlert,\n};\nconst alert = cva(\n  \"kh-alert flex items-start gap-3 rounded-paper shadow-small font-text rtl:leading-ar\",\n  {\n    variants: {\n      variant: {\n        info: \"bg-info text-info-foreground\",\n        success: \"bg-success text-success-foreground\",\n        warning: \"bg-warning text-warning-foreground\",\n        error: \"bg-error text-error-foreground\",\n      },\n      size: { sm: \"p-3 text-sm\", md: \"p-4 text-base\", lg: \"p-6 text-lg\" },\n    },\n    defaultVariants: { size: \"md\", variant: \"info\" },\n  },\n);\nexport type AlertProps = ComponentPropsWithRef<\"div\"> &\n  VariantProps<typeof alert>;\nexport function AlertRoot({\n  className,\n  variant,\n  size,\n  children,\n  role,\n  ...props\n}: AlertProps) {\n  const tone = variant ?? \"info\";\n  return (\n    <div\n      {...props}\n      role={role ?? (tone === \"error\" ? \"alert\" : \"status\")}\n      data-slot=\"alert\"\n      data-variant={tone}\n      data-size={size ?? \"md\"}\n      className={cn(alert({ variant, size }), className)}\n    >\n      <Icon icon={icons[tone]} size={size === \"sm\" ? \"sm\" : \"md\"} />\n      <div className=\"flex min-w-0 flex-col gap-1 wrap-anywhere\">\n        {children}\n      </div>\n    </div>\n  );\n}\nexport function AlertTitle({\n  className,\n  ...props\n}: ComponentPropsWithRef<\"strong\">) {\n  return <strong {...props} className={cn(\"font-bold\", className)} />;\n}\nexport function AlertDescription({\n  className,\n  ...props\n}: ComponentPropsWithRef<\"div\">) {\n  return <div {...props} className={cn(\"leading-body\", className)} />;\n}\nexport const Alert = Object.assign(AlertRoot, {\n  Title: AlertTitle,\n  Description: AlertDescription,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/alert.css",
+      "content": "@layer components {\n  .kh-alert {\n    border: var(--stroke) solid var(--border);\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

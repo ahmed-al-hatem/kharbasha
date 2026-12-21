@@ -1,0 +1,22 @@
+{
+  "name": "input",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/input.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentPropsWithRef } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nexport const inputVariants = cva(\n  \"kb-input w-full min-w-0 min-h-touch-target border-border bg-input font-text text-input-foreground leading-body placeholder:text-muted-foreground disabled:cursor-not-allowed\",\n  {\n    variants: {\n      variant: {\n        paper: \"rounded-paper shadow-small\",\n        compact: \"rounded-mini\",\n      },\n      size: {\n        sm: \"py-optical-6 ps-3 pe-3 text-base\",\n        md: \"py-2 ps-4 pe-4 text-base\",\n        lg: \"py-optical-10 ps-5 pe-5 text-lg\",\n      },\n    },\n    defaultVariants: { variant: \"paper\", size: \"md\" },\n  },\n);\n\nexport type InputProps = Omit<\n  ComponentPropsWithRef<\"input\">,\n  \"size\" | \"children\"\n> &\n  VariantProps<typeof inputVariants> & {\n    htmlSize?: number;\n    onValueChange?: (value: string) => void;\n    loading?: boolean;\n    invalid?: boolean;\n  };\n\nexport function Input({\n  variant,\n  size,\n  htmlSize,\n  className,\n  onValueChange,\n  onChange,\n  disabled,\n  readOnly,\n  loading,\n  invalid,\n  \"aria-invalid\": ariaInvalid,\n  ...props\n}: InputProps) {\n  const error = invalid ?? ariaInvalid;\n  const hasError = !!error && error !== \"false\";\n  return (\n    <input\n      data-slot=\"input\"\n      data-state={\n        disabled\n          ? \"disabled\"\n          : loading\n            ? \"loading\"\n            : hasError\n              ? \"invalid\"\n              : readOnly\n                ? \"read-only\"\n                : \"idle\"\n      }\n      data-disabled={disabled ? \"\" : undefined}\n      aria-busy={loading || undefined}\n      aria-invalid={error}\n      disabled={disabled}\n      readOnly={loading || readOnly}\n      size={htmlSize}\n      className={cn(inputVariants({ variant, size }), className)}\n      onChange={(event) => {\n        const next = event.currentTarget.value;\n        onChange?.(event);\n        onValueChange?.(next);\n      }}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/input.css",
+      "content": "@layer components {\n  .kb-input {\n    border-width: var(--stroke);\n    border-style: solid;\n  }\n  .kb-input:enabled:not([readonly]):hover {\n    border-color: var(--ring);\n  }\n  .kb-input:enabled:not([readonly]):active {\n    outline: var(--stroke) solid var(--ring);\n  }\n}\n@layer utilities {\n  .kb-input:is([readonly], :disabled) {\n    background-color: var(--muted);\n    color: var(--foreground);\n    box-shadow: none;\n  }\n  .kb-input:disabled {\n    color: var(--muted-foreground);\n    border-style: dashed;\n  }\n  .kb-input[aria-busy=\"true\"] {\n    cursor: progress;\n    border-style: dotted;\n  }\n  .kb-input[aria-invalid]:not([aria-invalid=\"false\"]):enabled {\n    border-color: var(--destructive);\n    border-style: dashed;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

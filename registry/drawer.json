@@ -1,0 +1,16 @@
+{
+  "name": "drawer",
+  "type": "registry:ui",
+  "dependencies": [],
+  "registryDependencies": [
+    "base",
+    "dialog"
+  ],
+  "files": [
+    {
+      "path": "components/drawer.tsx",
+      "content": "\"use client\";\nimport { Dialog, DialogContent, type DialogContentProps } from \"./dialog\";\n\nexport type DrawerContentProps = Omit<DialogContentProps, \"presentation\">;\nexport type { DialogProps as DrawerProps } from \"./dialog\";\n\nexport function DrawerContent(props: DrawerContentProps) {\n  return <DialogContent {...props} presentation=\"drawer\" />;\n}\nexport const Drawer: typeof Dialog.Root &\n  Omit<typeof Dialog, \"Content\"> & { Content: typeof DrawerContent } =\n  Object.assign(\n    function Drawer(props: import(\"./dialog\").DialogProps) {\n      return <Dialog.Root {...props} />;\n    },\n    { ...Dialog, Content: DrawerContent },\n  );\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "icon",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react@0.555.0"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/icon.tsx",
+      "content": "import type { LucideIcon, LucideProps } from \"lucide-react\";\nimport { cn } from \"../lib/utils\";\n\nexport type IconProps = Omit<LucideProps, \"size\" | \"color\" | \"strokeWidth\"> & {\n  icon: LucideIcon;\n  directional?: boolean;\n  size?: \"sm\" | \"md\" | \"lg\";\n};\n\nexport function Icon({\n  icon: Glyph,\n  size = \"sm\",\n  directional,\n  className,\n  ...props\n}: IconProps) {\n  return (\n    <Glyph\n      aria-hidden={props[\"aria-label\"] ? undefined : true}\n      color=\"currentColor\"\n      strokeWidth=\"var(--stroke)\"\n      size={`var(--icon-${size})`}\n      className={cn(\"shrink-0\", directional && \"rtl:-scale-x-100\", className)}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

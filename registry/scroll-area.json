@@ -1,0 +1,23 @@
+{
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/scroll-area.tsx",
+      "content": "\"use client\";\nimport { ScrollArea as Primitive } from \"radix-ui\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"../lib/utils\";\n\nconst frame = cva(\"relative min-w-0 kh-scroll\", {\n  variants: {\n    variant: { paper: \"rounded-mini bg-card text-card-foreground\", plain: \"\" },\n    size: { sm: \"text-sm\", md: \"text-base\", lg: \"text-lg\" },\n  },\n  defaultVariants: { variant: \"paper\", size: \"md\" },\n});\nexport type ScrollAreaProps = Omit<\n  ComponentProps<typeof Primitive.Root>,\n  \"asChild\"\n> &\n  VariantProps<typeof frame> & {\n    label: string;\n    orientation?: \"vertical\" | \"horizontal\" | \"both\";\n    viewportProps?: Omit<\n      ComponentProps<typeof Primitive.Viewport>,\n      \"asChild\" | \"children\"\n    >;\n  };\nfunction Track({ orientation }: { orientation: \"vertical\" | \"horizontal\" }) {\n  return (\n    <Primitive.Scrollbar\n      orientation={orientation}\n      className={cn(\n        \"flex touch-none select-none bg-background p-1\",\n        orientation === \"vertical\" ? \"w-4\" : \"h-4 flex-col\",\n      )}\n    >\n      <Primitive.Thumb className=\"relative flex-1 rounded-full bg-foreground\" />\n    </Primitive.Scrollbar>\n  );\n}\nexport function ScrollArea({\n  children,\n  variant,\n  size,\n  className,\n  label,\n  orientation = \"vertical\",\n  viewportProps,\n  type = \"auto\",\n  ...props\n}: ScrollAreaProps) {\n  return (\n    <Primitive.Root\n      {...props}\n      data-slot=\"scroll-area\"\n      type={type}\n      data-orientation={orientation}\n      className={cn(frame({ variant, size }), className)}\n    >\n      <Primitive.Viewport\n        tabIndex={0}\n        role=\"region\"\n        aria-label={label}\n        {...viewportProps}\n        className={cn(\"size-full\", viewportProps?.className)}\n      >\n        {children}\n      </Primitive.Viewport>\n      {orientation !== \"horizontal\" && <Track orientation=\"vertical\" />}\n      {orientation !== \"vertical\" && <Track orientation=\"horizontal\" />}\n      {orientation === \"both\" && <Primitive.Corner />}\n    </Primitive.Root>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/scroll-area.css",
+      "content": "@layer components {\n  .kh-scroll [data-radix-scroll-area-viewport]:focus-visible {\n    outline-offset: calc(-1 * var(--focus-offset));\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

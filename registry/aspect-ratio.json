@@ -1,0 +1,23 @@
+{
+  "name": "aspect-ratio",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/aspect-ratio.tsx",
+      "content": "import { AspectRatio as Primitive } from \"radix-ui\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"../lib/utils\";\n\nconst frame = cva(\"kh-frame overflow-hidden\", {\n  variants: {\n    variant: { scene: \"rounded-scene shadow-scene\", plain: \"\" },\n    size: { sm: \"text-sm\", md: \"text-base\", lg: \"text-lg\" },\n    fit: { cover: \"kh-frame-cover\", contain: \"kh-frame-contain\" },\n  },\n  defaultVariants: { variant: \"scene\", size: \"md\", fit: \"cover\" },\n});\nexport type AspectRatioProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof frame>;\n\nexport function AspectRatio({\n  ratio = 16 / 10,\n  variant,\n  size,\n  fit,\n  className,\n  ...props\n}: AspectRatioProps) {\n  if (!Number.isFinite(ratio) || ratio <= 0)\n    throw new RangeError(\"AspectRatio requires a positive finite ratio\");\n  return (\n    <Primitive.Root\n      data-slot=\"aspect-ratio\"\n      data-variant={variant ?? \"scene\"}\n      ratio={ratio}\n      className={cn(frame({ variant, size, fit }), className)}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/aspect-ratio.css",
+      "content": "@layer components {\n  .kh-frame[data-variant=\"scene\"] {\n    background: var(--scene);\n    color: var(--foreground);\n    border: var(--focus-width) solid var(--border);\n  }\n  .kh-frame > :is(img, video, svg) {\n    inline-size: 100%;\n    block-size: 100%;\n  }\n  .kh-frame-cover > :is(img, video) {\n    object-fit: cover;\n  }\n  .kh-frame-contain > :is(img, video) {\n    object-fit: contain;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

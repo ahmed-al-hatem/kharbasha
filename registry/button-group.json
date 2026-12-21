@@ -1,0 +1,23 @@
+{
+  "name": "button-group",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/button-group.tsx",
+      "content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport { Slot } from \"radix-ui\";\nimport { cn } from \"../lib/utils\";\n\nconst group = cva(\"kh-button-group inline-flex max-w-full items-stretch\", {\n  variants: {\n    variant: { joined: \"rounded-mini shadow-small\", spaced: \"flex-wrap\" },\n    size: { sm: \"gap-2\", md: \"gap-3\", lg: \"gap-4\" },\n    orientation: { horizontal: \"flex-row\", vertical: \"flex-col\" },\n  },\n  defaultVariants: { variant: \"spaced\", size: \"md\", orientation: \"horizontal\" },\n});\nexport type ButtonGroupProps = ComponentPropsWithRef<\"div\"> &\n  VariantProps<typeof group> & { asChild?: boolean };\nexport function ButtonGroup({\n  orientation = \"horizontal\",\n  size,\n  variant = \"spaced\",\n  className,\n  asChild,\n  ...props\n}: ButtonGroupProps) {\n  const Root = asChild ? Slot.Root : \"div\";\n  return (\n    <Root\n      role=\"group\"\n      data-slot=\"button-group\"\n      data-variant={variant}\n      data-orientation={orientation}\n      className={cn(group({ variant, size, orientation }), className)}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/button-group.css",
+      "content": "@layer utilities {\n  .kh-button-group[data-variant=\"joined\"] {\n    gap: 0;\n    & > [data-slot] {\n      border-radius: 0;\n      box-shadow: none;\n      transform: none;\n      rotate: none;\n    }\n    & > :focus-visible {\n      position: relative;\n      z-index: var(--z-dropdown);\n    }\n    &[data-orientation=\"horizontal\"] {\n      & > :first-child {\n        border-start-start-radius: var(--radius-lg);\n        border-end-start-radius: var(--radius-lg);\n      }\n      & > :last-child {\n        border-start-end-radius: var(--radius-lg);\n        border-end-end-radius: var(--radius-lg);\n      }\n      & > :not(:first-child) {\n        border-inline-start-width: 0;\n      }\n    }\n    &[data-orientation=\"vertical\"] {\n      & > :first-child {\n        border-start-start-radius: var(--radius-lg);\n        border-start-end-radius: var(--radius-lg);\n      }\n      & > :last-child {\n        border-end-start-radius: var(--radius-lg);\n        border-end-end-radius: var(--radius-lg);\n      }\n      & > :not(:first-child) {\n        border-block-start-width: 0;\n      }\n    }\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

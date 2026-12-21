@@ -1,0 +1,25 @@
+{
+  "name": "navigation-menu",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "lucide-react@0.555.0",
+    "radix-ui@1.4.3"
+  ],
+  "registryDependencies": [
+    "base",
+    "icon"
+  ],
+  "files": [
+    {
+      "path": "components/navigation-menu.tsx",
+      "content": "\"use client\";\nimport { NavigationMenu as Primitive } from \"radix-ui\";\nimport { ChevronDown } from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\nimport { Icon } from \"./icon\";\n\nconst nav = cva(\"relative max-w-full font-text font-medium text-foreground\", {\n  variants: {\n    variant: {\n      paper: \"bg-background\",\n      note: \"bg-accent text-accent-foreground rounded-mini p-2\",\n    },\n    size: { sm: \"text-sm\", md: \"text-dialog\", lg: \"text-lg\" },\n  },\n  defaultVariants: { variant: \"paper\", size: \"md\" },\n});\nconst control =\n  \"inline-flex min-h-touch-target items-center gap-optical-6 rounded-lg px-optical-10 py-1 hover:bg-primary hover:text-primary-foreground active:underline\";\nexport type NavigationMenuProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof nav>;\nexport function NavigationMenuRoot({\n  size,\n  variant,\n  className,\n  ...props\n}: NavigationMenuProps) {\n  return (\n    <Primitive.Root\n      className={cn(nav({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\nexport function NavigationMenuList({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.List>) {\n  return (\n    <Primitive.List\n      className={cn(\"kh-navigation-list flex flex-wrap gap-1\", className)}\n      {...props}\n    />\n  );\n}\nexport function NavigationMenuTrigger({\n  className,\n  children,\n  asChild,\n  ...props\n}: ComponentProps<typeof Primitive.Trigger>) {\n  return (\n    <Primitive.Trigger\n      asChild={asChild}\n      className={cn(\n        control,\n        \"kh-navigation-trigger cursor-pointer disabled:cursor-not-allowed disabled:line-through\",\n        className,\n      )}\n      {...props}\n    >\n      {asChild ? (\n        children\n      ) : (\n        <>\n          {children}\n          <Icon icon={ChevronDown} />\n        </>\n      )}\n    </Primitive.Trigger>\n  );\n}\nexport function NavigationMenuLink({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Link>) {\n  return (\n    <Primitive.Link\n      className={cn(\n        control,\n        \"data-active:font-bold data-active:underline\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\nexport function NavigationMenuContent({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Content>) {\n  return (\n    <Primitive.Content\n      className={cn(\n        \"kh-navigation-content flex flex-wrap gap-2 rounded-mini bg-popover p-3 text-popover-foreground shadow-paper\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\nexport const NavigationMenu = Object.assign(NavigationMenuRoot, {\n  Root: NavigationMenuRoot,\n  List: NavigationMenuList,\n  Item: Primitive.Item,\n  Trigger: NavigationMenuTrigger,\n  Content: NavigationMenuContent,\n  Link: NavigationMenuLink,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/navigation-menu.css",
+      "content": "@layer components {\n  .kh-navigation-list[data-orientation=\"vertical\"] { flex-direction: column; }\n  .kh-navigation-trigger[data-state=\"open\"] {\n    background-color: var(--primary);\n    color: var(--primary-foreground);\n  }\n  .kh-navigation-trigger[data-state=\"open\"] svg { scale: 1 -1; }\n  .kh-navigation-content {\n    border: var(--stroke) solid var(--border);\n    position: absolute;\n    inset-inline-start: 0;\n    inset-block-start: 100%;\n    max-inline-size: 100%;\n    z-index: var(--z-dropdown);\n  }\n  @media (max-width: theme(--breakpoint-paper-560)) {\n    .kh-navigation-content { position: static; }\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}
