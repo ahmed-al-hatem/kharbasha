@@ -1,0 +1,25 @@
+@layer components {
+  .kh-icon-button {
+    border: var(--stroke) solid var(--border);
+    cursor: pointer;
+  }
+  .kh-icon-button-md {
+    inline-size: calc(var(--touch-target) + var(--stroke));
+    block-size: calc(var(--touch-target) + var(--stroke));
+  }
+  .kh-icon-button[data-disabled] {
+    border-style: dashed;
+  }
+  .kh-icon-button[aria-busy] {
+    cursor: progress;
+    border-style: dotted;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .kh-icon-button {
+      transition: rotate var(--duration-normal) var(--ease-paper);
+    }
+    .kh-icon-button:not([data-disabled]):hover {
+      rotate: var(--tilt-hover);
+    }
+  }
+}

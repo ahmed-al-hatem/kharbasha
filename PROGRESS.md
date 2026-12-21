@@ -163,7 +163,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - Deferred P1 · Date Picker (owner deferred missing reference)
 - Deferred P1 · Date Range Picker (owner deferred missing reference)
 - [ ] P1 · Button Group
-- [ ] P1 · Icon Button
+- [x] P1 · Icon Button
 - Deferred P1 · File Upload / Dropzone (owner deferred missing reference)
 - [x] P1 · Table
 - [x] P1 · Alert
