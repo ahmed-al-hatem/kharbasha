@@ -1,0 +1,13 @@
+@layer components {
+  .kh-segmented {
+    border: var(--stroke) solid var(--border);
+  }
+}
+@layer components {
+  .kh-segmented [data-state="on"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: var(--font-weight-bold);
+    box-shadow: var(--shadow-small);
+  }
+}

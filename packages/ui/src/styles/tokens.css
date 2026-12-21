@@ -19,6 +19,7 @@
 @import "./aspect-ratio.css";
 @import "./scroll-area.css";
 @import "./kbd.css";
+@import "./toggle-group.css";
 @source "../components";
 @source "../lib";
 @layer base {
