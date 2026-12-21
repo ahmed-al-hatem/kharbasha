@@ -30,6 +30,8 @@
 @import "./switch.css";
 @import "./select.css";
 @import "./dropdown-menu.css";
+@import "./skeleton.css";
+@import "./spinner.css";
 @source "../components";
 @source "../lib";
 @layer base {
