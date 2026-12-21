@@ -2,6 +2,28 @@
   "name": "kharbasha",
   "private": true,
   "version": "0.1.0",
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "tailwindcss",
+    "rtl",
+    "arabic",
+    "hand-drawn",
+    "cli",
+    "shadcn"
+  ],
+  "license": "UNLICENSED",
+  "author": "Ahmed Al-Hatem",
+  "homepage": "https://kharbasha.ahmadhatem.dev",
+  "bugs": {
+    "url": "https://github.com/ahmed-al-hatem/kharbasha/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmed-al-hatem/kharbasha.git",
+    "directory": "packages/cli"
+  },
   "description": "Install accessible Kharbasha paper components as project-owned source",
   "type": "module",
   "engines": {

@@ -74,7 +74,10 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
   PR #1 (`dev` → `main`) دُمج بموافقة المالك. **أي دمج لاحق في `main` يحتاج موافقة جديدة** لأنه ينشر production.
 - المهمة 4 (QA): ✅ Chromium وFirefox وWebKit: 0 مخالفات axe في 164 لقطة لكل محرك، و5/5 اختبارات كيبورد. Lighthouse:
   desktop 100 في كل الفئات، وmobile أداء 96 و91، وCLS 0. التثبيت النظيف في Next.js وVite ناجح. التفاصيل في `QA.md`.
-- المهمة 5 (تجهيز الإصدار): لم تبدأ.
+- المهمة 5 (تجهيز الإصدار): ✅ README وCHANGELOG وبيانات `package.json`، والحزمة نظيفة (`publint` يمر). خطوات النشر العام
+  في `RELEASE.md`، وكل خطوة تحتاج موافقة. PR الإصدار `dev` → `main` مفتوح **ولا يُدمج** دون موافقة المالك.
+- قرارات معلّقة: الترخيص (حالياً `UNLICENSED`، والمقترح MIT)، ومصير `handoff/` قبل جعل المستودع عاماً.
+- الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 
 ## ملاحظات تقنية
 - مكوّن جديد = `components/x.tsx` + `styles/x.css` (يُستورد في `styles/tokens.css`، والـlint يتحقق) + `x.test.tsx`
