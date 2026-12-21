@@ -24,7 +24,14 @@ export const groups = {
     "table",
     "typography",
   ],
-  Overlays: ["dialog", "drawer", "menubar", "toast", "tooltip"],
+  Overlays: [
+    "dialog",
+    "drawer",
+    "dropdown-menu",
+    "menubar",
+    "toast",
+    "tooltip",
+  ],
   Navigation: [
     "accordion",
     "aspect-ratio",

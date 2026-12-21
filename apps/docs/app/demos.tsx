@@ -7,6 +7,7 @@ const demos: Record<string, React.ComponentType> = {
   "radio-group": dynamic(() => import("../../../examples/radio-group")),
   "switch": dynamic(() => import("../../../examples/switch")),
   select: dynamic(() => import("../../../examples/select")),
+  "dropdown-menu": dynamic(() => import("../../../examples/dropdown-menu")),
   accordion: dynamic(() => import("../../../examples/accordion")),
   alert: dynamic(() => import("../../../examples/alert")),
   "aspect-ratio": dynamic(() => import("../../../examples/aspect-ratio")),
