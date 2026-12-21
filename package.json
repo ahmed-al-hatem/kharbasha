@@ -1,6 +1,16 @@
 {
   "name": "kharbasha-workspace",
   "private": true,
+  "license": "MIT",
+  "author": "Ahmed Al-Hatem",
+  "homepage": "https://kharbasha.ahmadhatem.dev",
+  "bugs": {
+    "url": "https://github.com/ahmed-al-hatem/kharbasha/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmed-al-hatem/kharbasha.git"
+  },
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "build": "turbo run build",

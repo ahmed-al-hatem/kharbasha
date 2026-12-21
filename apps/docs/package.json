@@ -3,6 +3,18 @@
   "name": "@kharbasha/docs",
   "private": true,
   "version": "0.1.0",
+  "description": "Kharbasha documentation site",
+  "license": "MIT",
+  "author": "Ahmed Al-Hatem",
+  "homepage": "https://kharbasha.ahmadhatem.dev",
+  "bugs": {
+    "url": "https://github.com/ahmed-al-hatem/kharbasha/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmed-al-hatem/kharbasha.git",
+    "directory": "apps/docs"
+  },
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",

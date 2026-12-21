@@ -15,3 +15,11 @@ it("mirrors only directional glyphs and preserves an Arabic accessible name", ()
   expect(mark).toHaveAttribute("stroke", "currentColor");
   expect(mark).not.toHaveClass("rtl:-scale-x-100");
 });
+
+it("never puts CSS variables in SVG presentation attributes", () => {
+  const { container } = render(<Icon icon={Check} size="lg" />);
+  const svg = container.querySelector("svg")!;
+  expect(svg).toHaveAttribute("data-kh-icon", "lg");
+  for (const name of ["width", "height", "stroke-width"])
+    expect(svg.getAttribute(name) ?? "").not.toMatch(/var\(/);
+});
