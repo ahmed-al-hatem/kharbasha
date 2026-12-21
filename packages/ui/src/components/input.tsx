@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 export const inputVariants = cva(
-  "kb-input w-full min-w-0 min-h-touch-target border-border bg-input font-text text-input-foreground leading-body placeholder:text-muted-foreground disabled:cursor-not-allowed",
+  "kh-input w-full min-w-0 min-h-touch-target border-border bg-input font-text text-input-foreground leading-body placeholder:text-muted-foreground disabled:cursor-not-allowed",
   {
     variants: {
       variant: {

@@ -1,8 +1,8 @@
 @layer components {
-  .kb-badge:not([data-variant="destructive"]) {
+  .kh-badge:not([data-variant="destructive"]) {
     border: var(--stroke-thin) solid var(--border);
   }
-  .kb-badge[data-size="md"] {
+  .kh-badge[data-size="md"] {
     font-size: var(--text-chip);
     line-height: var(--text-chip--line-height);
   }

@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
 export const cardVariants = cva(
-  "kb-card flex min-w-0 flex-col text-start font-text",
+  "kh-card flex min-w-0 flex-col text-start font-text",
   {
     variants: {
       variant: {

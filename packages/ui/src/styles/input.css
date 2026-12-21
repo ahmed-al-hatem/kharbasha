@@ -1,30 +1,30 @@
 @layer components {
-  .kb-input {
+  .kh-input {
     border-width: var(--stroke);
     border-style: solid;
   }
-  .kb-input:enabled:not([readonly]):hover {
+  .kh-input:enabled:not([readonly]):hover {
     border-color: var(--ring);
   }
-  .kb-input:enabled:not([readonly]):active {
+  .kh-input:enabled:not([readonly]):active {
     outline: var(--stroke) solid var(--ring);
   }
 }
 @layer utilities {
-  .kb-input:is([readonly], :disabled) {
+  .kh-input:is([readonly], :disabled) {
     background-color: var(--muted);
     color: var(--foreground);
     box-shadow: none;
   }
-  .kb-input:disabled {
+  .kh-input:disabled {
     color: var(--muted-foreground);
     border-style: dashed;
   }
-  .kb-input[aria-busy="true"] {
+  .kh-input[aria-busy="true"] {
     cursor: progress;
     border-style: dotted;
   }
-  .kb-input[aria-invalid]:not([aria-invalid="false"]):enabled {
+  .kh-input[aria-invalid]:not([aria-invalid="false"]):enabled {
     border-color: var(--destructive);
     border-style: dashed;
   }

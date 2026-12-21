@@ -3,13 +3,13 @@ import { Separator as Primitive } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../lib/utils";
 
-export const separatorVariants = cva("kb-separator shrink-0", {
+export const separatorVariants = cva("kh-separator shrink-0", {
   variants: {
     variant: { default: "border-dashed", solid: "border-solid" },
     size: {
-      sm: "kb-separator-thin",
-      md: "kb-separator-normal",
-      lg: "kb-separator-bold",
+      sm: "kh-separator-thin",
+      md: "kh-separator-normal",
+      lg: "kh-separator-bold",
     },
     decorative: { true: "border-faint", false: "border-border" },
   },

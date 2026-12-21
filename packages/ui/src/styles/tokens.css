@@ -32,14 +32,14 @@
 @layer base {
   :lang(ar):where(body,button,input,h1,h2,h3,h4,p) {line-height: var(--leading-ar);}
   @media (prefers-reduced-motion: reduce) {
-    :where([data-slot], [class*="kh-"], [class*="kb-"], [data-radix-popper-content-wrapper]) {
+    :where([data-slot], [class*="kh-"], [data-radix-popper-content-wrapper]) {
       transition: none !important;
       animation: none !important;
     }
   }
 }
 @media (any-pointer: coarse) {
-  :is(button, a, input, [role="button"]):is([data-slot], [class*="kh-"], [class*="kb-"]),
+  :is(button, a, input, [role="button"]):is([data-slot], [class*="kh-"]),
   :is([data-slot="sidebar"], [data-slot="breadcrumb"], [data-slot="toggle-group"]) :is(button, a) {
     min-inline-size: var(--touch-target);
     min-block-size: var(--touch-target);

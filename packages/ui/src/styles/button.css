@@ -1,5 +1,5 @@
 @layer components {
-  .kb-button {
+  .kh-button {
     position: relative;
     border-width: var(--stroke);
     border-style: solid;
@@ -8,40 +8,40 @@
       box-shadow var(--duration-fast) var(--ease-paper),
       background-color var(--duration-fill) var(--ease-paper);
   }
-  .kb-button svg {
+  .kh-button svg {
     inline-size: var(--icon-lg);
     block-size: var(--icon-lg);
     flex-shrink: 0;
   }
-  .kb-button[data-size="sm"] svg {
+  .kh-button[data-size="sm"] svg {
     inline-size: var(--icon-md);
     block-size: var(--icon-md);
   }
-  .kb-button[data-disabled] {
+  .kh-button[data-disabled] {
     cursor: not-allowed;
     border-style: dashed;
   }
-  .kb-button[aria-busy="true"] {
+  .kh-button[aria-busy="true"] {
     cursor: progress;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .kb-button {
+    .kh-button {
       transition-property: transform, box-shadow, background-color;
       transition-duration:
         var(--duration-fast), var(--duration-fast), var(--duration-fill);
     }
     @media (hover: hover) {
-      .kb-button:not([data-disabled]):hover {
+      .kh-button:not([data-disabled]):hover {
         transform: translate(var(--shift-hover), var(--lift-hover))
           rotate(var(--tilt-hover));
       }
     }
-    .kb-button:not([data-disabled]):active {
+    .kh-button:not([data-disabled]):active {
       transform: translate(var(--shift-pressed), var(--shift-pressed));
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .kb-button {
+    .kh-button {
       transition: none;
     }
   }
