@@ -5,7 +5,7 @@
 
 ## 0. قبل أي خطوة عامة
 - [x] **الترخيص: MIT** (قرار المالك، 2026-12-21). ملف `LICENSE` في الجذر وداخل `packages/cli`، وحقل `license` = `MIT` في كل `package.json`. الخطوط مرخّصة بـSIL OFL 1.1، ونصوص تراخيصها في `apps/docs/public/fonts/`.
-- [ ] **مراجعة PR الإصدار من `dev` إلى `main` ودمجه.** الدمج ينشر production تلقائياً على Vercel.
+- [x] **PR #2 من `dev` إلى `main` دُمج** (2026-12-21)، وproduction محدَّث.
 - [ ] **سجل DNS في Cloudflare:** `CNAME kharbasha → 2a3f6ac08852cee9.vercel-dns-017.com` مع Proxy = DNS only. بعده تحقّق أن `https://kharbasha.ahmadhatem.dev` يعمل بشهادة SSL.
 
 ## 1. النشر على npm (الحزمة `kharbasha` فقط)
