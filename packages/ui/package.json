@@ -13,7 +13,8 @@
     "./styles.css": "./src/styles/tokens.css",
     "./components/*": "./src/components/*.tsx",
     "./lib/utils": "./src/lib/utils.ts",
-    "./providers": "./src/providers/index.ts"
+    "./providers": "./src/providers/index.ts",
+    "./lib/*": "./src/lib/*.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && tailwindcss -i src/styles/tokens.css -o dist/styles.css --minify",
@@ -36,7 +37,10 @@
     "@fontsource/noto-sans-arabic": "^5",
     "@fontsource/caveat": "^5",
     "@fontsource-variable/shantell-sans": "^5",
-    "@fontsource/jetbrains-mono": "^5"
+    "@fontsource/jetbrains-mono": "^5",
+    "react-hook-form": "7.71.1",
+    "@hookform/resolvers": "5.2.2",
+    "zod": "4.3.5"
   },
   "devDependencies": {
     "react": "19.2.3",

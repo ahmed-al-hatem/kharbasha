@@ -32,5 +32,13 @@
         "tokens.json"
       ]
     }
-  }
+  },
+  "globalDependencies": [
+    "packages/ui/src/**",
+    "packages/ui/package.json",
+    "packages/tokens/tokens.css",
+    "packages/tokens/tokens.json",
+    "examples/**",
+    "docs/**"
+  ]
 }
