@@ -1,6 +1,6 @@
 # Kharbasha · Delivery plan
 
-**Approved release scope** · 10 P0 and 18 P1 components. The remaining 26 await original designs. For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
+**Approved release scope** · all 19 P0 and 18 P1 components (37 in total, updated 21 December 2026). The remaining 17 P1 items await original designs. For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
 
 ## 0 · Discovery
 
@@ -54,18 +54,18 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-053 · Phase 1 · Color contrast meets **WCAG 2.1 AA** for all token pairs.
 - [x] FR-054 · Phase 2 · Respect `prefers-reduced-motion`.
 - [x] FR-060 · Phase 2 · Button (variants, sizes, loading state, icon support)
-- [x] FR-061 · Phase 2 · Input, Textarea, Label · Deferred Textarea · Deferred Label
-- [ ] FR-062 · Phase 2 · Checkbox, Radio Group, Switch · Deferred Checkbox · Deferred Radio Group · Deferred Switch
-- [ ] FR-063 · Phase 2 · Select · Deferred Select
+- [x] FR-061 · Phase 2 · Input, Textarea, Label
+- [x] FR-062 · Phase 2 · Checkbox, Radio Group, Switch
+- [x] FR-063 · Phase 2 · Select
 - [x] FR-064 · Phase 2 · Card
 - [x] FR-065 · Phase 2 · Badge, Avatar
 - [x] FR-066 · Phase 2 · Separator
 - [x] FR-067 · Phase 2 · Dialog
-- [ ] FR-068 · Phase 2 · Dropdown Menu · Deferred Dropdown Menu
+- [x] FR-068 · Phase 2 · Dropdown Menu
 - [x] FR-069 · Phase 2 · Tooltip
 - [x] FR-070 · Phase 2 · Tabs
 - [x] FR-071 · Phase 2 · Toast
-- [ ] FR-072 · Phase 2 · Skeleton, Spinner · Deferred Skeleton · Deferred Spinner
+- [x] FR-072 · Phase 2 · Skeleton, Spinner
 - [x] FR-080 · Phase 2 · Integrate one icon library (e.g. Lucide) with consistent sizing and stroke width.
 - [x] FR-081 · Phase 2 · Icons inherit color via `currentColor`.
 - [x] FR-090 · Phase 2 · Each component has a usage example and a props table.
@@ -206,4 +206,7 @@ FR-200 through FR-203 are implemented for the 28 approved components. Documentat
 
 - [x] Task 0 · `CLAUDE.md` created with context, approved decisions, fixed rules and commands.
 - [x] Task 1 · Independent review in [REVIEW.md](REVIEW.md). typecheck, lint, test (83/83) and build pass. axe 0 violations in 128 Chromium snapshots. gitleaks 0 across dev, main and the worktree bundle.
-- [ ] P0 gate is **open**: 9 of 19 P0 components are missing (FR-061 Textarea and Label, FR-062, FR-063, FR-068, FR-072). Awaiting owner decision before fixes.
+- [x] Owner approved the fix plan. P0 gate **closed**: Label, Textarea (FR-061), Checkbox, Radio Group, Switch (FR-062), Select (FR-063), Dropdown Menu (FR-068), Skeleton, Spinner (FR-072) built with tests, examples, docs and registry entries. Button loading now shows a decorative Spinner (FR-060).
+- [x] Task 2 fixes: `.gitignore` tarballs, one `kh-` class prefix, a style check for un-imported stylesheets, Dialog focus-trap and overlay tests, Tabs End, second tests for five single-test components, visible dark offset shadow (3:1) guarded by a token test, RTL isolation for the hero note.
+- [x] Checks after Task 2: typecheck, lint, build pass. Tests 94 Vitest + 7 tokens + 7 CLI + 1 docs = 109 pass. axe 0 violations on all 37 component pages (Chromium, light LTR and dark RTL).
+- [ ] Next: Task 3 (protected Vercel preview), Task 4 (Firefox and WebKit, bundle size, Lighthouse, clean installs), Task 5 (release prep).

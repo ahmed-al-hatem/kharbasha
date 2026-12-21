@@ -33,3 +33,11 @@ Compared the reference landing HTML and CSS with the production docs at 1440 and
 The four root commands passed on the reviewed source. Chromium rendered the landing page in light LTR at 1440 and 390 and dark RTL at 1280 and 375. It also loaded the guide, foundations, blocks and 28 component pages at 360 dark RTL, 768 dark LTR and 1366 light LTR. All component views contained a live example and API table. There was no document-wide horizontal overflow. The 360 checks found no visible button, link or input below 44 by 44 in the live example area or header tools. This excludes closed popups and inline prose links.
 
 Axe reported zero violations for wcag2a, wcag2aa, wcag21a and wcag21aa on the four home views, the 360 and 1366 pages and the extra 1440 Button page. These are 67 snapshots, including repeated routes. Exercised Preview to Code, Ctrl+K to Accordion, copy feedback, theme change, direction change, Arabic task entry and Undo. Fixed the search label, RTL count ordering and the Undo resubmission observed during review.
+
+## Handover fixes · 21 December 2026 (Claude Code)
+
+- Root commands on `dev`: typecheck, lint and build pass. Tests: 94 Vitest in 43 files, 7 token, 7 CLI and 1 docs (37 routes) = 109 passing.
+- axe-core 4.14 in Chromium on the 9 new P0 pages and Button, in light LTR and dark RTL: 0 violations, 0 console errors. The earlier 128-snapshot run on the 28 original pages also had 0 violations.
+- Known axe note: while Select's listbox is open, axe reports `aria-hidden-focus` for page siblings. Radix hides siblings for its modal popup and traps focus in the listbox (verified: Tab stays inside), so those elements are not reachable. Dropdown Menu and Menubar report none.
+- Dark offset shadow: 3.12:1 on the canvas and 3.00:1 on cards (was 1.28 and 1.34). Guarded by a token test.
+- Still open: Firefox and WebKit (NFR-04), bundle size and Lighthouse (NFR-03), clean Next.js and Vite installs. These are Task 4.
