@@ -1,0 +1,26 @@
+{
+  "name": "kharbasha",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Install accessible Kharbasha paper components as project-owned source",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "kharbasha": "bin.mjs"
+  },
+  "files": [
+    "bin.mjs",
+    "install.mjs",
+    "dist/registry"
+  ],
+  "scripts": {
+    "build": "node generate.mjs --dist",
+    "registry": "node generate.mjs",
+    "prepack": "node generate.mjs --dist",
+    "test": "node --test cli.test.mjs",
+    "lint": "eslint *.mjs",
+    "typecheck": "tsc --noEmit"
+  }
+}
