@@ -41,6 +41,9 @@ it("prevents double submission during loading and exposes a localized label", as
   );
   const button = screen.getByRole("button", { name: "Saving" });
   expect(button).toHaveAttribute("aria-busy", "true");
+  // The spinner is decorative: the button already says it is busy.
+  expect(button.querySelector("[data-slot=spinner]")).toHaveAttribute("aria-hidden", "true");
+  expect(screen.queryByRole("status")).toBeNull();
   expect(button).toBeDisabled();
   await userEvent.click(button);
   expect(click).not.toHaveBeenCalled();

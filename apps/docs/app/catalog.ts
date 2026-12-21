@@ -21,6 +21,8 @@ export const groups = {
     "kbd",
     "progress",
     "separator",
+    "skeleton",
+    "spinner",
     "table",
     "typography",
   ],

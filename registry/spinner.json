@@ -1,0 +1,22 @@
+{
+  "name": "spinner",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/spinner.tsx",
+      "content": "\"use client\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\nimport { useLocale } from \"../lib/locale\";\n\nexport const spinnerVariants = cva(\n  \"kh-spinner inline-block shrink-0 align-middle\",\n  {\n    variants: {\n      size: { sm: \"kh-spinner-sm\", md: \"kh-spinner-md\", lg: \"kh-spinner-lg\" },\n      tone: {\n        ink: \"text-foreground\",\n        muted: \"text-muted-foreground\",\n        link: \"text-ring\",\n        current: \"\",\n      },\n    },\n    defaultVariants: { size: \"md\", tone: \"current\" },\n  },\n);\n\nexport type SpinnerProps = Omit<ComponentPropsWithRef<\"span\">, \"children\"> &\n  VariantProps<typeof spinnerVariants> & {\n    /** Accessible name. Defaults to the localized \"Loading\". */\n    label?: string;\n    /** Hide from assistive technology when nearby text already says it is loading. */\n    decorative?: boolean;\n  };\n\nexport function Spinner({\n  size,\n  tone,\n  label,\n  decorative,\n  className,\n  ...props\n}: SpinnerProps) {\n  const { messages } = useLocale();\n  const a11y = decorative\n    ? { \"aria-hidden\": true as const }\n    : { role: \"status\", \"aria-label\": label ?? messages.loading };\n  return (\n    <span\n      data-slot=\"spinner\"\n      data-size={size ?? \"md\"}\n      className={cn(spinnerVariants({ size, tone }), className)}\n      {...a11y}\n      {...props}\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" focusable=\"false\">\n        <path\n          className=\"kh-spinner-track\"\n          d=\"M12 2.6c5.4-.2 9.5 4 9.4 9.2-.1 5.3-4.4 9.5-9.6 9.4C6.6 21.1 2.5 16.8 2.7 11.6 2.9 6.9 6.4 3.2 11 2.7\"\n        />\n        <path\n          className=\"kh-spinner-stroke\"\n          d=\"M12 2.6c5.4-.2 9.5 4 9.4 9.2\"\n        />\n      </svg>\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/spinner.css",
+      "content": "@layer components {\n  .kh-spinner {\n    inline-size: var(--icon-md);\n    block-size: var(--icon-md);\n  }\n  .kh-spinner-sm {\n    inline-size: var(--icon-sm);\n    block-size: var(--icon-sm);\n  }\n  .kh-spinner-lg {\n    inline-size: var(--icon-lg);\n    block-size: var(--icon-lg);\n  }\n  .kh-spinner.kh-spinner > svg {\n    inline-size: 100%;\n    block-size: 100%;\n    overflow: visible;\n  }\n  .kh-spinner-track,\n  .kh-spinner-stroke {\n    stroke: currentColor;\n    stroke-width: var(--stroke-bold);\n    stroke-linecap: round;\n  }\n  .kh-spinner-track {\n    opacity: 0.25;\n  }\n  @media (prefers-reduced-motion: no-preference) {\n    .kh-spinner.kh-spinner > svg {\n      animation: kh-spin var(--duration-fade) linear infinite;\n    }\n  }\n}\n@keyframes kh-spin {\n  to {\n    rotate: 1turn;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

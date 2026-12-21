@@ -2,6 +2,7 @@ import type { ComponentPropsWithRef, ReactElement, Ref } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "../lib/utils";
+import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
   "kh-button inline-flex min-h-touch-target items-center justify-center gap-3 rounded-paper border-border font-text font-bold leading-normal no-underline data-disabled:bg-muted data-disabled:text-muted-foreground data-disabled:shadow-none hover:shadow-hover active:shadow-pressed data-disabled:hover:shadow-none data-disabled:active:shadow-none",
@@ -91,8 +92,15 @@ export function Button({
         {children}
       </span>
       {loading && (
-        <span className={loadingText ? "absolute" : "absolute end-0"}>
-          {loadingText ?? "…"}
+        <span
+          className={
+            loadingText
+              ? "absolute inline-flex items-center gap-2"
+              : "inline-flex items-center"
+          }
+        >
+          <Spinner decorative size="sm" />
+          {loadingText}
         </span>
       )}
     </button>

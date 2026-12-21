@@ -4,6 +4,7 @@ import { createContext, useContext, useMemo, type ReactNode } from "react";
 
 const english = {
   close: "Close",
+  loading: "Loading",
   notification: "Notification",
   notifications: "Notifications ({hotkey})",
 };
@@ -11,6 +12,7 @@ export type Messages = typeof english;
 
 const arabic: Messages = {
   close: "إغلاق",
+  loading: "جارٍ التحميل",
   notification: "تنبيه",
   notifications: "التنبيهات ({hotkey})",
 };

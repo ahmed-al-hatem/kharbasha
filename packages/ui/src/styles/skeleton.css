@@ -1,0 +1,22 @@
+@layer components {
+  .kh-skeleton {
+    border: var(--stroke-thin) dashed var(--muted-foreground);
+    background-image: repeating-linear-gradient(
+      calc(1turn / 8),
+      transparent 0 var(--space-2),
+      color-mix(in srgb, var(--muted-foreground) 20%, transparent) var(--space-2)
+        var(--space-3)
+    );
+    background-size: 200% 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kh-skeleton {
+      animation: kh-skeleton-sketch var(--duration-float) linear infinite;
+    }
+  }
+}
+@keyframes kh-skeleton-sketch {
+  to {
+    background-position-x: 100%;
+  }
+}
