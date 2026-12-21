@@ -22,6 +22,7 @@
 @import "./toggle-group.css";
 @import "./navigation-menu.css";
 @import "./menubar.css";
+@import "./input-otp.css";
 @source "../components";
 @source "../lib";
 @layer base {

@@ -1,0 +1,54 @@
+@layer components {
+  .kh-otp {
+    --cell: var(--space-12);
+    container-type: inline-size;
+    inline-size: calc(var(--cell) * var(--otp-count));
+    grid-template-columns: repeat(var(--otp-count), minmax(0, 1fr));
+    vertical-align: middle;
+  }
+  .kh-otp-sm {
+    --cell: var(--touch-target);
+  }
+  .kh-otp-lg {
+    --cell: var(--space-14);
+  }
+  .kh-otp > span {
+    min-block-size: var(--cell);
+    margin-inline: var(--stroke);
+    background: var(--input);
+    border: var(--stroke) solid var(--border);
+    border-radius: var(--radius-mini);
+  }
+  .kh-otp-marker > span {
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+  }
+  .kh-otp > input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    font: inherit;
+    background: transparent;
+    letter-spacing: calc(100cqi / var(--otp-count) - 1ch);
+    text-indent: calc((100cqi / var(--otp-count) - 1ch) / 2);
+  }
+  .kh-otp > input:is(:read-only, :disabled) ~ span {
+    background: var(--muted);
+    border-style: dashed;
+  }
+  .kh-otp > input:disabled {
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+  }
+  .kh-otp > input:enabled:not(:read-only):hover ~ span {
+    border-color: var(--ring);
+  }
+  .kh-otp > input[aria-busy] {
+    cursor: progress;
+  }
+  .kh-otp > input[aria-invalid="true"] ~ span {
+    border-color: var(--destructive);
+    border-style: dashed;
+  }
+}

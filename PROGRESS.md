@@ -158,7 +158,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - Deferred P1 · Slider (owner deferred missing reference)
 - Deferred P1 · Toggle (owner deferred missing reference)
 - [x] P1 · Toggle Group
-- [ ] P1 · Input OTP
+- [x] P1 · Input OTP
 - Deferred P1 · Calendar (owner deferred missing reference)
 - Deferred P1 · Date Picker (owner deferred missing reference)
 - Deferred P1 · Date Range Picker (owner deferred missing reference)
