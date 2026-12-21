@@ -82,10 +82,10 @@ export default function Home() {
               <Link href="/components/button">Browse components</Link>
             </Button>
           </div>
-          <Snippet value="npx kharbasha init" />
+          <Snippet value="npx kharbasha@latest init" />
           <p className="fine">
-            Private preview ·{" "}
-            <Link href="/guide#install">Install the local CLI first</Link>
+            Version 0.1.0 ·{" "}
+            <Link href="/guide#install">Read the setup guide</Link>
           </p>
         </div>
         <div className="desk">

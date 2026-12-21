@@ -8,13 +8,11 @@ Kharbasha copies React 19 components into your repository. Start with one button
 
 ## Install
 
-Use Node 24, TypeScript and Tailwind v4. From the private checkout, pack the CLI locally. The package is not published to npm.
+Use Node 22.12 or newer, React 19, TypeScript and Tailwind v4. Run the CLI with npx from your project root. It needs no global install.
 
-<Snippet value={"pnpm install --frozen-lockfile\npnpm --filter kharbasha build\ncd packages/cli\npnpm pack"}/>
+<Snippet value={"npx kharbasha@latest init\nnpx kharbasha@latest add button"}/>
 
-In your application, install the local tarball. Run the second command only after the install succeeds.
-
-<Snippet value={"npm install -D /path/to/kharbasha/packages/cli/kharbasha-0.1.0.tgz\nnpx kharbasha init\nnpx kharbasha add button"}/>
+Add `--rtl` to `init` for a right-to-left app. To pin the CLI version, install it as a dev dependency with `npm install -D kharbasha` and run `npx kharbasha`.
 
 **Next.js App Router** uses the Tailwind v4 PostCSS plugin. Import the generated styles/kharbasha/index.css and styles/kharbasha/fonts in your root layout. Keep a single Tailwind entry. Place ThemeScript in the head and wrap the body content with the generated provider. Use suppressHydrationWarning on the html element.
 
