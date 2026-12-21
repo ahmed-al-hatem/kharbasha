@@ -2,7 +2,7 @@
   "name": "@kharbasha/ui",
   "version": "0.1.0",
   "description": "Kharbasha component sources, styles and providers (distributed as copied source through the kharbasha CLI)",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Ahmed Al-Hatem",
   "homepage": "https://kharbasha.ahmadhatem.dev",
   "bugs": {

@@ -42,3 +42,4 @@ Recorded after the independent review in [REVIEW.md](REVIEW.md). The owner appro
 14. **Design deviations recorded, not reverted.** The landing heading uses a yellow marker stroke where DESIGN.md has the red marker underline. The task card, pen logo and smile sticker on the landing page are original illustrations by the previous agent. They remain until the owner asks otherwise.
 15. **Shadow direction in RTL.** Offset shadows keep a fixed light source (positive x offset) in both directions. Mirroring is not applied. The owner confirmed this choice; it is final.
 16. **One CSS class prefix.** Component classes use `kh-` only. The former `kb-` classes (button, badge, card, input, separator) were renamed.
+17. **License.** MIT, chosen by the owner on 21 December 2026. `LICENSE` sits at the root and in `packages/cli` so the npm package carries it. Bundled fonts keep the SIL Open Font License 1.1.

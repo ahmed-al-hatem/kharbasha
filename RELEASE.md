@@ -4,7 +4,7 @@
 آخر تحديث: 2026-12-21.
 
 ## 0. قبل أي خطوة عامة
-- [ ] **اختيار الترخيص.** الحزم الآن `UNLICENSED`. أقترح MIT، وهو المعتاد لمكتبات النسخ مثل shadcn/ui. المطلوب: ملف `LICENSE` في الجذر وداخل `packages/cli`، وتحديث حقل `license` في كل `package.json`. الخطوط مرخّصة بـSIL OFL 1.1، ونصوص تراخيصها في `apps/docs/public/fonts/`.
+- [x] **الترخيص: MIT** (قرار المالك، 2026-12-21). ملف `LICENSE` في الجذر وداخل `packages/cli`، وحقل `license` = `MIT` في كل `package.json`. الخطوط مرخّصة بـSIL OFL 1.1، ونصوص تراخيصها في `apps/docs/public/fonts/`.
 - [ ] **مراجعة PR الإصدار من `dev` إلى `main` ودمجه.** الدمج ينشر production تلقائياً على Vercel.
 - [ ] **سجل DNS في Cloudflare:** `CNAME kharbasha → 2a3f6ac08852cee9.vercel-dns-017.com` مع Proxy = DNS only. بعده تحقّق أن `https://kharbasha.ahmadhatem.dev` يعمل بشهادة SSL.
 

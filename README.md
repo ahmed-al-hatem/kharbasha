@@ -73,4 +73,4 @@ Project records: [DESIGN.md](DESIGN.md) (visual reference), [ui-kit-requirements
 
 ## License
 
-Not yet decided: the packages are marked `UNLICENSED` while the project is private. Bundled fonts are under the SIL Open Font License 1.1.
+[MIT](LICENSE) © 2026 Ahmed Al-Hatem. Components you copy into your project with the CLI are yours to use, change and ship. Bundled fonts are under the SIL Open Font License 1.1.
