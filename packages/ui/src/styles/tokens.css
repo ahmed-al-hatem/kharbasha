@@ -13,6 +13,7 @@
 @import "./alert.css";
 @import "./progress.css";
 @import "./icon-button.css";
+@import "./button-group.css";
 @source "../components";
 @source "../lib";
 @layer base {
