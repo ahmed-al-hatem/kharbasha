@@ -6,7 +6,7 @@
 ## 0. قبل أي خطوة عامة
 - [x] **الترخيص: MIT** (قرار المالك، 2026-12-21). ملف `LICENSE` في الجذر وداخل `packages/cli`، وحقل `license` = `MIT` في كل `package.json`. الخطوط مرخّصة بـSIL OFL 1.1، ونصوص تراخيصها في `apps/docs/public/fonts/`.
 - [x] **PR #2 من `dev` إلى `main` دُمج** (2026-12-21)، وproduction محدَّث.
-- [ ] **سجل DNS في Cloudflare:** `CNAME kharbasha → 2a3f6ac08852cee9.vercel-dns-017.com` مع Proxy = DNS only. بعده تحقّق أن `https://kharbasha.ahmadhatem.dev` يعمل بشهادة SSL.
+- [x] **سجل DNS في Cloudflare** أُضيف (2026-12-21). `https://kharbasha.ahmadhatem.dev` يعمل بشهادة Let's Encrypt صالحة حتى 2027-03-21، وHTTP يحوّل إلى HTTPS (308)، وHSTS مفعّل.
 
 ## 1. النشر على npm (الحزمة `kharbasha` فقط)
 `@kharbasha/ui` و`@kharbasha/tokens` حزم داخلية: يصل كودها للمستخدم عبر الـregistry المضمّن في الـCLI، فتبقى `private`.
@@ -20,7 +20,7 @@
 - [ ] اختبار بعد النشر: `npx kharbasha@0.1.0 init` في مشروع Next.js ومشروع Vite جديدين.
 
 ## 2. الدومين
-- [ ] بعد سجل DNS: التحقق من أن `sitemap.xml` و`llms.txt` وصورة Open Graph تستخدم `https://kharbasha.ahmadhatem.dev`. هذا مضبوط عبر `DOCS_ORIGIN` في بيئة Production.
+- [x] `sitemap.xml` (41 رابطاً) و`llms.txt` وصورة Open Graph تستخدم `https://kharbasha.ahmadhatem.dev`. كل الصفحات ترجع 200، و0 أخطاء console.
 - [ ] اختياري: تحويل `kharbasha-docs.vercel.app` إلى الدومين الرئيسي.
 
 ## 3. جعل المستودع عاماً

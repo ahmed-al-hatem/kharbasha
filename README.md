@@ -6,7 +6,7 @@ Like [shadcn/ui](https://ui.shadcn.com), Kharbasha is **not a dependency**. A sm
 
 ![Kharbasha landing page in light mode](.github/readme/home-light.png)
 
-> **Status: private preview, version 0.1.0.** The CLI is not published on npm yet. Install it from a local tarball (see [Install](#install)). Docs: [kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev).
+> **Status: private preview, version 0.1.0.** The CLI is not published on npm yet. Install it from a local tarball (see [Install](#install)). Docs: **[kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev)**.
 
 ## The name
 
