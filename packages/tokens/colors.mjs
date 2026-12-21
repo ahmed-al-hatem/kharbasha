@@ -72,6 +72,14 @@ function readable(source, surfaces, step) {
   throw new Error('No readable color for ' + source)
 }
 
+function visible(source, alpha, surfaces, min) {
+  for (let L = lab(surfaces[0])[0]; L < 1; L += .001) {
+    const color = recolor(source, L) + alpha
+    if (surfaces.every((surface) => contrast(composite(color, surface), surface) >= min)) return color
+  }
+  throw new Error('No visible color for ' + source)
+}
+
 function darkPalette() {
   const dark = { ...palette, paper: palette.ink, ink: palette.paper }
   const [paper] = lab(palette.paper)
@@ -88,10 +96,13 @@ function darkPalette() {
   for (const key of ['blue', 'violet', 'green', 'red', 'pencil']) {
     dark[key] = readable(dark[key], surfaces, .001)
   }
-  // Retain source alpha for elevation and backdrop.
-  for (const key of ['shadow-ink', 'backdrop']) {
-    dark[key] = recolor(palette.ink, ink / 2) + palette[key].slice(7)
-  }
+  // Retain source alpha for the backdrop, which only dims the page.
+  dark.backdrop = recolor(palette.ink, ink / 2) + palette.backdrop.slice(7)
+  // The hard offset shadow is part of the identity. Paper and ink swap in the
+  // dark theme, so the shadow takes the swapped (light) ink. Start from the
+  // dark canvas lightness and lift it only until the composited shadow reaches
+  // 3:1 against both dark surfaces (WCAG 1.4.11 non-text contrast).
+  dark['shadow-ink'] = visible(palette.paper, palette['shadow-ink'].slice(7), surfaces, 3)
   return dark
 }
 

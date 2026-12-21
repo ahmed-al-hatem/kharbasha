@@ -49,6 +49,10 @@ for (const mode of ['light', 'dark']) {
     for (const surface of ['accent', 'primary', 'error', 'warning', 'success', 'info']) {
       aa('ring on ' + surface, theme[surface], theme.ring, 3)
     }
+    // The hard offset shadow carries the paper identity and must stay visible.
+    for (const surface of [theme.paper, theme.card]) {
+      aa('offset shadow', surface, composite(theme['shadow-ink'], surface), 3)
+    }
   })
 }
 
