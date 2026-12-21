@@ -1,9 +1,46 @@
 # Changelog
 
-## 0.1.0 — private preview
+All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
 
-- Added 28 copy-in controls and an icon helper, keyboard interactions, semantic paper tokens, bidirectional layouts, dark mode and replaceable Arabic typography.
-- Added the offline registry and local CLI for React 19 projects.
-- Included native reset, localized notifications and typed form validation.
+## 0.1.0 · Unreleased (private preview)
 
-Use semantic versioning. Document breaking changes and migration steps before release.
+First version. Not published on npm.
+
+### Components
+
+- **P0, complete (19):** Button (FR-060), Input, Textarea and Label (FR-061), Checkbox, Radio Group and Switch (FR-062), Select (FR-063), Card (FR-064), Badge and Avatar (FR-065), Separator (FR-066), Dialog (FR-067), Dropdown Menu (FR-068), Tooltip (FR-069), Tabs (FR-070), Toast (FR-071), Skeleton and Spinner (FR-072).
+- **P1 (18):** Accordion, Alert, Aspect Ratio, Breadcrumb, Button Group, Collapsible, Drawer, Icon Button, Input OTP, Kbd, Menubar, Navigation Menu, Progress, Scroll Area, Sidebar, Table, Toggle Group and Typography.
+- An `Icon` helper for Lucide icons that mirrors directional glyphs in RTL.
+- Every interactive component supports controlled and uncontrolled use, native forms (submit and reset), `ref` forwarding, and the default, hover, focus-visible, active, disabled, loading, invalid and read-only states where they apply.
+
+### Foundations
+
+- Design tokens generated to CSS variables and JSON: semantic color pairs that pass WCAG AA, status colors, spacing, paper radii, strokes, z-index layers and motion.
+- Dark theme derived from the paper and ink palette, including an offset shadow kept at 3:1 against the canvas and cards.
+- `ThemeProvider` and a pre-paint `ThemeScript` (light, dark and system, persisted across tabs), and `DirectionProvider` for LTR and RTL.
+- Arabic typography with Marhey and Noto Sans Arabic, replaceable through two CSS variables. A `LocaleProvider` translates built-in strings and formats dates and numbers.
+- Reduced motion is respected everywhere. Touch targets grow to 44 × 44 on coarse pointers.
+- Form helpers for React Hook Form with Zod.
+
+### CLI and registry
+
+- `kharbasha init` writes `components.json`, tokens, base styles, providers and helpers. Options: `--rtl`, `--no-css-variables` and `--no-install`.
+- `kharbasha add <component…>` copies sources, resolves components they depend on, and installs npm dependencies with the project's package manager. It keeps files you have edited.
+- The registry ships inside the package, so no hosted registry is needed.
+
+### Documentation
+
+- Next.js and MDX site with a page per component (live preview, code, installation, API table and accessibility notes), Getting started, Foundations, ⌘K search, theme and direction switches, sitemap, Open Graph image and `llms.txt`.
+
+### Quality
+
+- 96 component and helper tests, 7 token tests, 7 CLI tests and 1 docs test.
+- axe: 0 WCAG A/AA violations on all 41 docs pages in light and dark, LTR and RTL, in Chromium, Firefox and WebKit.
+- Lighthouse: 100 in every category on desktop; mobile performance 96 (home) and 91 (component page); cumulative layout shift 0.
+- Clean installs verified in new Next.js 16 and Vite 8 projects.
+
+### Known limits
+
+- Not yet tested on real Safari devices, prior browser versions, screen readers or touch hardware.
+- 17 P1 components are deferred until they have designs, including Combobox, Popover, Command, Calendar and Date Picker.
+- License not yet chosen.
