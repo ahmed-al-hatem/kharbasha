@@ -41,3 +41,65 @@ Axe reported zero violations for wcag2a, wcag2aa, wcag21a and wcag21aa on the fo
 - Known axe note: while Select's listbox is open, axe reports `aria-hidden-focus` for page siblings. Radix hides siblings for its modal popup and traps focus in the listbox (verified: Tab stays inside), so those elements are not reachable. Dropdown Menu and Menubar report none.
 - Dark offset shadow: 3.12:1 on the canvas and 3.00:1 on cards (was 1.28 and 1.34). Guarded by a token test.
 - Still open: Firefox and WebKit (NFR-04), bundle size and Lighthouse (NFR-03), clean Next.js and Vite installs. These are Task 4.
+
+## Task 4 · Release QA · 21 December 2026 (Claude Code)
+
+Source: `dev` after `fix/icon-svg-size` and `fix/docs-font-cls`. Local production build of the docs site.
+
+### Browsers (NFR-04)
+
+| Engine | Version | axe snapshots (41 pages × light/dark × LTR/RTL) | Violations | Console errors | Keyboard smoke (5) |
+| --- | --- | ---: | ---: | ---: | --- |
+| Chromium | 158 | 164 | 0 | 0 | 5/5 pass |
+| Firefox | 155 | 164 | 0 | 0 real (1 font download aborted by fast navigation) | 5/5 pass |
+| WebKit (Safari engine) | 26.6 | 164 | 0 | 0 (was 3,292 before the Icon fix) | 5/5 pass |
+
+Keyboard smoke: Dialog open, Tab trap and Escape focus return; Select keyboard choice; Dropdown Menu End and Escape; theme and RTL toggles; Ctrl+K search to a component page. Edge uses Chromium. Real Safari on macOS/iOS, prior browser versions, screen readers and touch devices were not tested.
+
+Screenshots at 1440 × 900 match `handoff/screenshots/Kharbasha.png`: 0.5% (Chromium), 1.7% (WebKit) and 2.1% (Firefox) of pixels differ, mostly the component count (28 → 37) and font rasterization.
+
+Fixed during QA: `Icon` passed `var(--icon-*)` as SVG presentation attributes, which WebKit rejects with an error per icon. Icons are now sized in CSS through `[data-kh-icon]` with zero specificity.
+
+### Size and performance (NFR-03)
+
+esbuild, minified ESM, React external, gzip level 9. Each figure includes about 8.4 KB gzip of shared helpers (`tailwind-merge`, `cva`, `clsx`) that a project pays once.
+
+| Component | gzip | Component | gzip |
+| --- | ---: | --- | ---: |
+| Menubar | 36.2 KB | Dropdown Menu | 36.1 KB |
+| Select | 35.7 KB | Tooltip | 25.0 KB |
+| Dialog | 20.6 KB | Drawer | 20.7 KB |
+| Navigation Menu | 18.1 KB | Toast | 16.8 KB |
+| Radio Group | 14.7 KB | Checkbox | 13.7 KB |
+| Tabs | 13.9 KB | Switch | 11.7 KB |
+| Button | 10.4 KB | Input | 9.0 KB |
+| Skeleton | 8.8 KB | Icon | 8.4 KB |
+
+Whole `@kharbasha/ui` index: 278 KB minified, 87.3 KB gzip. Tree-shaking works: `import { Button } from` the index bundles to 31.22 KB minified, identical to importing the component file directly. A clean Vite app with Button, Dialog, Select and providers ships 106 KB gzip JS including React and 8.1 KB gzip CSS.
+
+Lighthouse 13.9 (local production build):
+
+| Page | Mode | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | Mobile | 96 | 100 | 100 | 100 | 0.8 s | 210 ms | 0 |
+| Home | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0 |
+| Select | Mobile | 91 | 100 | 100 | 100 | 0.8 s | 370 ms | 0 |
+| Select | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 10 ms | 0 |
+
+Fixed during QA: CLS was 0.197 (home) and 0.297 (component pages). Late Latin fonts reflowed the hero, and the responsive `Sidebar` rendered open on the server and collapsed after hydration on phones. The Sidebar now hides its content below `paper-900` in CSS until the media query is read, and the docs site preloads its Latin fonts from `/fonts`.
+
+### Clean installs (FR-190, FR-191, FR-195)
+
+Fresh projects outside the repository: `create-next-app` (Next.js 16.5.3, React 19.3, Tailwind 4.3, Turbopack) and `create-vite` (Vite 8.4, React 19.3, TypeScript 7.1).
+
+| Step | Next.js | Vite |
+| --- | --- | --- |
+| `npm install -D kharbasha-0.1.0.tgz` | ✅ | ✅ |
+| `npx kharbasha init` | ✅ 16 files | ✅ 16 files |
+| `npx kharbasha add button dialog select` | ✅ 10 files, Spinner and Icon resolved | ✅ same |
+| Tailwind plugin per the guide | preinstalled | `@tailwindcss/vite` added |
+| Production build | ✅ | ✅ |
+| Paper theme, fonts, dark mode persisted on reload, RTL, Dialog, Select | ✅ | ✅ |
+| axe / console errors | 0 / 0 | 0 / 0 |
+
+Notes: the CLI does not add the bundler's Tailwind plugin; the Getting started guide documents that step. English loading text inside an RTL button places the ellipsis by bidi rules (`…Saving`); use localized text.
