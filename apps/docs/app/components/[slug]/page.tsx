@@ -55,10 +55,10 @@ export default async function ComponentPage({ params }: Props) {
       </TabsRoot>
       <h2 id="installation">Installation</h2>
       <p>
-        After <Link href="/guide#install">local CLI setup</Link>, install the
+        After <Link href="/guide#install">running init</Link>, install the
         example’s components.
       </p>
-      <Snippet value={"npx kharbasha add " + deps.join(" ")} />
+      <Snippet value={"npx kharbasha@latest add " + deps.join(" ")} />
       <p>
         For manual setup, copy the files in <code>registry/base.json</code> and{" "}
         <code>registry/{slug}.json</code> into the corresponding project
