@@ -67,18 +67,18 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - المهمة 0 (هذا الملف): ✅
 - المهمة 1 (مراجعة مستقلة): ✅ التقرير في `REVIEW.md`.
 - المهمة 2 (الإصلاحات): ✅ كل P0 مكتمل (19 من 19)، و37 مكوّناً إجمالاً، و109 اختبارات ناجحة. التفاصيل في `REVIEW.md` §6.
-- المهمة 3 (Vercel): ✅ (عدا DNS) مشروع `kharbasha-docs` (`prj_pMoLK5DwHmtjZyWR3zth1ddQnOSA`) في فريق `ahmed-al-hatems-projects`،
+- المهمة 3 (Vercel): ✅ مشروع `kharbasha-docs` (`prj_pMoLK5DwHmtjZyWR3zth1ddQnOSA`) في فريق `ahmed-al-hatems-projects`،
   مربوط بـGitHub. فرع `main` = Production، و`dev` والفروع الأخرى = Preview. Root Directory هو `apps/docs`، والبناء
   `cd ../.. && pnpm turbo run build --filter=@kharbasha/docs...` على Node 22.x. الحماية: Vercel Authentication (Standard
   Protection)، أي أن المعاينات محمية والدومين المخصص عام. `DOCS_ORIGIN` مضبوط للـProduction فقط، والمعاينات تستخدم
-  `VERCEL_BRANCH_URL`. الدومين `kharbasha.ahmadhatem.dev` ينتظر سجل CNAME في Cloudflare يضيفه المالك (DNS only).
+  `VERCEL_BRANCH_URL`. الدومين `https://kharbasha.ahmadhatem.dev` **يعمل** (CNAME في Cloudflare بوضع DNS only، وشهادة Let's Encrypt).
   PR #1 (`dev` → `main`) دُمج بموافقة المالك. **أي دمج لاحق في `main` يحتاج موافقة جديدة** لأنه ينشر production.
 - المهمة 4 (QA): ✅ Chromium وFirefox وWebKit: 0 مخالفات axe في 164 لقطة لكل محرك، و5/5 اختبارات كيبورد. Lighthouse:
   desktop 100 في كل الفئات، وmobile أداء 96 و91، وCLS 0. التثبيت النظيف في Next.js وVite ناجح. التفاصيل في `QA.md`.
 - المهمة 5 (تجهيز الإصدار): ✅ README وCHANGELOG وبيانات `package.json`، والحزمة نظيفة (`publint` يمر). خطوات النشر العام
   في `RELEASE.md`، وكل خطوة تحتاج موافقة. PR #2 (`dev` → `main`) دُمج بموافقة المالك في 2026-12-21 (`4b41c59`)، وproduction محدَّث وREADY.
 - الترخيص: MIT (قرار المالك، 2026-12-21).
-- معلّق: سجل DNS في Cloudflare (المالك)، ومصير `handoff/` قبل جعل المستودع عاماً، والنشر على npm. انظر `RELEASE.md`.
+- معلّق: مصير `handoff/` قبل جعل المستودع عاماً، والنشر على npm. انظر `RELEASE.md`.
 - تحسين صغير لاحق: روابط preload للخطوط تتكرر مرتين في `<head>` (React يرفعها)، وهذا غير ضار.
 - الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 
