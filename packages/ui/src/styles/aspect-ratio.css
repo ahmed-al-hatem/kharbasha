@@ -1,0 +1,17 @@
+@layer components {
+  .kh-frame[data-variant="scene"] {
+    background: var(--scene);
+    color: var(--foreground);
+    border: var(--focus-width) solid var(--border);
+  }
+  .kh-frame > :is(img, video, svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .kh-frame-cover > :is(img, video) {
+    object-fit: cover;
+  }
+  .kh-frame-contain > :is(img, video) {
+    object-fit: contain;
+  }
+}
