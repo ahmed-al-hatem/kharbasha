@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/ahmed-al-hatem/kharbasha/security/advisories/new
+    about: Report security problems privately, not as a public issue.
+  - name: Documentation
+    url: https://kharbasha.ahmadhatem.dev
+    about: Guides, component APIs and examples.

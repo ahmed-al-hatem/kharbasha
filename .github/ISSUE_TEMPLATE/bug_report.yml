@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in a component, the CLI or the docs does not work as expected.
+labels: [bug]
+body:
+  - type: input
+    id: area
+    attributes:
+      label: Component or area
+      placeholder: e.g. Select, kharbasha add, docs search
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal example or the exact CLI commands.
+    validations:
+      required: true
+  - type: dropdown
+    id: context
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options: [Light theme, Dark theme, LTR, RTL, Keyboard, Screen reader, Mobile or touch]
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: kharbasha 0.1.0 · Next.js 16 / Vite 8 · Chrome 158 · macOS
