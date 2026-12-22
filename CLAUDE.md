@@ -86,6 +86,9 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`. أي إصدار لاحق: رفع `version` في `packages/cli/package.json` وتحديث CHANGELOG، ثم وسم `vX.Y.Z` بموافقة المالك.
 - **هذه الجلسة لا تستطيع إنشاء الوسوم** (403 عبر Git والـAPI)، فالمالك هو من ينشئ الوسم.
 - المستودع عام، و`main` محمي بـruleset: لا push مباشر، والدمج عبر PR فقط بعد نجاح فحص `checks`. والإبلاغ الخاص عن الثغرات مفعّل.
+- الأتمتة (2026-12-22): `dependabot.yml` (مجموعات أسبوعية إلى `dev`، أما PRs الأمنية فتُفتح إلى `main` دائماً) و`codeql.yml`،
+  وCI يتحقق أن `registry/` مطابق للمصدر. الـactions مثبّتة على SHA. PR مجموعة `registry` من Dependabot يحتاج تشغيل
+  `pnpm --filter kharbasha registry` ثم commit. لا تفعّل CodeQL default setup لأنه يتعارض مع الـworkflow.
 - تحسين صغير لاحق: روابط preload للخطوط تتكرر مرتين في `<head>` (React يرفعها)، وهذا غير ضار.
 - الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 
