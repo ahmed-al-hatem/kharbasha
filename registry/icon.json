@@ -2,7 +2,7 @@
   "name": "icon",
   "type": "registry:ui",
   "dependencies": [
-    "lucide-react@0.555.0"
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "base"

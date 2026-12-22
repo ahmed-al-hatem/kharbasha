@@ -32,7 +32,7 @@
     "@next/mdx": "16.5.3",
     "@mdx-js/loader": "3.1.1",
     "@mdx-js/react": "3.1.1",
-    "lucide-react": "0.555.0",
+    "lucide-react": "1.94.0",
     "react-markdown": "10.1.0",
     "remark-gfm": "4.0.1"
   },
@@ -41,8 +41,8 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@types/node": "22.20.8",
-    "tailwindcss": "4.1.17",
-    "@tailwindcss/postcss": "4.1.17",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
     "postcss": "8.5.35"
   }
 }

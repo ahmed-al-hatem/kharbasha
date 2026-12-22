@@ -5,6 +5,7 @@ All notable changes to Kharbasha are recorded here. The project follows [Semanti
 ## Unreleased
 
 - `kharbasha add` in a `--no-css-variables` project reads a malformed `tokens.css` in linear time.
+- New installs use `radix-ui` 1.9.1, `lucide-react` 1.94.0, `tailwindcss` 4.3.5, `react-hook-form` 7.94.0 and `tailwind-merge` 3.7.3. Packages your project already has stay as they are.
 
 ## 0.2.0 · 2026-12-22
 
