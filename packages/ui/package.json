@@ -45,7 +45,7 @@
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "tailwind-merge": "3.4.0",
-    "lucide-react": "0.555.0",
+    "lucide-react": "1.94.0",
     "@fontsource/marhey": "^5",
     "@fontsource/noto-sans-arabic": "^5",
     "@fontsource/caveat": "^5",
