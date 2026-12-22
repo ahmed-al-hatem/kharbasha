@@ -1,4 +1,5 @@
 import process from "node:process";
+import { performance } from "node:perf_hooks";
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import {
@@ -379,4 +380,21 @@ test("a 0.1.0 project receives the colors and stylesheet it lacks", (t) => {
   assert.equal(read(styles + "tokens.css"), tokens);
   assert.equal(read("lib/utils.ts"), "local work");
   assert.equal(run("theme", "midnight").files, 0);
+});
+
+test("theme reads tokens.css in linear time and ignores commented-out tokens", (t) => {
+  const { run, read, write } = app(t);
+  run("init");
+  const tokens = read(styles + "tokens.css");
+  // Unclosed comments and brace-free text once took minutes at this size.
+  const comments = "/*a".repeat(400_000);
+  const text = "a".repeat(1_000_000);
+  write(
+    styles + "tokens.css",
+    tokens.replaceAll(/.*note-ink.*\n/g, "/* $& */\n") + text + "{}" + text + comments,
+  );
+  const start = performance.now();
+  run("theme", "midnight");
+  assert.ok(performance.now() - start < 5_000);
+  assert.match(read(styles + "theme.css"), /:root \{\n {2}--note-ink: #2a2620;\n\}/);
 });

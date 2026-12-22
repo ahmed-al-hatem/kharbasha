@@ -71,8 +71,18 @@ export function loadTheme(value, root, library) {
 }
 
 /** Blank comments out without moving any offset. @param {string} css */
-const code = (css) =>
-  css.replace(/\/\*[\s\S]*?\*\//g, (text) => text.replace(/[^\n]/g, " "));
+function code(css) {
+  let out = "";
+  let at = 0;
+  // A lazy regex rescans the rest of the file for every unclosed comment.
+  for (;;) {
+    const open = css.indexOf("/*", at);
+    const close = open < 0 ? -1 : css.indexOf("*/", open + 2);
+    if (close < 0) return out + css.slice(at);
+    out += css.slice(at, open) + css.slice(open, close + 2).replace(/[^\n]/g, " ");
+    at = close + 2;
+  }
+}
 
 /** Colors newer than the project's own tokens.css, which is never edited.
  * @param {string} tokensCss @param {Colors} colors */
@@ -80,7 +90,8 @@ function missingTokens(tokensCss, { light }) {
   const declared = new Set();
   const mapped = new Set();
   for (const [, prelude, body] of code(tokensCss).matchAll(
-    /([^{}]*)\{([^{}]*)\}/g,
+    // The lookbehind starts each match at a brace, which keeps this linear.
+    /(?<![^{}])([^{}]*)\{([^{}]*)\}/g,
   )) {
     const selector = prelude.split(";").at(-1) ?? "";
     const names = [...body.matchAll(/(?:^|[;\s])--([\w-]+)\s*:/g)].map((m) => m[1]);
