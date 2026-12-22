@@ -18,6 +18,10 @@ All notable changes to Kharbasha are recorded here. The project follows [Semanti
 - `kharbasha init --theme <name|file.json>` picks the theme during setup. It also works with `--no-css-variables`.
 - Projects created with 0.1.0 can use `kharbasha theme`. It adds the colors and styles that the older files lack.
 
+### Documentation
+
+- New Themes page: switch the whole site between themes, edit any color with a live preview and contrast ratios, then copy the CLI command, CSS, JSON or a link.
+
 ## 0.1.0 · 2026-12-21
 
 First public version of the [`kharbasha`](https://www.npmjs.com/package/kharbasha) CLI on npm, published from GitHub Actions with provenance.
