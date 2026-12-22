@@ -59,6 +59,11 @@ it.each(["load", "error"])(
       </Avatar>,
     );
     expect(screen.getByText("AH")).toBeVisible();
+    // jsdom loads no images, so report the state a browser would.
+    if (event === "load") {
+      Object.defineProperty(image, "complete", { value: true });
+      Object.defineProperty(image, "naturalWidth", { value: 64 });
+    }
     act(() => {
       image.dispatchEvent(new Event(event));
     });

@@ -3,7 +3,7 @@
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority@0.7.1",
-    "lucide-react@0.555.0"
+    "lucide-react@1.94.0"
   ],
   "registryDependencies": [
     "base",
