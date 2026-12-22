@@ -40,8 +40,8 @@ const features = [
   [
     SunMoon,
     "Light and dark",
-    "Compare every ink and paper pairing, down to its contrast ratio.",
-    "/foundations",
+    "Pick one of four dark themes, or mix your own and watch its contrast.",
+    "/themes",
   ],
   [
     CodeXml,

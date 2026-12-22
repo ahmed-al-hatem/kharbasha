@@ -190,6 +190,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 {item("/guide", "Docs")}
                 {item("/components/button", "Components")}
                 {item("/foundations", "Foundations")}
+                {item("/themes", "Themes")}
               </div>
               <div className="tools">
                 <SearchBox />
@@ -227,6 +228,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   <nav aria-label="Documentation">
                     {item("/guide", "Getting started")}
                     {item("/foundations", "Foundations")}
+                    {item("/themes", "Themes")}
                     {Object.entries(groups).map(([group, list]) => (
                       <div key={group}>
                         <strong>{group}</strong>
