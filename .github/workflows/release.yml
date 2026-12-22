@@ -50,10 +50,26 @@ jobs:
         working-directory: packages/cli
         run: npm pack --dry-run
 
+      - name: npm must support trusted publishing
+        # Trusted publishing needs npm 11.5.1 or newer. Node 24 ships a newer
+        # npm, so this only turns a confusing auth error into a clear one.
+        run: |
+          version=$(npm --version)
+          echo "npm ${version}"
+          node -e '
+            const [major, minor, patch] = process.argv[1].split(".").map(Number);
+            const ok = major > 11 || (major === 11 && (minor > 5 || (minor === 5 && patch >= 1)));
+            if (!ok) {
+              console.error(`::error::npm ${process.argv[1]} is older than 11.5.1, which trusted publishing needs`);
+              process.exit(1);
+            }
+          ' "${version}"
+
       - name: Publish to npm
         working-directory: packages/cli
-        # Uses trusted publishing (OIDC) when it is configured on npmjs.com.
-        # Otherwise it falls back to the NPM_TOKEN secret of the "npm" environment.
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # Trusted publishing (OIDC) only: npm exchanges the GitHub OIDC token
+        # (id-token: write) for a short-lived publish token. No npm token is
+        # stored anywhere, and the package only accepts publishes from this
+        # workflow in the "npm" environment. --provenance is kept explicit,
+        # although trusted publishing adds provenance on its own.
         run: npm publish --provenance --access public
