@@ -77,7 +77,7 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
   desktop 100 في كل الفئات، وmobile أداء 96 و91، وCLS 0. التثبيت النظيف في Next.js وVite ناجح. التفاصيل في `QA.md`.
 - المهمة 5 (تجهيز الإصدار): ✅ README وCHANGELOG وبيانات `package.json`، والحزمة نظيفة (`publint` يمر). خطوات النشر العام
   في `RELEASE.md`، وكل خطوة تحتاج موافقة. PR #2 (`dev` → `main`) دُمج بموافقة المالك في 2026-12-21 (`4b41c59`)، وproduction محدَّث وREADY.
-- المهمة 6 (الثيمات الداكنة، 2026-12-22): ✅ على الفرع `claude/keen-cerf-07p55b`، ولم تُدمج في `dev` بعد. المحرّك في
+- المهمة 6 (الثيمات الداكنة، 2026-12-22): ✅ مدموجة في `dev` بموافقة المالك، وليست في `main` بعد. المحرّك في
   `packages/tokens/themes.mjs` (`createDark` يصحّح التباين)، وصفحة `/themes` للمعاينة والتخصيص، وأمر `kharbasha theme`
   و`init --theme`. القرارات 21 إلى 23 في `DECISIONS.md`. **لا تنشر الموقع على production قبل إصدار CLI جديد على npm**، لأن
   الصفحة والدليل يعرضان أوامر غير موجودة في 0.1.0. معلّق: فحص Firefox وWebKit.
