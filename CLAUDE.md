@@ -80,12 +80,16 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - المهمة 6 (الثيمات الداكنة، 2026-12-22): ✅ في `main` وعلى الموقع العام. المحرّك في
   `packages/tokens/themes.mjs` (`createDark` يصحّح التباين)، وصفحة `/themes` للمعاينة والتخصيص، وأمر `kharbasha theme`
   و`init --theme`. القرارات 21 إلى 23 في `DECISIONS.md`. فحص Chromium وFirefox وWebKit: 0 مخالفات.
-- **`kharbasha@0.2.0` منشور على npm** (2026-12-22) من الوسم `v0.2.0` (`b0eff2e`)، ثم دُمج PR #10 في `main` (`f8bfa65`). اتبع الترتيب نفسه لاحقاً: الوسم على `dev`، ثم npm، ثم `main`.
+- **`kharbasha@0.2.0` منشور على npm** (2026-12-22) من الوسم `v0.2.0` (`b0eff2e`)، ثم دُمج PR #10 في `main` (`f8bfa65`).
 - **`kharbasha@0.2.1` منشور على npm** (2026-12-22، تحديث المكتبات) من الوسم `v0.2.1` (`ce597f7`)، ثم دُمج PR #19 في `main` (`3f80200`).
 - الترخيص: MIT (قرار المالك، 2026-12-21).
 - `handoff/` نُقل إلى `ahmed-al-hatem/kharbasha-handoff-archive` (خاص)، وحُذف من هنا (2026-12-21) دون إعادة كتابة التاريخ، فما زال في الـcommit `f4dfbb6`.
-- **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`. أي إصدار لاحق: رفع `version` في `packages/cli/package.json` وتحديث CHANGELOG، ثم وسم `vX.Y.Z` بموافقة المالك.
-- **هذه الجلسة لا تستطيع إنشاء الوسوم** (403 عبر Git والـAPI)، فالمالك هو من ينشئ الوسم.
+- **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`.
+- **الإصدارات مؤتمتة** (قرار المالك، 2026-12-22): `/release patch|minor|major` في Claude Code (`.claude/skills/release`)
+  يرفع الإصدار ويكتب CHANGELOG ويشغّل الفحوصات ويفتح PR إلى `dev`. بعد دمجه، `/release` يفتح PR من `dev` إلى `main`
+  بعنوان `Release X.Y.Z`. **دمج المالك لهذا الـPR (merge commit) هو الموافقة على النشر.** بعده `release.yml` ينشر على npm
+  (trusted publishing) ويعمل الوسم `vX.Y.Z` وGitHub Release من CHANGELOG. الجلسات لا تدمج ولا تنشئ وسوماً ولا تنشر
+  بنفسها. التفاصيل في `RELEASE.md`.
 - المستودع عام، و`main` محمي بـruleset: لا push مباشر، والدمج عبر PR فقط بعد نجاح فحص `checks`. والإبلاغ الخاص عن الثغرات مفعّل.
 - الأتمتة (2026-12-22): `dependabot.yml` (مجموعات أسبوعية إلى `dev`، أما PRs الأمنية فتُفتح إلى `main` دائماً) و`codeql.yml`،
   وCI يتحقق أن `registry/` مطابق للمصدر. الـactions مثبّتة على SHA. PR مجموعة `registry` من Dependabot يحتاج تشغيل

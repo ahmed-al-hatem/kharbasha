@@ -1,7 +1,42 @@
-# الخطوات المتبقية للإصدار العام
+# الإصدارات
 
-كل خطوة رئيسية أدناه تحتاج **موافقة منفصلة من المالك**. لم يُنفَّذ منها شيء بعد.
 آخر تحديث: 2026-12-22.
+
+## طريقة الإصدار (مؤتمتة منذ 2026-12-22)
+
+كل شيء يمرّ على `dev` أولاً ثم `main`، كالعادة. المالك يدمج PR-ين، ودمج `main` هو الموافقة على النشر. الباقي آلي.
+
+1. **Claude Code:** `/release patch` أو `minor` أو `major` (الـskill في `.claude/skills/release`). ينطلق من `origin/dev`،
+   ويرفع `version` في `packages/cli` وأماكن عرضه (README والصفحة الرئيسية للموقع وقالب البلاغ وCLAUDE.md) عبر
+   `scripts/release.mjs`، ويكتب قسم الإصدار في CHANGELOG من الـcommits منذ آخر وسم، ويشغّل registry وtypecheck وlint
+   وtest وbuild و`npm pack --dry-run`، ثم يفتح PR من `chore/release-X.Y.Z` إلى `dev` ويتوقف.
+2. **المالك:** يدمج PR التجهيز في `dev` (معاينة Vercel تعرضه). لا ينشر شيئاً.
+3. **Claude Code:** `/release` بلا وسيط. يتحقق أن `dev` فيه إصدار غير منشور، وأن CHANGELOG مطابق، وأن CI ناجح، ثم يفتح
+   PR من `dev` إلى `main` بعنوان `Release X.Y.Z` ويتوقف.
+4. **المالك:** يدمجه بـ**Create a merge commit** (الـruleset يتطلب نجاح `checks`). هذا هو النشر.
+5. **`.github/workflows/release.yml` عند كل push إلى `main`:**
+   - `plan`: يقرأ الإصدار، ويسأل npm إن كان منشوراً، ويتحقق من الوسم والـGitHub Release. أي دمج عادي بلا رفع إصدار
+     لا يفعل شيئاً.
+   - `publish` (بيئة `npm`): typecheck وlint وtest وbuild و`npm pack --dry-run`، ثم `npm publish --provenance` عبر
+     trusted publishing (OIDC، بلا token).
+   - `github`: ينشئ الوسم `vX.Y.Z` على commit الدمج في `main`، وGitHub Release من قسم CHANGELOG.
+   - لا يكتب على `dev` ولا `main`. Vercel ينشر الموقع من `main` في الوقت نفسه، فقد يعرض الإصدار الجديد قبل وصوله
+     إلى npm بدقيقة أو اثنتين.
+6. إعادة تشغيل الـworkflow آمنة: كل خطوة تتخطى ما هو موجود، فلا نشر مرتين.
+
+**`main` و`dev` بعد الإصدار:** يبقى في `main` commit دمج ليس في `dev`، وهذا طبيعي ولا يحتاج مزامنة. إن دخل `main`
+شيء مباشرة (مثل PR أمني من Dependabot)، يُفتح PR من `main` إلى `dev` قبل الإصدار التالي.
+
+**مسار يدوي احتياطي:** دفع الوسم `vX.Y.Z` يدوياً يشغّل الـworkflow نفسه (ينشر إن لم يكن منشوراً، وينشئ الـRelease)،
+بشرط أن يطابق الوسم `version` في `packages/cli`.
+
+**ثوابت لا تتغير بلا إعادة إعداد على npmjs.com:** اسم الملف `release.yml` واسم البيئة `npm`، لأن الـtrusted publisher
+على npm مربوط بهما.
+
+**إعدادات المالك في GitHub (Settings ← Environments ← `npm`):** إن كان فيها Required reviewer فسيطلب كل نشر موافقة
+إضافية بعد دمج `main`. وإن كانت "Deployment branches and tags" مقيّدة بالوسوم فقط، يُضاف `main`.
+
+# سجل الخطوات السابقة
 
 ## 0. قبل أي خطوة عامة
 - [x] **الترخيص: MIT** (قرار المالك، 2026-12-21). ملف `LICENSE` في الجذر وداخل `packages/cli`، وحقل `license` = `MIT` في كل `package.json`. الخطوط مرخّصة بـSIL OFL 1.1، ونصوص تراخيصها في `apps/docs/public/fonts/`.
