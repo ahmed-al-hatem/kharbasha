@@ -5,6 +5,5 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/test-setup.ts"],
     maxWorkers: 2,
-    minWorkers: 1,
   },
 });

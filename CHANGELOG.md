@@ -18,6 +18,10 @@ All notable changes to Kharbasha are recorded here. The project follows [Semanti
 - `kharbasha init --theme <name|file.json>` picks the theme during setup. It also works with `--no-css-variables`.
 - Projects created with 0.1.0 can use `kharbasha theme`. It adds the colors and styles that the older files lack.
 
+### Security
+
+- `kharbasha init` installs `zod@4.6.7`. The version that 0.1.0 installs (4.3.5) can exhaust memory while validating oversized collections. Existing projects: update `zod` to 4.6.6 or newer.
+
 ### Documentation
 
 - New Themes page: switch the whole site between themes, edit any color with a live preview and contrast ratios, then copy the CLI command, CSS, JSON or a link.
