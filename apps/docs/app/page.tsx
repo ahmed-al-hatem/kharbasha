@@ -84,7 +84,7 @@ export default function Home() {
           </div>
           <Snippet value="npx kharbasha@latest init" />
           <p className="fine">
-            Version 0.2.0 ·{" "}
+            Version 0.2.1 ·{" "}
             <Link href="/guide#install">Read the setup guide</Link>
           </p>
         </div>
