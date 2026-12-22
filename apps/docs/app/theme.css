@@ -38,6 +38,7 @@ body {
   inset-block-start: 0;
   transform: translateY(-150%);
   background: var(--primary);
+  color: var(--primary-foreground);
   z-index: var(--z-modal);
 }
 .skip:focus {
@@ -80,10 +81,11 @@ body {
   inline-size: var(--space-10);
   aspect-ratio: 1;
   rotate: calc(var(--turn) * 3);
-  border: var(--stroke) solid var(--ink);
+  border: var(--stroke) solid var(--border);
   border-radius: var(--radius-mini);
   background: var(--primary);
   box-shadow: var(--shadow-small);
+  color: var(--primary-foreground);
 }
 .links {
   gap: var(--space-7);
@@ -167,6 +169,13 @@ aside a:hover {
   z-index: -1;
   border-radius: var(--radius-paper);
 }
+/* The bright dark-mode marker covers the whole word, which takes the dark ink. */
+.dark .mark {
+  color: var(--primary-foreground);
+}
+.dark .mark:before {
+  inset-block: 16% 10%;
+}
 .dot,
 .aside-note,
 .sketch-label {
@@ -218,6 +227,7 @@ aside a:hover {
   inset-block-end: 100%;
   inset-inline-end: 0;
   background: var(--primary);
+  color: var(--primary-foreground);
   padding: var(--space-1);
   border-radius: var(--radius-md);
   white-space: nowrap;
@@ -265,15 +275,15 @@ aside a:hover {
 }
 .people > span {
   margin-inline-start: calc(-1 * var(--space-2));
-  border: var(--stroke) solid var(--ink);
+  border: var(--stroke) solid var(--border);
 }
 .task {
   overflow-wrap: anywhere;
 }
 .task svg {
-  color: var(--ink);
+  color: var(--note-ink);
   background: var(--note-green);
-  border: var(--stroke-thin) solid;
+  border: var(--stroke-thin) solid var(--border);
   border-radius: var(--radius-mini);
   inline-size: var(--icon-md);
   block-size: var(--icon-md);
@@ -313,11 +323,12 @@ aside a:hover {
   inset-inline-start: 0;
   inline-size: var(--top);
   transform: rotate(calc(var(--turn) * 8));
-  color: var(--ink);
+  color: var(--primary-foreground);
   pointer-events: none;
 }
 .sticker path:first-child {
   fill: var(--primary);
+  stroke: var(--border);
 }
 .sketch-label {
   inset-block-end: var(--space-4);
@@ -354,7 +365,7 @@ aside {
   font-size: var(--text-mini);
 }
 .rail {
-  border: var(--stroke) solid var(--ink);
+  border: var(--stroke) solid var(--border);
 }
 .rail strong {
   display: block;
@@ -396,7 +407,8 @@ aside [data-slot="card"] {
 }
 .prose :not(pre) > code {
   font-size: var(--text-code);
-  background: var(--accent);
+  background: var(--note-yellow);
+  color: var(--note-ink);
   border-radius: var(--radius-sm);
   padding-inline: var(--space-1);
 }
@@ -406,7 +418,7 @@ aside [data-slot="card"] {
   justify-content: center;
 }
 .turn {
-  border-block-start: var(--stroke-thin) dashed var(--ink);
+  border-block-start: var(--stroke-thin) dashed var(--border);
   padding-block: var(--space-4);
   margin-block-start: var(--space-6);
 }

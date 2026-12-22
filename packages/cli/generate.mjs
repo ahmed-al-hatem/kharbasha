@@ -81,6 +81,7 @@ export function generate() {
     ),
     file("styles/tokens.css", source("../../tokens/tokens.css")),
     file("styles/tokens.json", source("../../tokens/tokens.json")),
+    file("styles/surface.css"),
     file(
       "styles/base.css",
       source("styles/tokens.css")

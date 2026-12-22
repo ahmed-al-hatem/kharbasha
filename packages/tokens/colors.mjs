@@ -80,33 +80,105 @@ function visible(source, alpha, surfaces, min) {
   throw new Error('No visible color for ' + source)
 }
 
-function darkPalette() {
-  const dark = { ...palette, paper: palette.ink, ink: palette.paper }
-  const [paper] = lab(palette.paper)
-  const [ink] = lab(palette.ink)
-  // Lift raised paper from the dark canvas by the original layer distance.
-  dark['paper-2'] = recolor(palette.ink, ink + lab(palette['paper-2'])[0] - paper)
-  for (const [key, color] of Object.entries(palette)) {
-    if (key.startsWith('note-') || key.startsWith('hl') ||
-      ['tape', 'scene', 'hint', 'faint', 'pencil'].includes(key)) {
-      dark[key] = recolor(color, paper + ink - lab(color)[0]) + color.slice(7)
-    }
+const lift = (color, by) => {
+  const L = lab(color)[0] + by
+  return recolor(color, Math.min(.99, Math.max(.01, L)))
+}
+const tone = (color, L) => recolor(color, L)
+/** First candidate that reads on the surface, else the closer of black and white. */
+function legible(surface, candidates) {
+  const fit = candidates.find((color) => contrast(color, surface) >= 4.5)
+  return fit ?? (contrast('#000000', surface) >= contrast('#ffffff', surface) ? '#000000' : '#ffffff')
+}
+/** Keep a chosen text color when it reads. Otherwise lift it until it does. */
+function lightText(color, surfaces) {
+  const min = 4.5
+  if (surfaces.every((surface) => contrast(color, surface) >= min)) return color
+  for (let L = lab(color)[0]; L < 1; L += .001) {
+    const next = recolor(color, L)
+    if (surfaces.every((surface) => contrast(next, surface) >= min)) return next
   }
-  const surfaces = [dark.paper, dark['paper-2']]
-  for (const key of ['blue', 'violet', 'green', 'red', 'pencil']) {
-    dark[key] = readable(dark[key], surfaces, .001)
-  }
-  // Retain source alpha for the backdrop, which only dims the page.
-  dark.backdrop = recolor(palette.ink, ink / 2) + palette.backdrop.slice(7)
-  // The hard offset shadow is part of the identity. Paper and ink swap in the
-  // dark theme, so the shadow takes the swapped (light) ink. Start from the
-  // dark canvas lightness and lift it only until the composited shadow reaches
-  // 3:1 against both dark surfaces (WCAG 1.4.11 non-text contrast).
-  dark['shadow-ink'] = visible(palette.paper, palette['shadow-ink'].slice(7), surfaces, 3)
-  return dark
+  return '#ffffff'
 }
 
-function theme(p, isDark) {
+const HEX = /^#[\da-f]{6}$/
+/** Highest OKLab lightness accepted for a dark canvas. */
+export const MAX_CANVAS = .36
+export const seedNames = [
+  'paper', 'card', 'ink', 'pencil', 'border', 'faint', 'shadow', 'marker', 'note',
+  'blue', 'red', 'note-yellow', 'note-pink', 'note-blue', 'note-green', 'note-orange', 'note-purple',
+]
+
+/**
+ * Build a complete dark token set from a few seeds. Only paper and marker are
+ * required. Missing seeds come from those two, and every text color, outline and
+ * offset shadow is lifted until it meets the same contrast floor the tests use.
+ */
+export function createDark(seeds) {
+  const s = {}
+  for (const [key, value] of Object.entries(seeds)) {
+    if (value === undefined) continue
+    if (!seedNames.includes(key)) throw new Error('Unknown theme color: ' + key)
+    const color = String(value).toLowerCase()
+    if (!HEX.test(color)) throw new Error('Expected a #rrggbb color for ' + key + ', received ' + value)
+    s[key] = color
+  }
+  if (!s.paper || !s.marker) throw new Error('A theme needs paper and marker colors.')
+  if (lab(s.paper)[0] > MAX_CANVAS) s.paper = tone(s.paper, MAX_CANVAS)
+  const paper = s.paper
+  let card = s.card ?? lift(paper, .045)
+  if (lab(card)[0] > MAX_CANVAS + .06) card = tone(card, MAX_CANVAS + .06)
+  const surfaces = [paper, card]
+  const text = (color) => lightText(color, surfaces)
+  const ink = text(s.ink ?? tone(paper, .96))
+  const notes = {
+    'note-yellow': '#70480f', 'note-pink': '#54304a', 'note-blue': '#2b437a',
+    'note-green': '#1f4d48', 'note-orange': '#73402a', 'note-purple': '#463a78',
+  }
+  for (const key of Object.keys(notes)) notes[key] = s[key] ?? notes[key]
+  // One text color covers every note surface, so pick the one that reads on all.
+  const onNotes = [ink, paper].find((color) =>
+    Object.values(notes).every((surface) => contrast(color, surface) >= 4.5))
+  if (!onNotes) for (const key of Object.keys(notes)) {
+    while (contrast(ink, notes[key]) < 4.5) notes[key] = lift(notes[key], -.01)
+  }
+  const note = s.note ?? recolor(palette.tape, .92)
+  // Translucent marker washes sit under ink, so mirror them around the canvas.
+  const wash = {}
+  for (const key of Object.keys(palette).filter((name) => name.startsWith('hl'))) {
+    let L = Math.min(.42, 1.2 - lab(palette[key])[0])
+    do wash[key] = tone(palette[key], L) + palette[key].slice(7)
+    while (contrast(composite(wash[key], paper), ink) < 4.5 && (L -= .01) > .05)
+  }
+  const shadow = s.shadow ?? visible(paper, '', surfaces, 3)
+  const p = {
+    ...palette, ...wash, ...notes, paper, 'paper-2': card, ink,
+    pencil: text(s.pencil ?? tone(paper, .74)),
+    faint: s.faint ?? tone(paper, .42),
+    blue: text(s.blue ?? tone(palette.blue, .76)),
+    red: text(s.red ?? tone(palette.red, .75)),
+    green: text(tone(palette.green, .76)),
+    violet: text(tone(palette.violet, .76)),
+    tape: note,
+    'note-ink': onNotes ?? ink,
+    grid: palette.grid,
+    'shadow-ink': surfaces.every((surface) => contrast(shadow, surface) >= 3)
+      ? shadow : visible(shadow, '', surfaces, 3),
+    backdrop: tone(paper, lab(paper)[0] / 2) + '99',
+    scene: lift(paper, .09),
+    hint: notes['note-yellow'],
+  }
+  const line = text(s.border ?? tone(paper, .82))
+  const inks = [paper, ink]
+  return roles(p, {
+    line,
+    primary: [s.marker, legible(s.marker, inks)],
+    accent: [note, legible(note, inks)],
+    danger: [p.red, legible(p.red, inks)],
+  })
+}
+
+function roles(p, { line, primary, accent, danger }) {
   const colors = { ...p }
   const pair = (key, surface, text = p.ink) => {
     colors[key] = surface
@@ -115,22 +187,25 @@ function theme(p, isDark) {
   pair('background', p.paper)
   colors.foreground = p.ink
   pair('foreground', p.ink, p.paper)
-  pair('primary', composite(p.hl, p.paper))
+  pair('primary', ...primary)
   for (const key of ['secondary', 'card', 'popover', 'input']) pair(key, p['paper-2'])
   pair('muted', p.paper, p.pencil)
-  pair('accent', p['note-yellow'])
-  const onDanger = isDark ? p.paper : p['paper-2']
-  pair('destructive', readable(palette.red, [onDanger], isDark ? .001 : -.001), onDanger)
-  pair('success', p['note-green'])
-  pair('warning', p['note-yellow'])
-  pair('info', p['note-blue'])
-  pair('error', p['note-pink'])
-  pair('border', p.ink, p.paper)
+  pair('accent', ...accent)
+  pair('destructive', ...danger)
+  pair('success', p['note-green'], p['note-ink'])
+  pair('warning', p['note-yellow'], p['note-ink'])
+  pair('info', p['note-blue'], p['note-ink'])
+  pair('error', p['note-pink'], p['note-ink'])
+  pair('border', line, p.paper)
   pair('ring', p.blue, p.paper)
   pair('link', p.blue, p.paper)
   return colors
 }
 
-export const light = theme(palette, false)
-export const dark = theme(darkPalette(), true)
+export const light = roles({ ...palette, 'note-ink': palette.ink }, {
+  line: palette.ink,
+  primary: [composite(palette.hl, palette.paper), palette.ink],
+  accent: [palette['note-yellow'], palette.ink],
+  danger: [readable(palette.red, [palette['paper-2']], -.001), palette['paper-2']],
+})
 export const sourceNames = Object.keys(palette)

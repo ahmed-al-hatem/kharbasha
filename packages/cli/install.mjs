@@ -86,6 +86,10 @@ function relocate(config, path) {
   return [base, ...rest].join("/");
 }
 
+// surface.css overrides these on tinted fills, so static mode keeps the variable
+// and uses the resolved color as its fallback.
+const scoped = ["ring", "link", "muted-foreground"];
+
 /** Preserve token-only component source and Tailwind's layout scale. Resolve
  * semantic paint roles once per install for both CSS color schemes.
  * @param {string} css @param {{light:Record<string,string>, dark:Record<string,string>}} tokens */
@@ -94,11 +98,11 @@ function staticColors(css, { light, dark }) {
     .replace(/^\s*--([\w-]+): #[\da-f]+;.*$/gm, (line, key) =>
       key in light ? "" : line,
     )
-    .replace(/var\(--([\w-]+)\)/g, (ref, key) =>
-      light[key] && dark[key]
-        ? "light-dark(" + light[key] + ", " + dark[key] + ")"
-        : ref,
-    );
+    .replace(/var\(--([\w-]+)\)/g, (ref, key) => {
+      if (!light[key] || !dark[key]) return ref;
+      const color = "light-dark(" + light[key] + ", " + dark[key] + ")";
+      return scoped.includes(key) ? "var(--" + key + ", " + color + ")" : color;
+    });
 }
 
 /** @param {string} root @param {string[]} packages */
