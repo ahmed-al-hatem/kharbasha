@@ -81,7 +81,7 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - `handoff/` نُقل إلى `ahmed-al-hatem/kharbasha-handoff-archive` (خاص)، وحُذف من هنا (2026-12-21) دون إعادة كتابة التاريخ، فما زال في الـcommit `f4dfbb6`.
 - **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`. أي إصدار لاحق: رفع `version` في `packages/cli/package.json` وتحديث CHANGELOG، ثم وسم `vX.Y.Z` بموافقة المالك.
 - **هذه الجلسة لا تستطيع إنشاء الوسوم** (403 عبر Git والـAPI)، فالمالك هو من ينشئ الوسم.
-- المستودع عام. معلّق عند المالك: حماية `main`، وPrivate vulnerability reporting.
+- المستودع عام، و`main` محمي بـruleset: لا push مباشر، والدمج عبر PR فقط بعد نجاح فحص `checks`. والإبلاغ الخاص عن الثغرات مفعّل.
 - تحسين صغير لاحق: روابط preload للخطوط تتكرر مرتين في `<head>` (React يرفعها)، وهذا غير ضار.
 - الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 
