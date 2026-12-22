@@ -85,10 +85,11 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - الترخيص: MIT (قرار المالك، 2026-12-21).
 - `handoff/` نُقل إلى `ahmed-al-hatem/kharbasha-handoff-archive` (خاص)، وحُذف من هنا (2026-12-21) دون إعادة كتابة التاريخ، فما زال في الـcommit `f4dfbb6`.
 - **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`.
-- **الإصدارات مؤتمتة** (قرار المالك، 2026-12-22): أمر `/release patch|minor|major` في Claude Code (`.claude/skills/release`)
-  يرفع الإصدار ويكتب CHANGELOG ويشغّل الفحوصات ويفتح PR من `chore/release-X.Y.Z` إلى `main`، ثم يتوقف. **دمج المالك لهذا
-  الـPR (merge commit) هو الموافقة الوحيدة.** بعده `release.yml` ينشر على npm (trusted publishing)، ويعمل الوسم `vX.Y.Z`
-  وGitHub Release من CHANGELOG، ويحدّث `dev` من `main`. الجلسات لا تدمج ولا تنشئ وسوماً ولا تنشر بنفسها. التفاصيل في `RELEASE.md`.
+- **الإصدارات مؤتمتة** (قرار المالك، 2026-12-22): `/release patch|minor|major` في Claude Code (`.claude/skills/release`)
+  يرفع الإصدار ويكتب CHANGELOG ويشغّل الفحوصات ويفتح PR إلى `dev`. بعد دمجه، `/release` يفتح PR من `dev` إلى `main`
+  بعنوان `Release X.Y.Z`. **دمج المالك لهذا الـPR (merge commit) هو الموافقة على النشر.** بعده `release.yml` ينشر على npm
+  (trusted publishing) ويعمل الوسم `vX.Y.Z` وGitHub Release من CHANGELOG. الجلسات لا تدمج ولا تنشئ وسوماً ولا تنشر
+  بنفسها. التفاصيل في `RELEASE.md`.
 - المستودع عام، و`main` محمي بـruleset: لا push مباشر، والدمج عبر PR فقط بعد نجاح فحص `checks`. والإبلاغ الخاص عن الثغرات مفعّل.
 - الأتمتة (2026-12-22): `dependabot.yml` (مجموعات أسبوعية إلى `dev`، أما PRs الأمنية فتُفتح إلى `main` دائماً) و`codeql.yml`،
   وCI يتحقق أن `registry/` مطابق للمصدر. الـactions مثبّتة على SHA. PR مجموعة `registry` من Dependabot يحتاج تشغيل

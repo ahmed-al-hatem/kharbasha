@@ -2,16 +2,18 @@ name: Release
 
 # Publishes the kharbasha CLI to npm.
 #
-# Normal path: the /release Claude Code skill opens a "Release x.y.z" pull
-# request into main. Merging it is the only manual step. On that push to main
-# this workflow sees that packages/cli has a version that npm does not have
-# yet, then publishes it, creates the vX.Y.Z tag and the GitHub Release from
-# CHANGELOG.md, and brings dev up to date with main.
+# Normal path (see RELEASE.md): `/release patch|minor|major` in Claude Code
+# bumps the version and CHANGELOG in a pull request into dev. After that is
+# merged, `/release` opens the "Release x.y.z" pull request from dev into
+# main. Merging it with a merge commit is the release: on that push to main
+# this workflow sees that packages/cli has a version npm does not have yet,
+# publishes it, then creates the vX.Y.Z tag and the GitHub Release from
+# CHANGELOG.md.
 #
-# Every other push to main (docs, dependency fixes) finds the version already
-# on npm and does nothing. Pushing a vX.Y.Z tag by hand still works and takes
-# the same path. Every step checks what already exists, so re-running a run
-# never publishes twice.
+# Every other push to main finds the version already on npm and does
+# nothing. Pushing a vX.Y.Z tag by hand still works and takes the same path.
+# Every step checks what already exists, so re-running never publishes twice.
+# The workflow never writes to dev or main.
 #
 # The npm trusted publisher is tied to this file name (release.yml) and the
 # "npm" environment. Renaming either means recreating it on npmjs.com.
@@ -162,15 +164,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # create the tag and the release, update dev
-      pull-requests: write # only used when dev cannot be updated directly
+      contents: write # create the tag and the GitHub Release
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ needs.plan.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -199,34 +198,4 @@ jobs:
               echo "Install: \`npx kharbasha@${VERSION} init\` · [npm](https://www.npmjs.com/package/kharbasha/v/${VERSION})"
             } >> "${RUNNER_TEMP}/notes.md"
             gh release create "${tag}" --verify-tag --title "${tag}" --notes-file "${RUNNER_TEMP}/notes.md"
-          fi
-
-      - name: Bring dev up to date with main
-        # Only after a merge into main. dev gets the version and CHANGELOG
-        # that were just released and nothing else. Fast-forward when dev has
-        # nothing new; otherwise a merge commit. On a conflict, or if dev
-        # refuses the push, it opens a pull request instead of forcing.
-        if: github.ref == 'refs/heads/main'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin dev main
-          if git merge-base --is-ancestor origin/main origin/dev; then
-            echo "dev already contains main"
-            exit 0
-          fi
-          git switch -C dev origin/dev
-          if git merge --ff-only origin/main || git merge --no-ff --no-edit -m "chore: sync release ${VERSION} into dev" origin/main; then
-            if git push origin dev; then
-              echo "dev now contains release ${VERSION}"
-              exit 0
-            fi
-          else
-            git merge --abort || true
-          fi
-          if gh pr create --base dev --head main --title "chore: sync release ${VERSION} into dev" \
-            --body "Brings the ${VERSION} version bump and CHANGELOG from main into dev. Opened by the Release workflow because dev could not be updated directly."; then
-            echo "::warning::Opened a pull request to bring main into dev"
-          else
-            echo "::warning::Could not update dev. Merge main into dev by hand before the next /release."
           fi

@@ -46,7 +46,7 @@ Then run `pnpm --filter kharbasha registry` and commit the updated `registry/` f
 
 ## Releases
 
-Only the `kharbasha` CLI (`packages/cli`) is published. Maintainers run `/release patch|minor|major` in Claude Code (`.claude/skills/release`), which bumps the version with `scripts/release.mjs`, writes the CHANGELOG section, runs the checks and opens a `Release x.y.z` pull request into `main`. Merging it with a merge commit is the release: `.github/workflows/release.yml` then publishes to npm through trusted publishing, creates the `vX.Y.Z` tag and the GitHub Release, and brings `dev` up to date. Contributors don't change versions or the CHANGELOG release headings.
+Only the `kharbasha` CLI (`packages/cli`) is published. Maintainers run `/release patch|minor|major` in Claude Code (`.claude/skills/release`): it bumps the version with `scripts/release.mjs`, writes the CHANGELOG section, runs the checks and opens a pull request into `dev`. Once that is merged, `/release` opens a `Release x.y.z` pull request from `dev` into `main`. Merging it with a merge commit is the release: `.github/workflows/release.yml` then publishes to npm through trusted publishing and creates the `vX.Y.Z` tag and the GitHub Release. Contributors don't change versions or the CHANGELOG release headings.
 
 ## Commits and pull requests
 
