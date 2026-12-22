@@ -1,7 +1,7 @@
 # الخطوات المتبقية للإصدار العام
 
 كل خطوة رئيسية أدناه تحتاج **موافقة منفصلة من المالك**. لم يُنفَّذ منها شيء بعد.
-آخر تحديث: 2026-12-21.
+آخر تحديث: 2026-12-22.
 
 ## 0. قبل أي خطوة عامة
 - [x] **الترخيص: MIT** (قرار المالك، 2026-12-21). ملف `LICENSE` في الجذر وداخل `packages/cli`، وحقل `license` = `MIT` في كل `package.json`. الخطوط مرخّصة بـSIL OFL 1.1، ونصوص تراخيصها في `apps/docs/public/fonts/`.
@@ -22,8 +22,8 @@
 ### خطوات المالك (مرة واحدة، على npmjs.com وGitHub)
 - [ ] حساب npm مع **2FA** مفعّل.
 - [ ] إنشاء **Environment** باسم `npm` في GitHub (Settings ← Environments)، ويُفضَّل إضافة نفسك كـ"Required reviewer" ليتطلب كل نشر موافقتك.
-- [ ] النشر الأول: أنشئ في npm **Granular Access Token** بصلاحية Read and write، مقيّداً بأقصر مدة. احفظه كـsecret اسمه `NPM_TOKEN` في بيئة `npm` فقط. **لا تكتبه في المحادثة أو في أي ملف.**
-- [ ] بعد النشر الأول: فعّل **Trusted Publishing** في إعدادات الحزمة على npmjs.com (GitHub Actions، المستودع `ahmed-al-hatem/kharbasha`، الملف `release.yml`، البيئة `npm`)، ثم احذف الـtoken والـsecret.
+- [x] النشر الأول: أنشئ في npm **Granular Access Token** بصلاحية Read and write، مقيّداً بأقصر مدة. احفظه كـsecret اسمه `NPM_TOKEN` في بيئة `npm` فقط. **لا تكتبه في المحادثة أو في أي ملف.**
+- [x] بعد النشر الأول: فعّل **Trusted Publishing** في إعدادات الحزمة على npmjs.com (GitHub Actions، المستودع `ahmed-al-hatem/kharbasha`، الملف `release.yml`، البيئة `npm`)، ثم احذف الـtoken والـsecret. فعله المالك في 2026-12-22 (انظر تسلسل الإصدار).
 
 ### تسلسل الإصدار
 - [x] PR #4 دُمج في `dev`، وCI نجح على `f71e60c`.
@@ -31,7 +31,7 @@
 - [x] الوسم `v0.1.0` على `f71e60c`. أنشأه المالك، لأن الجلسة ممنوعة من إنشاء الوسوم. شغّل `release.yml` (run 50869436849) بعد موافقة المالك، ونجحت كل الخطوات.
 - [x] **`kharbasha@0.1.0` منشور على npm** (`latest`)، مع provenance (SLSA v1). الـintegrity مطابق للتجربة الجافة المحلية.
 - [x] `npx kharbasha@0.1.0 init` ثم `add button dialog select` من npm مباشرة، في مشروعين جديدين (Next.js وVite): البناء ناجح، والثيم والوضع الداكن وRTL وDialog وSelect تعمل، وaxe 0، وأخطاء console 0.
-- [ ] **المالك:** تفعيل Trusted Publishing على npm (`ahmed-al-hatem/kharbasha`، `release.yml`، البيئة `npm`)، ثم Publishing access = "Require 2FA and disallow tokens"، ثم حذف الـtoken من npm والـsecret `NPM_TOKEN` من GitHub.
+- [x] **المالك (2026-12-22):** فعّل Trusted Publishing على npm (`ahmed-al-hatem/kharbasha`، `release.yml`، البيئة `npm`)، وضبط Publishing access على "Require two-factor authentication and disallow bypass 2fa tokens"، وحذف الـtoken من npm والـsecret `NPM_TOKEN` من بيئة `npm` في GitHub (حسب كلامه، لم تتحقق منه الجلسة). بعدها حُذف `NODE_AUTH_TOKEN` من `release.yml`، فالنشر صار عبر OIDC فقط. أول إصدار بعد هذا التغيير يثبت أنه يعمل.
 - [ ] دمج `dev` في `main` لتحديث نصوص الموقع إلى `npx kharbasha@latest`.
 - [ ] GitHub Release للوسم `v0.1.0` بمحتوى `CHANGELOG.md`، يُنشأ من واجهة GitHub.
 

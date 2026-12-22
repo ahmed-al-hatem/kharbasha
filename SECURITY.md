@@ -12,7 +12,7 @@ You can expect an acknowledgement within a few days. Once a fix is released, the
 
 ## Release integrity
 
-Releases are published only from GitHub Actions (`.github/workflows/release.yml`) with [npm provenance](https://docs.npmjs.com/generating-provenance-statements). You can check that a version was built from this repository with:
+Releases are published only from GitHub Actions (`.github/workflows/release.yml`) through [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC, no stored npm token) and with [npm provenance](https://docs.npmjs.com/generating-provenance-statements). You can check that a version was built from this repository with:
 
 ```sh
 npm audit signatures
