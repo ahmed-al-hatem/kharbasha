@@ -422,6 +422,222 @@ aside [data-slot="card"] {
   padding-block: var(--space-4);
   margin-block-start: var(--space-6);
 }
+/* Themes page */
+.prose:has(> .studio) {
+  grid-column: 2 / -1;
+}
+.prose:has(> .studio) > p {
+  max-inline-size: calc(var(--dialog-width) * 1.3);
+}
+.studio,
+.studio section,
+.preview,
+.take {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-content: start;
+}
+.studio {
+  gap: var(--space-12);
+  margin-block-start: var(--space-4);
+}
+.studio .line {
+  min-block-size: var(--touch-target);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.tile {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--ink);
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius-mini);
+  box-shadow: var(--shadow-paper);
+}
+.tile:has([data-state="checked"]) {
+  outline: var(--stroke-bold) solid var(--primary);
+  box-shadow: var(--shadow-card-hover);
+}
+.tile-page {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  padding-block-end: var(--space-6);
+  background: var(--paper);
+  border-block-end: var(--stroke-thin) dashed var(--faint);
+}
+.tile-marker {
+  inline-size: 55%;
+  block-size: var(--space-3);
+  background: var(--primary);
+  border-radius: var(--radius-paper);
+  rotate: var(--turn);
+}
+.tile-card {
+  display: grid;
+  gap: var(--space-2);
+  inline-size: 78%;
+  padding: var(--space-3);
+  background: var(--card);
+  border: var(--stroke-thin) solid var(--border);
+  border-radius: var(--radius-mini);
+}
+.tile-ink,
+.tile-link {
+  block-size: var(--stroke-bold);
+  background: var(--ink);
+  border-radius: var(--radius-full);
+}
+.tile-ink + .tile-ink {
+  inline-size: 80%;
+  background: var(--pencil);
+}
+.tile-link {
+  inline-size: 45%;
+  background: var(--link);
+}
+.tile-note {
+  position: absolute;
+  inset-block-end: var(--space-3);
+  inset-inline-end: var(--space-3);
+  inline-size: var(--space-10);
+  aspect-ratio: 1;
+  background: var(--accent);
+  border: var(--stroke-thin) solid var(--border);
+  border-radius: var(--radius-sm);
+  rotate: calc(var(--turn) * -4);
+}
+.tile-name {
+  display: flex;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+.tile-name > span {
+  display: grid;
+  min-inline-size: 0;
+  line-height: var(--leading-normal);
+}
+.tile-name [lang="ar"] {
+  justify-self: start;
+  font-size: var(--text-mini);
+  color: var(--pencil);
+}
+.studio-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: var(--touch-target);
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--space-9);
+  align-items: start;
+}
+.preview {
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius-scene);
+  background: var(--background);
+  box-shadow: var(--shadow-scene);
+}
+.seeds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-5);
+}
+.seed {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+.seed-inputs {
+  display: flex;
+  gap: var(--space-2);
+}
+.seed input[type="color"] {
+  flex: none;
+  inline-size: var(--touch-target);
+  block-size: var(--touch-target);
+  padding: var(--space-1);
+  cursor: pointer;
+  background: var(--card);
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--radius-mini);
+}
+.seed input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.seed input[type="color"]::-webkit-color-swatch,
+.seed input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: var(--radius-sm);
+}
+.seed-hint {
+  min-block-size: calc(var(--text-sm) * var(--leading-normal));
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--muted-foreground);
+}
+/* The light paper red is below 4.5:1 at this size, so only dark mode uses it. */
+.seed-hint[data-invalid] {
+  color: var(--foreground);
+  font-weight: var(--font-weight-semibold);
+}
+.dark .seed-hint[data-invalid] {
+  color: var(--red);
+}
+.bench-preview {
+  grid-area: 1 / 2 / span 2;
+}
+/* English sentences keep their punctuation in place on the RTL site. */
+.studio p {
+  unicode-bidi: plaintext;
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}
+.ratios {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2) var(--space-7);
+  font-size: var(--text-mini);
+}
+.ratios li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-1);
+  border-block-end: var(--stroke-thin) dashed var(--faint);
+}
+.ratios li > span {
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  font: var(--font-weight-bold) var(--text-xl) / var(--leading-tight)
+    var(--font-hand);
+  border: var(--stroke-thin) solid var(--border);
+  border-radius: var(--radius-mini);
+}
+.ratios bdi {
+  margin-inline-start: auto;
+  font: var(--text-chip) / var(--leading-normal) var(--font-mono);
+  white-space: nowrap;
+}
+.take {
+  gap: var(--space-3);
+}
 @media (prefers-reduced-motion: no-preference) {
   .sticker:hover {
     transform: rotate(0);
@@ -434,6 +650,17 @@ aside [data-slot="card"] {
   }
 }
 @variant max-paper-1100 {
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .bench-preview {
+    grid-area: auto;
+  }
+  .tiles,
+  .ratios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .book {
     grid-template-columns: var(--rail) minmax(0, 1fr);
   }
@@ -464,6 +691,9 @@ aside [data-slot="card"] {
   }
 }
 @variant max-paper-900 {
+  .prose:has(> .studio) {
+    grid-column: auto;
+  }
   .book {
     grid-template-columns: minmax(0, 1fr);
     padding-block-start: var(--space-4);
@@ -474,6 +704,15 @@ aside [data-slot="card"] {
   }
 }
 @variant max-paper-600 {
+  .ratios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tiles {
+    gap: var(--space-4);
+  }
+  .preview {
+    padding: var(--space-4);
+  }
   .wide {
     display: none;
   }

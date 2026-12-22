@@ -28,7 +28,21 @@ Pass `--no-install` to review dependencies manually. The installer preserves edi
 
 ## Themes
 
-The provider follows the system until you choose light or dark. Use `useTheme()` in a client component and call `setTheme("system")` to restore automatic switching. To change a color, check its foreground partner in both themes.
+The provider follows the system until you choose light or dark. Use `useTheme()` in a client component and call `setTheme("system")` to restore automatic switching. To change a color, check its foreground partner in both modes.
+
+Light mode is the same paper everywhere. Dark mode comes in four themes: **Midnight ink** (`midnight`, the default), **Chalkboard** (`chalkboard`), **Charcoal and stickies** (`charcoal`) and **Mulberry ink** (`mulberry`). Try them on the [Themes](/themes) page.
+
+Choose one when you set up the project, or switch later.
+
+<Snippet value={"npx kharbasha@latest init --theme chalkboard\nnpx kharbasha@latest theme mulberry"}/>
+
+For your own colors, write a JSON file and pass its path. Only `paper` and `marker` are required. The rest is filled in and checked for contrast.
+
+<Snippet value={JSON.stringify({name:'my-theme',seeds:{paper:'#1d2433',marker:'#ffd166',blue:'#8ecbff'}},null,2)}/>
+
+<Snippet value="npx kharbasha@latest theme ./my-theme.json"/>
+
+To skip the CLI, copy the CSS from the [Themes](/themes#take-it-home) page into `theme.css` and import it after `tokens.css`. It only overrides the `.dark` colors.
 
 ## Direction
 

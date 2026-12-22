@@ -4,6 +4,7 @@ import "./theme.css";
 import { ThemeScript } from "@kharbasha/ui/providers";
 import { Shell } from "./shell";
 import { origin } from "./catalog";
+import { themeBootstrap } from "./themes/state";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
@@ -34,6 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           />
         ))}
         <ThemeScript />
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
       <body>
         <Shell>{children}</Shell>
