@@ -106,7 +106,7 @@ Notes: the CLI does not add the bundler's Tailwind plugin; the Getting started g
 
 ## Dark themes (2026-12-22)
 
-Run on the merged branch before any release. Chromium only; Firefox and WebKit still need a pass.
+Run on the merged branch before any release. This first pass used Chromium. Firefox and WebKit follow below.
 
 | Check | Result |
 | --- | --- |
@@ -118,3 +118,18 @@ Run on the merged branch before any release. Chromium only; Firefox and WebKit s
 | Packed CLI in a new Vite project: `init --theme chalkboard`, then `theme mulberry` | Computed background changed to each theme's paper |
 
 Unit tests: 96 UI, 22 token, 16 CLI and 6 docs.
+
+### 0.2.0 release candidate
+
+Playwright 1.63 with Firefox 155 and its WebKit build, against the production build of the docs site.
+
+| Check | Firefox | WebKit |
+| --- | --- | --- |
+| axe WCAG A/AA, 42 pages in light and four dark themes, alternating LTR and RTL at 1280 | 210 checks, 0 violations | 210 checks, 0 violations |
+| Pick each theme on `/themes`, reload, change page, second tab | ✅ | ✅ |
+| Shared custom theme link at 360, 768, 1000 and 1280 | No horizontal overflow | No horizontal overflow |
+| Dialog Escape and focus return | ✅ | ✅ |
+
+WebKit logs an error for each link prefetch that a fast navigation cancels. None appear when the page stays open.
+
+The packed `kharbasha-0.2.0.tgz` in new Next.js 16 and Vite projects: `init --theme chalkboard`, `add button dialog select`, `theme mulberry`, then a production build. In Chromium, Firefox and WebKit the theme applied and persisted, Dialog and Select worked by keyboard, and axe and the console reported nothing. Both projects received `zod@4.6.7`. `theme charcoal` also ran on a project created by the published 0.1.0.

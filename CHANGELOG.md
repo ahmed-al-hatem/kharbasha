@@ -2,7 +2,7 @@
 
 All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
 
-## Unreleased
+## 0.2.0 · 2026-12-22
 
 ### Themes
 
