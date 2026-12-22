@@ -195,7 +195,8 @@ export function inlinedColors(tokensCss, colors) {
   const light = { ...colors.light };
   const dark = { ...colors.dark };
   for (const [, key, day, night] of code(tokensCss).matchAll(
-    /--color-([\w-]+):\s*(?:var\(--[\w-]+,\s*)?light-dark\((#[\da-f]+),\s*(#[\da-f]+)\)/gi,
+    // The lookbehind tries each name once, which keeps this linear.
+    /(?<![\w-])--color-([\w-]+):\s*(?:var\(--[\w-]+,\s*)?light-dark\((#[\da-f]+),\s*(#[\da-f]+)\)/gi,
   ))
     if (key in light) {
       light[key] = day;

@@ -17,6 +17,7 @@ import { join } from "node:path";
 import * as library from "../tokens/themes.mjs";
 import { generate } from "./generate.mjs";
 import { install, resolveItems } from "./install.mjs";
+import { inlinedColors } from "./theme.mjs";
 
 const registry = generate();
 const lookup = (key) => registry.find((item) => item.name === key);
@@ -397,4 +398,16 @@ test("theme reads tokens.css in linear time and ignores commented-out tokens", (
   run("theme", "midnight");
   assert.ok(performance.now() - start < 5_000);
   assert.match(read(styles + "theme.css"), /:root \{\n {2}--note-ink: #2a2620;\n\}/);
+});
+
+test("inlined colors are read in linear time", () => {
+  const colors = { light: { paper: "#ffffff" }, dark: { paper: "#000000" } };
+  const css =
+    "--color-".repeat(200_000) + ";--color-paper: light-dark(#fcfaf5, #1a2036);";
+  const start = performance.now();
+  assert.deepEqual(inlinedColors(css, colors), {
+    light: { paper: "#fcfaf5" },
+    dark: { paper: "#1a2036" },
+  });
+  assert.ok(performance.now() - start < 5_000);
 });

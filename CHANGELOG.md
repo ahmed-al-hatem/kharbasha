@@ -2,6 +2,10 @@
 
 All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
 
+## Unreleased
+
+- `kharbasha add` in a `--no-css-variables` project reads a malformed `tokens.css` in linear time.
+
 ## 0.2.0 · 2026-12-22
 
 Dark themes. Existing projects keep their colors until you run `kharbasha theme`.
