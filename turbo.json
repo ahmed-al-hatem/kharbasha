@@ -31,7 +31,8 @@
     "@kharbasha/tokens#build": {
       "outputs": [
         "tokens.css",
-        "tokens.json"
+        "tokens.json",
+        "themes.json"
       ]
     }
   },
@@ -40,6 +41,9 @@
     "packages/ui/package.json",
     "packages/tokens/tokens.css",
     "packages/tokens/tokens.json",
+    "packages/tokens/colors.mjs",
+    "packages/tokens/themes.mjs",
+    "packages/tokens/scale.mjs",
     "examples/**",
     "docs/**"
   ]

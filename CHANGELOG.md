@@ -11,7 +11,12 @@ All notable changes to Kharbasha are recorded here. The project follows [Semanti
 - `createDark` builds a full theme from as few as two colors and lifts text, outlines and shadows that would be hard to read.
 - Links, secondary text and focus rings on bright surfaces take that surface's own text color in dark mode (`styles/surface.css`).
 - New token `--note-ink` for text on `--note-*` fills. Inline code, flat keys and table headers now use `--note-yellow`.
-<!-- themes:cli-docs -->
+
+### CLI
+
+- `kharbasha theme <name>` switches the dark theme and `kharbasha theme ./file.json` applies your own seed colors. `kharbasha theme` lists the choices. The command writes a separate `theme.css`, never edits `tokens.css`, and refuses to replace a `theme.css` you changed unless you pass `--force`.
+- `kharbasha init --theme <name|file.json>` picks the theme during setup. It also works with `--no-css-variables`.
+- Projects created with 0.1.0 can use `kharbasha theme`. It adds the colors and styles that the older files lack.
 
 ## 0.1.0 · 2026-12-21
 
