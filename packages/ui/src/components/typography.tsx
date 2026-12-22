@@ -22,7 +22,7 @@ const type = cva("wrap-anywhere rtl:leading-ar", {
       body: "font-text text-base",
       lead: "font-text text-lead",
       caption: "font-text text-sm text-muted-foreground",
-      code: "font-mono text-code rounded-sm px-1 bg-accent text-accent-foreground",
+      code: "font-mono text-code rounded-sm px-1 bg-note-yellow text-note-ink",
       marker: "bg-primary text-primary-foreground",
     },
     size: { sm: "text-sm", md: "text-base", lg: "text-lg" },

@@ -1,0 +1,64 @@
+# Version updates go to dev in weekly groups. Security updates always open
+# against the default branch (main), where a merge deploys production.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    ignore:
+      # Types follow the supported Node version (22), not the newest one.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # These versions are written into registry/. CI stays red on this pull
+      # request until `pnpm --filter kharbasha registry` is run and committed.
+      registry:
+        update-types: [minor, patch]
+        patterns:
+          - "@fontsource*"
+          - "@hookform/resolvers"
+          - "@tailwindcss/*"
+          - class-variance-authority
+          - clsx
+          - lucide-react
+          - radix-ui
+          - react-hook-form
+          - tailwind-merge
+          - tailwindcss
+          - zod
+      # Everything else. Major versions stay in separate pull requests.
+      tooling:
+        update-types: [minor, patch]
+        patterns: ["*"]
+
+  # Groups security updates only. Options of an entry with target-branch do not
+  # apply to them, and the limit of 0 turns off version updates here.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: fix
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]

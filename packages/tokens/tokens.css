@@ -30,6 +30,7 @@
   --backdrop: #2a262073;
   --scene: #fdf0d8;
   --hint: #fff3b0;
+  --note-ink: #2a2620; /* derived */
   --background: #fcfaf5; /* derived */
   --background-foreground: #2a2620; /* derived */
   --foreground: #2a2620; /* derived */
@@ -210,69 +211,70 @@
 
 .dark {
   color-scheme: dark;
-  --paper: #2a2620; /* derived */
-  --paper-2: #2e2a24; /* derived */
-  --ink: #fcfaf5; /* derived */
-  --pencil: #b1a997; /* derived */
-  --faint: #4b4638; /* derived */
-  --blue: #5c8cff; /* derived */
-  --red: #f46147; /* derived */
-  --green: #36a460; /* derived */
-  --hl: #473a01bf; /* derived */
-  --hl-pink: #93315b99; /* derived */
-  --hl-green: #005d1ea6; /* derived */
-  --hl-orange: #7543009e; /* derived */
-  --hl-purple: #6c489e8c; /* derived */
-  --hl-cyan: #035c678c; /* derived */
-  --hl-blue: #2c5a9480; /* derived */
-  --hl-violet: #7c5bd473; /* derived */
-  --tape: #3b3101b3; /* derived */
-  --note-yellow: #352e01; /* derived */
-  --note-pink: #502e3b; /* derived */
-  --note-blue: #293749; /* derived */
-  --note-green: #203823; /* derived */
-  --note-orange: #462f16; /* derived */
-  --note-purple: #3c334f; /* derived */
-  --violet: #8e80fe; /* derived */
+  --paper: #1a2036; /* derived */
+  --paper-2: #232b47; /* derived */
+  --ink: #eef0fa; /* derived */
+  --pencil: #a3add0; /* derived */
+  --faint: #404b73; /* derived */
+  --blue: #8fb0ff; /* derived */
+  --red: #ff8b78; /* derived */
+  --green: #61cb85; /* derived */
+  --hl: #362c01bf; /* derived */
+  --hl-pink: #811f4c99; /* derived */
+  --hl-green: #014b17a6; /* derived */
+  --hl-orange: #6036009e; /* derived */
+  --hl-purple: #5b358b8c; /* derived */
+  --hl-cyan: #004c558c; /* derived */
+  --hl-blue: #1c4a8280; /* derived */
+  --hl-violet: #542da373; /* derived */
+  --tape: #ffe48a; /* derived */
+  --note-yellow: #70480f; /* derived */
+  --note-pink: #54304a; /* derived */
+  --note-blue: #2b437a; /* derived */
+  --note-green: #1f4d48; /* derived */
+  --note-orange: #73402a; /* derived */
+  --note-purple: #463a78; /* derived */
+  --violet: #aaa5fe; /* derived */
   --grid: #6ea0d214; /* derived */
-  --shadow-ink: #868580cc; /* derived */
-  --backdrop: #0b080473; /* derived */
-  --scene: #362c18; /* derived */
-  --hint: #352d00; /* derived */
-  --background: #2a2620; /* derived */
-  --background-foreground: #fcfaf5; /* derived */
-  --foreground: #fcfaf5; /* derived */
-  --foreground-foreground: #2a2620; /* derived */
-  --primary: #403509; /* derived */
-  --primary-foreground: #fcfaf5; /* derived */
-  --secondary: #2e2a24; /* derived */
-  --secondary-foreground: #fcfaf5; /* derived */
-  --card: #2e2a24; /* derived */
-  --card-foreground: #fcfaf5; /* derived */
-  --popover: #2e2a24; /* derived */
-  --popover-foreground: #fcfaf5; /* derived */
-  --input: #2e2a24; /* derived */
-  --input-foreground: #fcfaf5; /* derived */
-  --muted: #2a2620; /* derived */
-  --muted-foreground: #b1a997; /* derived */
-  --accent: #352e01; /* derived */
-  --accent-foreground: #fcfaf5; /* derived */
-  --destructive: #f05c43; /* derived */
-  --destructive-foreground: #2a2620; /* derived */
-  --success: #203823; /* derived */
-  --success-foreground: #fcfaf5; /* derived */
-  --warning: #352e01; /* derived */
-  --warning-foreground: #fcfaf5; /* derived */
-  --info: #293749; /* derived */
-  --info-foreground: #fcfaf5; /* derived */
-  --error: #502e3b; /* derived */
-  --error-foreground: #fcfaf5; /* derived */
-  --border: #fcfaf5; /* derived */
-  --border-foreground: #2a2620; /* derived */
-  --ring: #5c8cff; /* derived */
-  --ring-foreground: #2a2620; /* derived */
-  --link: #5c8cff; /* derived */
-  --link-foreground: #2a2620; /* derived */
+  --shadow-ink: #6675b0; /* derived */
+  --backdrop: #03051799; /* derived */
+  --scene: #30374e; /* derived */
+  --hint: #70480f; /* derived */
+  --note-ink: #eef0fa; /* derived */
+  --background: #1a2036; /* derived */
+  --background-foreground: #eef0fa; /* derived */
+  --foreground: #eef0fa; /* derived */
+  --foreground-foreground: #1a2036; /* derived */
+  --primary: #ffd75e; /* derived */
+  --primary-foreground: #1a2036; /* derived */
+  --secondary: #232b47; /* derived */
+  --secondary-foreground: #eef0fa; /* derived */
+  --card: #232b47; /* derived */
+  --card-foreground: #eef0fa; /* derived */
+  --popover: #232b47; /* derived */
+  --popover-foreground: #eef0fa; /* derived */
+  --input: #232b47; /* derived */
+  --input-foreground: #eef0fa; /* derived */
+  --muted: #1a2036; /* derived */
+  --muted-foreground: #a3add0; /* derived */
+  --accent: #ffe48a; /* derived */
+  --accent-foreground: #1a2036; /* derived */
+  --destructive: #ff8b78; /* derived */
+  --destructive-foreground: #1a2036; /* derived */
+  --success: #1f4d48; /* derived */
+  --success-foreground: #eef0fa; /* derived */
+  --warning: #70480f; /* derived */
+  --warning-foreground: #eef0fa; /* derived */
+  --info: #2b437a; /* derived */
+  --info-foreground: #eef0fa; /* derived */
+  --error: #54304a; /* derived */
+  --error-foreground: #eef0fa; /* derived */
+  --border: #b9c3e6; /* derived */
+  --border-foreground: #1a2036; /* derived */
+  --ring: #8fb0ff; /* derived */
+  --ring-foreground: #1a2036; /* derived */
+  --link: #8fb0ff; /* derived */
+  --link-foreground: #1a2036; /* derived */
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -307,6 +309,7 @@
   --color-backdrop: var(--backdrop);
   --color-scene: var(--scene);
   --color-hint: var(--hint);
+  --color-note-ink: var(--note-ink);
   --color-background: var(--background);
   --color-background-foreground: var(--background-foreground);
   --color-foreground: var(--foreground);

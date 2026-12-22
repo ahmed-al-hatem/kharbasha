@@ -1,7 +1,7 @@
 # Kharbasha UI — ذاكرة المشروع
 
 > يُقرأ في كل جلسة. مختصر ودقيق. حدّثه عند تغيّر قرار أو إنجاز مرحلة.
-> آخر تحديث: 2026-12-21 (المهمة 0 والمهمة 1: مراجعة مستقلة بعد الاستلام من وكيل سابق).
+> آخر تحديث: 2026-12-22 (المهمة 6: الثيمات الداكنة).
 
 ## الفكرة
 - **Kharbasha UI (خربشة)**: UI Kit بأسلوب shadcn/ui. الكود يُنسخ إلى مشروع المطوّر عبر CLI ويصبح ملكه.
@@ -20,10 +20,10 @@
 | النطاق | البدء بالمكوّنات ذات التصميم، واستكمال حالات وأحجام الـ16 ذات التصميم الجزئي |
 | المكوّنات الناقصة | مكوّنات P0 التسعة بُنيت بموافقة المالك (2026-12-21)، و17 من P1 ما زالت مؤجلة |
 | الخط العربي | Marhey + Noto Sans Arabic، قابل للتغيير لاحقاً |
-| الوضع الداكن | مشتق من ألوان الورق والحبر، مع فحص التباين |
+| الوضع الداكن | حبر الليل (midnight) افتراضياً، ومعه chalkboard وcharcoal وmulberry في `packages/tokens/themes.mjs`، مع فحص التباين (المالك، 2026-12-22) |
 | التباين | درجات دلالية متوافقة مع WCAG AA |
 | عناصر موقع التوثيق الإضافية | تُبنى داخل الـkit نفسه |
-| GitHub | Private حتى اكتمال المشروع |
+| GitHub | **عام** منذ 2026-12-21 (كان Private حتى الإصدار) |
 | `main` | لا يُدمج فيه شيء قبل التحقق النهائي وموافقة المالك |
 | الترخيص | MIT |
 
@@ -59,7 +59,7 @@ pnpm typecheck
 pnpm lint                              # يشمل scripts/check-styles.mjs
 pnpm test
 pnpm build
-# بناء tarball للـCLI (الناتج packages/cli/kharbasha-0.1.0.tgz):
+# بناء tarball للـCLI (الناتج packages/cli/kharbasha-0.2.0.tgz):
 pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 ```
 
@@ -77,11 +77,19 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
   desktop 100 في كل الفئات، وmobile أداء 96 و91، وCLS 0. التثبيت النظيف في Next.js وVite ناجح. التفاصيل في `QA.md`.
 - المهمة 5 (تجهيز الإصدار): ✅ README وCHANGELOG وبيانات `package.json`، والحزمة نظيفة (`publint` يمر). خطوات النشر العام
   في `RELEASE.md`، وكل خطوة تحتاج موافقة. PR #2 (`dev` → `main`) دُمج بموافقة المالك في 2026-12-21 (`4b41c59`)، وproduction محدَّث وREADY.
+- المهمة 6 (الثيمات الداكنة، 2026-12-22): ✅ مدموجة في `dev` بموافقة المالك، وليست في `main` بعد. المحرّك في
+  `packages/tokens/themes.mjs` (`createDark` يصحّح التباين)، وصفحة `/themes` للمعاينة والتخصيص، وأمر `kharbasha theme`
+  و`init --theme`. القرارات 21 إلى 23 في `DECISIONS.md`. **لا تنشر الموقع على production قبل إصدار CLI جديد على npm**، لأن
+  الصفحة والدليل يعرضان أوامر غير موجودة في 0.1.0. فحص Chromium وFirefox وWebKit: 0 مخالفات.
+- **الإصدار 0.2.0 مجهَّز وغير منشور.** الترتيب في `RELEASE.md` §5: الوسم على `dev` أولاً، ثم npm، ثم `main`.
 - الترخيص: MIT (قرار المالك، 2026-12-21).
 - `handoff/` نُقل إلى `ahmed-al-hatem/kharbasha-handoff-archive` (خاص)، وحُذف من هنا (2026-12-21) دون إعادة كتابة التاريخ، فما زال في الـcommit `f4dfbb6`.
 - **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`. أي إصدار لاحق: رفع `version` في `packages/cli/package.json` وتحديث CHANGELOG، ثم وسم `vX.Y.Z` بموافقة المالك.
 - **هذه الجلسة لا تستطيع إنشاء الوسوم** (403 عبر Git والـAPI)، فالمالك هو من ينشئ الوسم.
-- معلّق: جعل المستودع عاماً.
+- المستودع عام، و`main` محمي بـruleset: لا push مباشر، والدمج عبر PR فقط بعد نجاح فحص `checks`. والإبلاغ الخاص عن الثغرات مفعّل.
+- الأتمتة (2026-12-22): `dependabot.yml` (مجموعات أسبوعية إلى `dev`، أما PRs الأمنية فتُفتح إلى `main` دائماً) و`codeql.yml`،
+  وCI يتحقق أن `registry/` مطابق للمصدر. الـactions مثبّتة على SHA. PR مجموعة `registry` من Dependabot يحتاج تشغيل
+  `pnpm --filter kharbasha registry` ثم commit. لا تفعّل CodeQL default setup لأنه يتعارض مع الـworkflow.
 - تحسين صغير لاحق: روابط preload للخطوط تتكرر مرتين في `<head>` (React يرفعها)، وهذا غير ضار.
 - الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 
@@ -89,6 +97,7 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - مكوّن جديد = `components/x.tsx` + `styles/x.css` (يُستورد في `styles/tokens.css`، والـlint يتحقق) + `x.test.tsx`
   + `examples/x.tsx` + `docs/x.md` + إدخال في `apps/docs/app/catalog.ts` و`demos.tsx` + تحديث العدد في
   `apps/docs/tests/site.test.mjs`، ثم `pnpm --filter kharbasha registry`.
+- ثيم جاهز جديد = إدخال في `presets` داخل `packages/tokens/themes.mjs`، ثم `pnpm --filter @kharbasha/tokens build` و`pnpm --filter kharbasha registry`.
 - قواعد حالات المكوّن (checked وغيرها) التي يجب أن تتغلب على كلاسات Tailwind تُكتب في `@layer utilities`.
 - Firefox وWebKit ليسا مثبّتين مسبقاً. ثبّتهما في مجلد منفصل:
   `PLAYWRIGHT_BROWSERS_PATH=<dir> npx playwright@1.63.0 install firefox webkit` ثم `install-deps`. يحتاج المضيفين

@@ -1,7 +1,9 @@
 import { writeFileSync, readFileSync } from 'node:fs'
-import { light, dark, sourceNames } from './colors.mjs'
+import { light, sourceNames } from './colors.mjs'
+import { defaultTheme, themes } from './themes.mjs'
 import { scale, derived } from './scale.mjs'
 
+const { dark } = themes.find((theme) => theme.name === defaultTheme)
 const data = {
   light, dark, scale,
   derived: {
@@ -31,7 +33,8 @@ const css = [
   '@theme inline {', ...utilities, '}', '',
 ].join('\n')
 
-for (const [path, body] of [['tokens.css', css], ['tokens.json', JSON.stringify(data, null, 2) + '\n']]) {
+for (const [path, body] of [['tokens.css', css], ['tokens.json', JSON.stringify(data, null, 2) + '\n'],
+  ['themes.json', JSON.stringify({ default: defaultTheme, themes }, null, 2) + '\n']]) {
   if (process.argv.includes('--check')) {
     if (readFileSync(path, 'utf8') !== body) throw new Error('Stale ' + path + '. Run pnpm build.')
   } else writeFileSync(path, body)

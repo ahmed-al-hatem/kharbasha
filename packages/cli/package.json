@@ -1,6 +1,6 @@
 {
   "name": "kharbasha",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "keywords": [
     "react",
     "ui",
@@ -34,7 +34,9 @@
   "files": [
     "bin.mjs",
     "install.mjs",
-    "dist/registry"
+    "theme.mjs",
+    "dist/registry",
+    "dist/themes"
   ],
   "scripts": {
     "build": "node generate.mjs --dist",

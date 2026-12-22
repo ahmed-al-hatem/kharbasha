@@ -55,7 +55,7 @@ export function TableHeader({
   return (
     <thead
       {...props}
-      className={cn("bg-accent text-accent-foreground", className)}
+      className={cn("bg-note-yellow text-note-ink", className)}
     />
   );
 }

@@ -40,8 +40,8 @@ const features = [
   [
     SunMoon,
     "Light and dark",
-    "Compare every ink and paper pairing, down to its contrast ratio.",
-    "/foundations",
+    "Pick one of four dark themes, or mix your own and watch its contrast.",
+    "/themes",
   ],
   [
     CodeXml,
@@ -84,7 +84,7 @@ export default function Home() {
           </div>
           <Snippet value="npx kharbasha@latest init" />
           <p className="fine">
-            Version 0.1.0 ·{" "}
+            Version 0.2.0 ·{" "}
             <Link href="/guide#install">Read the setup guide</Link>
           </p>
         </div>

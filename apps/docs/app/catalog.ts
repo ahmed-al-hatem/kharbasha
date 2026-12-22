@@ -60,6 +60,7 @@ export const label = (slug: string) =>
 export const pages = [
   ["/guide", "Getting started"],
   ["/foundations", "Foundations"],
+  ["/themes", "Themes"],
   ...slugs.map((s) => ["/components/" + s, label(s)]),
   ["/blocks", "Blocks"],
 ];

@@ -24,6 +24,9 @@
     background: var(--accent);
     border-radius: var(--radius-sm);
   }
+  .kh-otp-marker:not(:has(> input:is(:read-only, :disabled))) > input {
+    color: var(--accent-foreground);
+  }
   .kh-otp:has(> input:focus-visible) {
     outline: var(--focus-width) dashed var(--ring);
     outline-offset: var(--focus-offset);

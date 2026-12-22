@@ -9,7 +9,7 @@ const kbd = cva(
     variants: {
       variant: {
         key: "kh-key bg-secondary text-secondary-foreground",
-        flat: "rounded-sm bg-accent text-accent-foreground",
+        flat: "rounded-sm bg-note-yellow text-note-ink",
       },
       size: {
         sm: "text-xs px-1",

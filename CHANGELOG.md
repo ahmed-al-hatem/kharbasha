@@ -2,6 +2,36 @@
 
 All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
 
+## Unreleased
+
+- `kharbasha add` in a `--no-css-variables` project reads a malformed `tokens.css` in linear time.
+
+## 0.2.0 · 2026-12-22
+
+Dark themes. Existing projects keep their colors until you run `kharbasha theme`.
+
+### Themes
+
+- New default dark mode, **Midnight ink**: the marker, tape and sticky notes stay yellow with dark ink on them, outlines are softer, and the offset shadow takes the canvas hue. The light mode is unchanged.
+- Three more dark themes: **Chalkboard**, **Charcoal and stickies** and **Mulberry ink**. All four pass WCAG AA and keep the shadow at 3:1.
+- `createDark` builds a full theme from as few as two colors and lifts text, outlines and shadows that would be hard to read.
+- Links, secondary text and focus rings on bright surfaces take that surface's own text color in dark mode (`styles/surface.css`).
+- New token `--note-ink` for text on `--note-*` fills. Inline code, flat keys and table headers now use `--note-yellow`.
+
+### CLI
+
+- `kharbasha theme <name>` switches the dark theme and `kharbasha theme ./file.json` applies your own seed colors. `kharbasha theme` lists the choices. The command writes a separate `theme.css`, never edits `tokens.css`, and refuses to replace a `theme.css` you changed unless you pass `--force`.
+- `kharbasha init --theme <name|file.json>` picks the theme during setup. It also works with `--no-css-variables`.
+- Projects created with 0.1.0 can use `kharbasha theme`. It adds the colors and styles that the older files lack.
+
+### Security
+
+- `kharbasha init` installs `zod@4.6.7`. The version that 0.1.0 installs (4.3.5) can exhaust memory while validating oversized collections. Existing projects: update `zod` to 4.6.6 or newer.
+
+### Documentation
+
+- New Themes page: switch the whole site between themes, edit any color with a live preview and contrast ratios, then copy the CLI command, CSS, JSON or a link.
+
 ## 0.1.0 · 2026-12-21
 
 First public version of the [`kharbasha`](https://www.npmjs.com/package/kharbasha) CLI on npm, published from GitHub Actions with provenance.

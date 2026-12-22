@@ -40,6 +40,9 @@
 - [ ] اختياري: تحويل `kharbasha-docs.vercel.app` إلى الدومين الرئيسي.
 
 ## 3. جعل المستودع عاماً
+- [x] **المستودع عام** (2026-12-21، قرار المالك). ترخيص TwinDesk هو GPL-3.0، والمطابق فقط 20 تعريف لون. التفاصيل في DECISIONS بند 20.
+- [x] `main` محمي بالـruleset "Protect main" (Active): منع الحذف وforce push، وPR إلزامي، وفحص `checks` إلزامي، دون قائمة استثناء. وPrivate vulnerability reporting مفعّل. تحققت من الاثنين عبر الـAPI في 2026-12-22.
+- [ ] اختياري: topics للمستودع.
 - [x] **مجلد `handoff/`** نُقل إلى المستودع الخاص [`ahmed-al-hatem/kharbasha-handoff-archive`](https://github.com/ahmed-al-hatem/kharbasha-handoff-archive) (تحققت من مطابقة الـ29 ملفاً بـSHA-256)، ثم حُذف من هنا (2026-12-21). لم يُعَد كتابة التاريخ، فالمحتوى ما زال في الـcommit `f4dfbb6`، وهو بلا أسرار حسب فحص gitleaks.
 - [x] الملفات المرجعية الخمسة (`DESIGN.md` و`INVENTORY.md` و`EVIDENCE.md` و`GAPS.md` و`CONTRAST.md`) تحلّل موقع TwinDesk. نُقلت إلى `reference/` في الأرشيف الخاص (2026-12-21)، وأُضيف قسم Credits في README. **المالك:** يتحقق من ترخيص TwinDesk قبل جعل المستودع عاماً.
 - [ ] إعادة فحص الأسرار مباشرة قبل التحويل: `gitleaks git --log-opts="--all"`. آخر نتيجة: 0.
@@ -50,3 +53,12 @@
 ## 4. بعد الإصدار
 - [ ] اختبار Safari حقيقي على macOS وiOS، وقارئ شاشة (VoiceOver وNVDA)، وأجهزة لمس.
 - [ ] المكوّنات الـ17 المؤجلة من P1 (Combobox وPopover وCommand وCalendar وDate Picker وغيرها) تحتاج تصاميم.
+
+## 5. الإصدار 0.2.0 (الثيمات الداكنة)
+الوسم يُنشأ على `dev` قبل الدمج في `main`، حتى تكون الأوامر التي يعرضها الموقع متاحة على npm قبل نشره.
+- [x] `version` = 0.2.0 في `packages/cli`، وCHANGELOG والموقع وREADME محدّثة (2026-12-22).
+- [x] الفحص على Chromium وFirefox وWebKit. التفاصيل في `QA.md`.
+- [x] دمج PR #8 (تحديث `zod` الأمني) في `dev`. دمجه المالك (2026-12-22).
+- [ ] **المالك:** إنشاء الوسم `v0.2.0` على آخر commit في `dev`، ثم الموافقة على بيئة `npm`.
+- [ ] التحقق من `npx kharbasha@0.2.0 theme` من npm.
+- [ ] PR من `dev` إلى `main` ودمجه. ينشر الموقع. موافقة المالك.
