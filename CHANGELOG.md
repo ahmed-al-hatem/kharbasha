@@ -2,9 +2,13 @@
 
 All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
 
-## Unreleased
+## 0.2.1 · 2026-12-22
+
+Updated libraries. Component source is unchanged since 0.2.0.
 
 - `kharbasha add` in a `--no-css-variables` project reads a malformed `tokens.css` in linear time.
+- New installs use `radix-ui` 1.9.1, `lucide-react` 1.94.0, `tailwindcss` 4.3.5, `react-hook-form` 7.94.0 and `tailwind-merge` 3.7.3. Packages your project already has stay as they are.
+- With the new `radix-ui`, a Toggle Group has `role="toolbar"` instead of `role="group"`. With the new `lucide-react`, a few icons are redrawn and some of their class names changed, such as `lucide-trash2` to `lucide-trash`.
 
 ## 0.2.0 · 2026-12-22
 
