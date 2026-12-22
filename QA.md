@@ -120,3 +120,16 @@ Run on `dev` before release 0.2.0. Playwright 1.63 with Chromium, Firefox 155 an
 | Packed CLI in a new Vite project: `init --theme chalkboard`, then `theme mulberry` | Computed background changed to each theme's paper |
 
 Unit tests: 96 UI, 22 token, 17 CLI and 6 docs.
+
+### Packed 0.2.0 in new projects
+
+New Next.js 16 and Vite projects with `kharbasha-0.2.0.tgz`: `init --theme chalkboard`, `add button dialog select`, `theme mulberry`, then a production build. Checked in Chromium, Firefox and WebKit.
+
+| Check | Next.js | Vite |
+| --- | --- | --- |
+| Theme applied and kept on reload | ✅ | ✅ |
+| Dialog and Select by keyboard | ✅ | ✅ |
+| axe in light and dark / console errors | 0 / 0 | 0 / 0 |
+| Installed `zod` | 4.6.7 | 4.6.7 |
+
+`theme charcoal` also ran without errors on a project created by the published 0.1.0.
