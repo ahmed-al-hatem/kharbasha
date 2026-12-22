@@ -59,7 +59,7 @@ pnpm typecheck
 pnpm lint                              # يشمل scripts/check-styles.mjs
 pnpm test
 pnpm build
-# بناء tarball للـCLI (الناتج packages/cli/kharbasha-0.1.0.tgz):
+# بناء tarball للـCLI (الناتج packages/cli/kharbasha-0.2.0.tgz):
 pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 ```
 
@@ -80,7 +80,8 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - المهمة 6 (الثيمات الداكنة، 2026-12-22): ✅ مدموجة في `dev` بموافقة المالك، وليست في `main` بعد. المحرّك في
   `packages/tokens/themes.mjs` (`createDark` يصحّح التباين)، وصفحة `/themes` للمعاينة والتخصيص، وأمر `kharbasha theme`
   و`init --theme`. القرارات 21 إلى 23 في `DECISIONS.md`. **لا تنشر الموقع على production قبل إصدار CLI جديد على npm**، لأن
-  الصفحة والدليل يعرضان أوامر غير موجودة في 0.1.0. معلّق: فحص Firefox وWebKit.
+  الصفحة والدليل يعرضان أوامر غير موجودة في 0.1.0. فحص Chromium وFirefox وWebKit: 0 مخالفات.
+- **الإصدار 0.2.0 مجهَّز وغير منشور.** الترتيب في `RELEASE.md` §5: الوسم على `dev` أولاً، ثم npm، ثم `main`.
 - الترخيص: MIT (قرار المالك، 2026-12-21).
 - `handoff/` نُقل إلى `ahmed-al-hatem/kharbasha-handoff-archive` (خاص)، وحُذف من هنا (2026-12-21) دون إعادة كتابة التاريخ، فما زال في الـcommit `f4dfbb6`.
 - **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`. أي إصدار لاحق: رفع `version` في `packages/cli/package.json` وتحديث CHANGELOG، ثم وسم `vX.Y.Z` بموافقة المالك.
