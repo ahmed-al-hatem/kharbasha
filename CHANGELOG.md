@@ -2,6 +2,17 @@
 
 All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
 
+## Unreleased
+
+### Themes
+
+- New default dark mode, **Midnight ink**: the marker, tape and sticky notes stay yellow with dark ink on them, outlines are softer, and the offset shadow takes the canvas hue. The light mode is unchanged.
+- Three more dark themes: **Chalkboard**, **Charcoal and stickies** and **Mulberry ink**. All four pass WCAG AA and keep the shadow at 3:1.
+- `createDark` builds a full theme from as few as two colors and lifts text, outlines and shadows that would be hard to read.
+- Links, secondary text and focus rings on bright surfaces take that surface's own text color in dark mode (`styles/surface.css`).
+- New token `--note-ink` for text on `--note-*` fills. Inline code, flat keys and table headers now use `--note-yellow`.
+<!-- themes:cli-docs -->
+
 ## 0.1.0 · 2026-12-21
 
 First public version of the [`kharbasha`](https://www.npmjs.com/package/kharbasha) CLI on npm, published from GitHub Actions with provenance.
