@@ -119,4 +119,4 @@ Run on `dev` before release 0.2.0. Playwright 1.63 with Chromium, Firefox 155 an
 | Real 0.1.0 install with every component, upgraded with `kharbasha theme` | 0 color contrast violations in four themes. Hover and open menus not audited |
 | Packed CLI in a new Vite project: `init --theme chalkboard`, then `theme mulberry` | Computed background changed to each theme's paper |
 
-Unit tests: 96 UI, 22 token, 16 CLI and 6 docs.
+Unit tests: 96 UI, 22 token, 17 CLI and 6 docs.
