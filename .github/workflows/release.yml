@@ -1,14 +1,26 @@
 name: Release
 
-# Publishes the kharbasha CLI to npm when a version tag such as v0.1.0 is
-# pushed. Nothing else triggers a publish.
+# Publishes the kharbasha CLI to npm.
+#
+# Normal path: the /release Claude Code skill opens a "Release x.y.z" pull
+# request into main. Merging it is the only manual step. On that push to main
+# this workflow sees that packages/cli has a version that npm does not have
+# yet, then publishes it, creates the vX.Y.Z tag and the GitHub Release from
+# CHANGELOG.md, and brings dev up to date with main.
+#
+# Every other push to main (docs, dependency fixes) finds the version already
+# on npm and does nothing. Pushing a vX.Y.Z tag by hand still works and takes
+# the same path. Every step checks what already exists, so re-running a run
+# never publishes twice.
+#
+# The npm trusted publisher is tied to this file name (release.yml) and the
+# "npm" environment. Renaming either means recreating it on npmjs.com.
 on:
   push:
+    branches: [main]
     tags: ["v*.*.*"]
 
-permissions:
-  contents: read
-  id-token: write # npm provenance and trusted publishing (OIDC)
+permissions: {}
 
 concurrency:
   group: release
@@ -19,10 +31,83 @@ env:
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      publish: ${{ steps.plan.outputs.publish }}
+      tag: ${{ steps.plan.outputs.tag }}
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Decide what this push releases
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node scripts/release.mjs version)
+          tag="v${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "${tag}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match packages/cli version ${version}"
+            exit 1
+          fi
+
+          # npm: E404 means this version was never published. Any other
+          # failure stops the run instead of guessing.
+          if out=$(npm view "kharbasha@${version}" version 2>&1); then
+            publish=false
+          elif printf '%s' "$out" | grep -q E404; then
+            publish=true
+          else
+            printf '%s\n' "$out"
+            echo "::error::Could not ask npm whether kharbasha@${version} exists"
+            exit 1
+          fi
+
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" > /dev/null; then
+            tag_missing=false
+          else
+            tag_missing=true
+          fi
+
+          if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --silent 2> /dev/null; then
+            release_missing=false
+          else
+            release_missing=true
+          fi
+
+          echo "publish=${publish}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag_missing}" >> "$GITHUB_OUTPUT"
+          echo "release=${release_missing}" >> "$GITHUB_OUTPUT"
+          {
+            echo "### kharbasha ${version}"
+            echo "- publish to npm: ${publish}"
+            echo "- create tag ${tag}: ${tag_missing}"
+            echo "- create GitHub Release: ${release_missing}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: CHANGELOG must describe the new version
+        if: steps.plan.outputs.publish == 'true' || steps.plan.outputs.release == 'true'
+        run: node scripts/release.mjs check "${{ steps.plan.outputs.version }}"
+
   publish:
+    needs: plan
+    if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC) and provenance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -32,14 +117,6 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
-
-      - name: Tag must match the CLI version
-        run: |
-          version=$(node -p "require('./packages/cli/package.json').version")
-          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match packages/cli version ${version}"
-            exit 1
-          fi
 
       - run: pnpm typecheck
       - run: pnpm lint
@@ -73,3 +150,83 @@ jobs:
         # workflow in the "npm" environment. --provenance is kept explicit,
         # although trusted publishing adds provenance on its own.
         run: npm publish --provenance --access public
+
+  github:
+    needs: [plan, publish]
+    # Runs after a successful publish, or when npm already had the version but
+    # the tag or the GitHub Release is missing. Never after a failed publish.
+    if: >-
+      always() && needs.plan.result == 'success' &&
+      (needs.publish.result == 'success' || needs.publish.result == 'skipped') &&
+      (needs.plan.outputs.publish == 'true' || needs.plan.outputs.tag == 'true' || needs.plan.outputs.release == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the tag and the release, update dev
+      pull-requests: write # only used when dev cannot be updated directly
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Create the tag
+        # A tag created with the workflow token does not start this workflow
+        # again, so there is no second run.
+        run: |
+          tag="v${VERSION}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" > /dev/null; then
+            echo "${tag} already exists"
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/tags/${tag}" -f sha="${GITHUB_SHA}" --silent
+            echo "Created ${tag} on ${GITHUB_SHA}"
+          fi
+
+      - name: Create the GitHub Release
+        run: |
+          tag="v${VERSION}"
+          if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --silent 2> /dev/null; then
+            echo "Release ${tag} already exists"
+          else
+            node scripts/release.mjs notes "${VERSION}" > "${RUNNER_TEMP}/notes.md"
+            {
+              echo
+              echo "Install: \`npx kharbasha@${VERSION} init\` · [npm](https://www.npmjs.com/package/kharbasha/v/${VERSION})"
+            } >> "${RUNNER_TEMP}/notes.md"
+            gh release create "${tag}" --verify-tag --title "${tag}" --notes-file "${RUNNER_TEMP}/notes.md"
+          fi
+
+      - name: Bring dev up to date with main
+        # Only after a merge into main. dev gets the version and CHANGELOG
+        # that were just released and nothing else. Fast-forward when dev has
+        # nothing new; otherwise a merge commit. On a conflict, or if dev
+        # refuses the push, it opens a pull request instead of forcing.
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin dev main
+          if git merge-base --is-ancestor origin/main origin/dev; then
+            echo "dev already contains main"
+            exit 0
+          fi
+          git switch -C dev origin/dev
+          if git merge --ff-only origin/main || git merge --no-ff --no-edit -m "chore: sync release ${VERSION} into dev" origin/main; then
+            if git push origin dev; then
+              echo "dev now contains release ${VERSION}"
+              exit 0
+            fi
+          else
+            git merge --abort || true
+          fi
+          if gh pr create --base dev --head main --title "chore: sync release ${VERSION} into dev" \
+            --body "Brings the ${VERSION} version bump and CHANGELOG from main into dev. Opened by the Release workflow because dev could not be updated directly."; then
+            echo "::warning::Opened a pull request to bring main into dev"
+          else
+            echo "::warning::Could not update dev. Merge main into dev by hand before the next /release."
+          fi
