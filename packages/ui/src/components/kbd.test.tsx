@@ -26,6 +26,6 @@ it("allows native labels, direction and styling overrides", () => {
       إدخال
     </Kbd>,
   );
-  expect(screen.getByTitle("Enter")).toHaveClass("bg-accent", "text-xs");
+  expect(screen.getByTitle("Enter")).toHaveClass("bg-note-yellow", "text-xs");
   expect(screen.getByTitle("Enter")).toHaveAttribute("dir", "rtl");
 });

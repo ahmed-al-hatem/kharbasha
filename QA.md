@@ -103,3 +103,18 @@ Fresh projects outside the repository: `create-next-app` (Next.js 16.5.3, React 
 | axe / console errors | 0 / 0 | 0 / 0 |
 
 Notes: the CLI does not add the bundler's Tailwind plugin; the Getting started guide documents that step. English loading text inside an RTL button places the ellipsis by bidi rules (`…Saving`); use localized text.
+
+## Dark themes (2026-12-22)
+
+Run on the merged branch before any release. Chromium only; Firefox and WebKit still need a pass.
+
+| Check | Result |
+| --- | --- |
+| axe WCAG A/AA, 42 pages in light and all four dark themes, alternating LTR and RTL at 1280 | 210 page checks, 0 violations |
+| `/themes` with a custom theme at 360, 768, 1000 and 1280, LTR and RTL | 0 violations, no horizontal overflow |
+| Theme choice across pages, reload and tabs, first paint with app scripts blocked | ✅ |
+| JSON exported from `/themes`, applied with `kharbasha theme ./t.json` | Five sampled tokens identical to the site |
+| Real 0.1.0 install with every component, upgraded with `kharbasha theme` | 0 color contrast violations in four themes. Hover and open menus not audited |
+| Packed CLI in a new Vite project: `init --theme chalkboard`, then `theme mulberry` | Computed background changed to each theme's paper |
+
+Unit tests: 96 UI, 22 token, 16 CLI and 6 docs.

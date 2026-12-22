@@ -17,7 +17,12 @@
   "type": "module",
   "exports": {
     "./tokens.css": "./tokens.css",
-    "./tokens.json": "./tokens.json"
+    "./tokens.json": "./tokens.json",
+    "./themes.json": "./themes.json",
+    "./themes": {
+      "types": "./themes.d.mts",
+      "default": "./themes.mjs"
+    }
   },
   "scripts": {
     "build": "node generate.mjs",

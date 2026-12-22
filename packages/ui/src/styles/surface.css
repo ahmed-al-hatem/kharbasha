@@ -1,0 +1,38 @@
+/* Dark mode keeps marker and note fills bright, so ink on them is dark. Links,
+   secondary text and focus rings take the surface's own text color there, and
+   nested paper surfaces switch back to the canvas colors. */
+@layer base {
+  :root,
+  .dark {
+    --canvas-ring: var(--ring);
+    --canvas-link: var(--link);
+    --canvas-muted: var(--muted-foreground);
+  }
+  .dark {
+    .bg-primary { --on-surface: var(--primary-foreground); }
+    .bg-accent { --on-surface: var(--accent-foreground); }
+    .bg-success { --on-surface: var(--success-foreground); }
+    .bg-warning { --on-surface: var(--warning-foreground); }
+    .bg-info { --on-surface: var(--info-foreground); }
+    .bg-error { --on-surface: var(--error-foreground); }
+    :is(.bg-primary, .bg-accent, .bg-success, .bg-warning, .bg-info, .bg-error):not([data-disabled], :disabled) {
+      --link: var(--on-surface);
+      --muted-foreground: var(--on-surface);
+      /* The element's own ring sits outside it, on the parent surface. */
+      > * { --ring: var(--on-surface); }
+    }
+    :is(.bg-background, .bg-card, .bg-popover, .bg-secondary, .bg-input, .bg-muted) {
+      --link: var(--canvas-link);
+      --muted-foreground: var(--canvas-muted);
+      > * { --ring: var(--canvas-ring); }
+    }
+    .kh-card:is([aria-pressed="true"], [aria-current="page"]) {
+      --link: var(--primary-foreground);
+      --muted-foreground: var(--primary-foreground);
+      > * { --ring: var(--primary-foreground); }
+    }
+    :is(.kh-dropdown-item, .kh-menu-action, .kh-select-item)[data-highlighted]:not([data-disabled]) {
+      --muted-foreground: currentColor;
+    }
+  }
+}

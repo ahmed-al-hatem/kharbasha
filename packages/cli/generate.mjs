@@ -1,4 +1,5 @@
 import {
+  copyFileSync,
   readFileSync,
   writeFileSync,
   existsSync,
@@ -81,6 +82,7 @@ export function generate() {
     ),
     file("styles/tokens.css", source("../../tokens/tokens.css")),
     file("styles/tokens.json", source("../../tokens/tokens.json")),
+    file("styles/surface.css"),
     file(
       "styles/base.css",
       source("styles/tokens.css")
@@ -119,5 +121,15 @@ if (argv[1] === fileURLToPath(import.meta.url)) {
       join(out, item.name + ".json"),
       JSON.stringify(item, null, 2) + "\n",
     );
+  // The published package cannot depend on the private tokens package.
+  if (argv.includes("--dist")) {
+    const themes = fileURLToPath(new URL("./dist/themes/", import.meta.url));
+    mkdirSync(themes, { recursive: true });
+    for (const name of ["themes.mjs", "colors.mjs"])
+      copyFileSync(
+        fileURLToPath(new URL("../tokens/" + name, import.meta.url)),
+        join(themes, name),
+      );
+  }
   console.log("Kharbasha · generated " + entries.length + " entries in " + out);
 }
