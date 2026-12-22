@@ -35,13 +35,6 @@
 - [ ] دمج `dev` في `main` لتحديث نصوص الموقع إلى `npx kharbasha@latest`.
 - [ ] GitHub Release للوسم `v0.1.0` بمحتوى `CHANGELOG.md`، يُنشأ من واجهة GitHub.
 
-### الإصدار 0.2.0 (الثيمات وإصلاح `zod`)
-- [x] رفع الإصدار وتاريخ `CHANGELOG.md`، وتجربة الحزمة في Next.js وVite، وفحص Firefox وWebKit (التفاصيل في `QA.md`).
-- [ ] **المالك:** التأكد من صلاحية النشر على npm (Trusted Publishing، أو `NPM_TOKEN` غير منتهٍ في بيئة `npm`).
-- [ ] **المالك:** إنشاء الوسم `v0.2.0` على آخر commit في `dev` بعد نجاح CI. إذا تأخر عن 2026-12-22 فعدّل التاريخ في `CHANGELOG.md` أولاً.
-- [ ] التحقق من `npx kharbasha@0.2.0` بعد النشر.
-- [ ] **موافقة المالك:** دمج `dev` في `main` بعد النشر، وليس قبله. ثم تفعيل Dependabot security updates.
-
 ## 2. الدومين
 - [x] `sitemap.xml` (41 رابطاً) و`llms.txt` وصورة Open Graph تستخدم `https://kharbasha.ahmadhatem.dev`. كل الصفحات ترجع 200، و0 أخطاء console.
 - [ ] اختياري: تحويل `kharbasha-docs.vercel.app` إلى الدومين الرئيسي.
@@ -60,3 +53,12 @@
 ## 4. بعد الإصدار
 - [ ] اختبار Safari حقيقي على macOS وiOS، وقارئ شاشة (VoiceOver وNVDA)، وأجهزة لمس.
 - [ ] المكوّنات الـ17 المؤجلة من P1 (Combobox وPopover وCommand وCalendar وDate Picker وغيرها) تحتاج تصاميم.
+
+## 5. الإصدار 0.2.0 (الثيمات الداكنة)
+الوسم يُنشأ على `dev` قبل الدمج في `main`، حتى تكون الأوامر التي يعرضها الموقع متاحة على npm قبل نشره.
+- [x] `version` = 0.2.0 في `packages/cli`، وCHANGELOG والموقع وREADME محدّثة (2026-12-22).
+- [x] الفحص على Chromium وFirefox وWebKit. التفاصيل في `QA.md`.
+- [x] دمج PR #8 (تحديث `zod` الأمني) في `dev`. دمجه المالك (2026-12-22).
+- [ ] **المالك:** إنشاء الوسم `v0.2.0` على آخر commit في `dev`، ثم الموافقة على بيئة `npm`.
+- [ ] التحقق من `npx kharbasha@0.2.0 theme` من npm.
+- [ ] PR من `dev` إلى `main` ودمجه. ينشر الموقع. موافقة المالك.

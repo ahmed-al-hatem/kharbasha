@@ -4,6 +4,8 @@ All notable changes to Kharbasha are recorded here. The project follows [Semanti
 
 ## 0.2.0 · 2026-12-22
 
+Dark themes. Existing projects keep their colors until you run `kharbasha theme`.
+
 ### Themes
 
 - New default dark mode, **Midnight ink**: the marker, tape and sticky notes stay yellow with dark ink on them, outlines are softer, and the offset shadow takes the canvas hue. The light mode is unchanged.

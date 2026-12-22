@@ -106,30 +106,30 @@ Notes: the CLI does not add the bundler's Tailwind plugin; the Getting started g
 
 ## Dark themes (2026-12-22)
 
-Run on the merged branch before any release. This first pass used Chromium. Firefox and WebKit follow below.
+Run on `dev` before release 0.2.0. Playwright 1.63 with Chromium, Firefox 155 and WebKit 26.6.
 
 | Check | Result |
 | --- | --- |
-| axe WCAG A/AA, 42 pages in light and all four dark themes, alternating LTR and RTL at 1280 | 210 page checks, 0 violations |
+| axe WCAG A/AA, 42 pages in light and all four dark themes, alternating LTR and RTL at 1280 | 210 page checks per engine, 630 in total, 0 violations |
 | `/themes` with a custom theme at 360, 768, 1000 and 1280, LTR and RTL | 0 violations, no horizontal overflow |
+| Dialog open and button hover in all four themes, three engines | 0 violations |
+| Menu and Select open in all four themes, three engines | No contrast violations. axe reports `aria-hidden-focus` in every engine: Radix hides the page behind the open menu while it traps focus |
 | Theme choice across pages, reload and tabs, first paint with app scripts blocked | ✅ |
 | JSON exported from `/themes`, applied with `kharbasha theme ./t.json` | Five sampled tokens identical to the site |
 | Real 0.1.0 install with every component, upgraded with `kharbasha theme` | 0 color contrast violations in four themes. Hover and open menus not audited |
 | Packed CLI in a new Vite project: `init --theme chalkboard`, then `theme mulberry` | Computed background changed to each theme's paper |
 
-Unit tests: 96 UI, 22 token, 16 CLI and 6 docs.
+Unit tests: 96 UI, 22 token, 17 CLI and 6 docs.
 
-### 0.2.0 release candidate
+### Packed 0.2.0 in new projects
 
-Playwright 1.63 with Firefox 155 and its WebKit build, against the production build of the docs site.
+New Next.js 16 and Vite projects with `kharbasha-0.2.0.tgz`: `init --theme chalkboard`, `add button dialog select`, `theme mulberry`, then a production build. Checked in Chromium, Firefox and WebKit.
 
-| Check | Firefox | WebKit |
+| Check | Next.js | Vite |
 | --- | --- | --- |
-| axe WCAG A/AA, 42 pages in light and four dark themes, alternating LTR and RTL at 1280 | 210 checks, 0 violations | 210 checks, 0 violations |
-| Pick each theme on `/themes`, reload, change page, second tab | ✅ | ✅ |
-| Shared custom theme link at 360, 768, 1000 and 1280 | No horizontal overflow | No horizontal overflow |
-| Dialog Escape and focus return | ✅ | ✅ |
+| Theme applied and kept on reload | ✅ | ✅ |
+| Dialog and Select by keyboard | ✅ | ✅ |
+| axe in light and dark / console errors | 0 / 0 | 0 / 0 |
+| Installed `zod` | 4.6.7 | 4.6.7 |
 
-WebKit logs an error for each link prefetch that a fast navigation cancels. None appear when the page stays open.
-
-The packed `kharbasha-0.2.0.tgz` in new Next.js 16 and Vite projects: `init --theme chalkboard`, `add button dialog select`, `theme mulberry`, then a production build. In Chromium, Firefox and WebKit the theme applied and persisted, Dialog and Select worked by keyboard, and axe and the console reported nothing. Both projects received `zod@4.6.7`. `theme charcoal` also ran on a project created by the published 0.1.0.
+`theme charcoal` also ran without errors on a project created by the published 0.1.0.
