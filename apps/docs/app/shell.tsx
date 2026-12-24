@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import {
   ThemeProvider,
@@ -12,8 +12,7 @@ import {
   Kbd,
   Button,
   Sidebar,
-  Dialog,
-  Input,
+  Command,
   Card,
   Typography,
 } from "@kharbasha/ui";
@@ -25,24 +24,14 @@ import {
   Moon,
   Monitor,
   Menu,
-  X,
   PenTool,
 } from "lucide-react";
 import { pages, label, groups } from "./catalog";
 
 function SearchBox() {
-  const [open, toggle] = useState(false),
+  const [open, setOpen] = useState(false),
     [q, change] = useState("");
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        toggle((v) => !v);
-      }
-    }
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  const router = useRouter();
   const [index, setIndex] = useState<Record<string, string>>({});
   useEffect(() => {
     if (!open || Object.keys(index).length) return;
@@ -64,64 +53,64 @@ function SearchBox() {
       (page) => !titleMatch(page) && index[page[0]]?.includes(query),
     ),
   ];
+  const go = (href: string) => {
+    setOpen(false);
+    change("");
+    router.push(href);
+  };
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(v) => {
-        toggle(v);
-        change("");
-      }}
-    >
-      <Dialog.Trigger asChild>
-        <Button
-          variant="secondary"
-          size="sm"
-          aria-label="Search ⌘ K"
-          className="find"
-        >
-          <Icon icon={Search} />
-          <span className="wide">Search</span>
-          <Kbd className="wide">⌘ K</Kbd>
-        </Button>
-      </Dialog.Trigger>
-      <Dialog.Content>
-        <div className="line">
-          <Dialog.Title>Search documentation</Dialog.Title>
-          <Dialog.Close asChild>
-            <IconButton aria-label="Close search">
-              <Icon icon={X} />
-            </IconButton>
-          </Dialog.Close>
-        </div>
-        <Dialog.Description>Find a component or guide</Dialog.Description>
-        <Input
-          autoFocus
-          aria-label="Filter results"
-          value={q}
-          onValueChange={change}
+    <>
+      <Button
+        variant="secondary"
+        size="sm"
+        aria-label="Search ⌘ K"
+        className="find"
+        onClick={() => setOpen(true)}
+      >
+        <Icon icon={Search} />
+        <span className="wide">Search</span>
+        <Kbd className="wide">⌘ K</Kbd>
+      </Button>
+      <Command.Dialog
+        title="Search documentation"
+        hotkey="k"
+        open={open}
+        onOpenChange={(v) => {
+          setOpen(v);
+          change("");
+        }}
+        commandProps={{ shouldFilter: false, query: q, onQueryChange: change }}
+      >
+        <Command.Input
+          aria-label="Search documentation"
           placeholder="Try “button”"
-          onKeyDown={(e) => {
-            if (e.key === "Enter")
-              document.querySelector<HTMLAnchorElement>(".results a")?.click();
-          }}
+          end={<Kbd>Esc</Kbd>}
         />
-        <div className="results" aria-live="polite">
+        <Command.List aria-label="Pages">
           {results.map(([href, name]) => (
-            <Link
-              href={href}
-              key={href}
-              onClick={() => {
-                toggle(false);
-                change("");
-              }}
-            >
+            <Command.Item key={href} value={name} onSelect={() => go(href)}>
               {name}
-            </Link>
+            </Command.Item>
           ))}
-          {!results.length && <p>No matches. Try a shorter name.</p>}
-        </div>
-      </Dialog.Content>
-    </Dialog>
+          {!results.length && (
+            <p role="status" className="m-0 p-3 text-sm text-muted-foreground">
+              No matches. Try a shorter name.
+            </p>
+          )}
+        </Command.List>
+        <Command.Footer>
+          <span>
+            <Kbd>↑</Kbd> <Kbd>↓</Kbd> move
+          </span>
+          <span>
+            <Kbd>↵</Kbd> open
+          </span>
+          <span>
+            <Kbd>Esc</Kbd> close
+          </span>
+        </Command.Footer>
+      </Command.Dialog>
+    </>
   );
 }
 function ThemeSwitch() {

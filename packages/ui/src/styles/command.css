@@ -1,0 +1,35 @@
+@layer components {
+  .kh-command-search {
+    border-block-end: var(--stroke) solid var(--border);
+  }
+  .kh-command-item[data-highlighted]:not([data-disabled]) {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    text-decoration: underline;
+  }
+  .kh-command-item[data-disabled] {
+    color: var(--muted-foreground);
+  }
+  .kh-command-item[data-checked] {
+    font-weight: var(--font-weight-bold);
+  }
+  .kh-command-match {
+    background-color: var(--hl);
+    color: inherit;
+    border-radius: var(--radius-sm);
+  }
+  .kh-command-item[data-highlighted] .kh-command-match {
+    background-color: transparent;
+  }
+  .kh-command-footer {
+    border-block-start: var(--stroke-thin) dashed var(--muted-foreground);
+  }
+  .kh-command-dialog {
+    overflow: hidden;
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+  }
+  .kh-command-dialog .kh-command {
+    max-block-size: calc(100dvh - var(--space-16));
+  }
+}
