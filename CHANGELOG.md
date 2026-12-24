@@ -2,6 +2,33 @@
 
 All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
 
+## 0.3.0 · 2026-12-24
+
+Seventeen new components, so `kharbasha add` now offers 54. Components you already installed are unchanged.
+
+### Components
+
+- **Forms:** Field (label, description, error and an optional marker, wired to the control inside), Toggle, Slider (one value or a range, with marks) and File Upload (drag and drop or browse, type, size and count limits, progress for each file).
+- **Overlays:** Popover, Hover Card, Alert Dialog, Sheet (from the start, end, top or bottom) and Context Menu.
+- **Search:** Command (a command palette built on Dialog, no `cmdk`) and Combobox (single or multiple choice, with an option to create a value). Search ignores case, Latin accents, Arabic short vowels and Arabic letter variants.
+- **Dates:** Calendar, Date Picker and Date Range Picker. They use `Intl` with no date library, values are ISO strings (`YYYY-MM-DD`) so they never shift with time zones, the Gregorian calendar is the default, the week starts from the locale, and Arabic shows Latin digits unless you pass `digits="arab"`.
+- **Layout and feedback:** Resizable, Empty State and Pagination.
+- Every new component supports RTL, uses theme tokens only, passes an axe check in its tests, and reads its labels from `LocaleProvider` in English and Arabic.
+
+### Known limits
+
+- Date Picker and Date Range Picker open the calendar to pick a date. Typing a date into the field is not supported yet.
+- Resizable always lays out side by side panels from left to right, because `react-resizable-panels` has no RTL mode. Each panel's content keeps the page direction. In Arabic, put the panel meant for the right last in your markup.
+
+### CLI
+
+- `kharbasha add resizable` installs `react-resizable-panels` 4.28.1. The other new components need no new libraries.
+- The shared files gain `lib/date.ts` and `lib/match.ts`, and `lib/locale.tsx` gains the labels the new components use.
+
+### Upgrading a project made with 0.2.2 or earlier
+
+`kharbasha add` never replaces a file you already have, so it keeps your old `lib/locale.tsx` and reports it as a local edit. The new components then lack their labels and fail type checking. Before you add one of them, move your custom strings, if any, to the `messages` prop of `LocaleProvider`, delete `lib/locale.tsx` (under your `lib` alias) and run `kharbasha add` again. It writes the new file.
+
 ## 0.2.2 · 2026-12-24
 
 No changes for users. Component source, the CLI and the libraries that new installs get are the same as in 0.2.1.

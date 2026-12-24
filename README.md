@@ -6,7 +6,7 @@ Like [shadcn/ui](https://ui.shadcn.com), Kharbasha is **not a dependency**. A sm
 
 ![Kharbasha landing page in light mode](.github/readme/home-light.png)
 
-> **Version 0.2.2.** [![npm](https://img.shields.io/npm/v/kharbasha)](https://www.npmjs.com/package/kharbasha) Docs: **[kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev)**.
+> **Version 0.3.0.** [![npm](https://img.shields.io/npm/v/kharbasha)](https://www.npmjs.com/package/kharbasha) Docs: **[kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev)**.
 
 ## The name
 
