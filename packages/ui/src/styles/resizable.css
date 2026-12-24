@@ -1,0 +1,45 @@
+@layer components {
+  .kh-resizable {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-resizable-line {
+    inset-block: 0;
+    inset-inline-start: 50%;
+    border-inline-start: var(--stroke) dashed var(--muted-foreground);
+  }
+  .kh-resizable-handle[aria-orientation="horizontal"] {
+    inline-size: 100%;
+    block-size: calc(var(--spacing) * 3);
+  }
+  .kh-resizable-handle[aria-orientation="horizontal"] .kh-resizable-line {
+    inset-block: auto;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    border-inline-start: 0;
+    border-block-start: var(--stroke) dashed var(--muted-foreground);
+  }
+  .kh-resizable-handle[aria-orientation="horizontal"] .kh-resizable-grip {
+    rotate: 90deg;
+  }
+  .kh-resizable-grip {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-resizable-handle:hover .kh-resizable-line,
+  .kh-resizable-handle[data-separator="active"] .kh-resizable-line {
+    border-style: solid;
+    border-color: var(--border);
+  }
+  .kh-resizable-handle:focus-visible .kh-resizable-grip {
+    outline: var(--focus-width) dashed var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+  .kh-resizable-handle[data-separator="active"] .kh-resizable-grip,
+  .kh-resizable-handle:active .kh-resizable-grip {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .kh-resizable-handle[aria-disabled="true"] .kh-resizable-grip {
+    border-style: dashed;
+    box-shadow: none;
+  }
+}
