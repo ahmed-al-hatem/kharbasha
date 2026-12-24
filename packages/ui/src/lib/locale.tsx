@@ -7,6 +7,13 @@ const english = {
   loading: "Loading",
   notification: "Notification",
   notifications: "Notifications ({hotkey})",
+  optional: "(optional)",
+  pagination: "Pagination",
+  previous: "Previous",
+  next: "Next",
+  previousPage: "Go to previous page",
+  nextPage: "Go to next page",
+  morePages: "More pages",
 };
 export type Messages = typeof english;
 
@@ -15,6 +22,13 @@ const arabic: Messages = {
   loading: "جارٍ التحميل",
   notification: "تنبيه",
   notifications: "التنبيهات ({hotkey})",
+  optional: "(اختياري)",
+  pagination: "ترقيم الصفحات",
+  previous: "السابق",
+  next: "التالي",
+  previousPage: "الصفحة السابقة",
+  nextPage: "الصفحة التالية",
+  morePages: "صفحات أخرى",
 };
 
 const LocaleContext = createContext({ locale: "en", messages: english });
