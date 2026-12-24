@@ -8,6 +8,7 @@ export const groups = {
     "textarea",
     "label",
     "checkbox",
+    "combobox",
     "radio-group",
     "switch",
     "select",
@@ -31,6 +32,7 @@ export const groups = {
   ],
   Overlays: [
     "alert-dialog",
+    "command",
     "context-menu",
     "dialog",
     "drawer",

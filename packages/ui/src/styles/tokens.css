@@ -42,6 +42,8 @@
 @import "./alert-dialog.css";
 @import "./sheet.css";
 @import "./context-menu.css";
+@import "./command.css";
+@import "./combobox.css";
 @source "../components";
 @source "../lib";
 @layer base {

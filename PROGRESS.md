@@ -1,6 +1,6 @@
 # Kharbasha · Delivery plan
 
-**Approved release scope** · all 19 P0 and 27 P1 components (46 in total, updated 24 December 2026). The owner approved designs for the remaining 17 P1 items on 24 December 2026; they ship in five batches (DECISIONS 24). For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
+**Approved release scope** · all 19 P0 and 29 P1 components (48 in total, updated 24 December 2026). The owner approved designs for the remaining 17 P1 items on 24 December 2026; they ship in five batches (DECISIONS 24). For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
 
 ## 0 · Discovery
 
@@ -75,7 +75,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 
 ### P1
 
-- [ ] FR-100 · Phase 3 · Combobox (searchable; multi-select optional) · Deferred Combobox
+- [x] FR-100 · Phase 3 · Combobox (searchable; multi-select optional)
 - [ ] FR-101 · Phase 3 · Slider · Deferred Slider
 - [x] FR-102 · Phase 3 · Toggle, Toggle Group
 - [x] FR-103 · Phase 3 · Input OTP
@@ -95,7 +95,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-131 · Phase 3 · Navigation Menu
 - [x] FR-132 · Phase 3 · Sidebar (collapsible, responsive)
 - [x] FR-133 · Phase 3 · Accordion, Collapsible
-- [ ] FR-134 · Phase 3 · Command (⌘K palette) · Deferred Command
+- [x] FR-134 · Phase 3 · Command (⌘K palette)
 - [x] FR-135 · Phase 3 · Scroll Area, Aspect Ratio, Resizable · Deferred Resizable
 - [x] FR-140 · Phase 3 · Render overlays through a **Portal**.
 - [x] FR-141 · Phase 3 · Smart positioning with collision detection and auto-flip.
@@ -110,7 +110,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-153 · Phase 3 · Minimum 44×44px touch targets on mobile.
 - [x] FR-160 · Phase 3 · Unified `Field` wrapper: label, description, error message, required indicator.
 - [x] FR-161 · Phase 3 · Integration with React Hook Form (and/or TanStack Form) and schema validation (Zod).
-- [ ] FR-162 · Phase 3 · Custom inputs (Select, Combobox, Switch) support native `name` + hidden inputs for plain `<form>` and Server Actions. · Deferred with Select, Combobox and Switch per owner
+- [x] FR-162 · Phase 3 · Custom inputs (Select, Combobox, Switch) support native `name` + hidden inputs for plain `<form>` and Server Actions. Select and Switch through Radix, Combobox through its own hidden inputs.
 - [x] FR-163 · Phase 3 · Support form reset and default values.
 - [x] FR-170 · Phase 3 · All built-in strings (Close, Next, No results…) are translatable.
 - [x] FR-171 · Phase 3 · Locale-aware date and number formatting (Calendar, Date Picker).
@@ -154,7 +154,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P0 · Toast
 - Deferred P0 · Skeleton (owner deferred missing reference)
 - Deferred P0 · Spinner (owner deferred missing reference)
-- Deferred P1 · Combobox (owner deferred missing reference)
+- [x] P1 · Combobox (design approved 24 December 2026, batch 3)
 - Deferred P1 · Slider (owner deferred missing reference)
 - [x] P1 · Toggle (design approved 24 December 2026, batch 1)
 - [x] P1 · Toggle Group
@@ -184,7 +184,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P1 · Sidebar
 - [x] P1 · Accordion
 - [x] P1 · Collapsible
-- Deferred P1 · Command (owner deferred missing reference)
+- [x] P1 · Command (design approved 24 December 2026, batch 3)
 - [x] P1 · Scroll Area
 - [x] P1 · Aspect Ratio
 - Deferred P1 · Resizable (owner deferred missing reference)

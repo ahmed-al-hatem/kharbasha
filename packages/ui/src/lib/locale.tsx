@@ -14,6 +14,11 @@ const english = {
   previousPage: "Go to previous page",
   nextPage: "Go to next page",
   morePages: "More pages",
+  search: "Search",
+  noResults: "No results",
+  add: "Add “{value}”",
+  remove: "Remove {value}",
+  select: "Select…",
 };
 export type Messages = typeof english;
 
@@ -29,6 +34,11 @@ const arabic: Messages = {
   previousPage: "الصفحة السابقة",
   nextPage: "الصفحة التالية",
   morePages: "صفحات أخرى",
+  search: "بحث",
+  noResults: "ما في نتائج",
+  add: "أضف «{value}»",
+  remove: "شيل {value}",
+  select: "اختار…",
 };
 
 const LocaleContext = createContext({ locale: "en", messages: english });
