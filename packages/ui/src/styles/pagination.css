@@ -1,0 +1,36 @@
+@layer components {
+  .kh-page {
+    border: var(--stroke) solid transparent;
+  }
+  .kh-page:any-link:hover:not([aria-current="page"]) {
+    border-color: var(--border);
+    border-style: dashed;
+  }
+  .kh-page-edge {
+    border-color: var(--border);
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    box-shadow: var(--shadow-small);
+  }
+}
+@layer utilities {
+  .kh-page[aria-current="page"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--border);
+    box-shadow: var(--shadow-small);
+    rotate: calc(var(--tilt-hover) * 2.5);
+  }
+  .kh-page[data-disabled] {
+    cursor: not-allowed;
+    border-style: dashed;
+    box-shadow: none;
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kh-page[aria-current="page"] {
+      rotate: none;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "toggle",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.9.1"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/toggle.tsx",
+      "content": "\"use client\";\nimport { Toggle as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nexport const toggleVariants = cva(\n  \"kh-toggle inline-flex min-h-touch-target min-w-touch-target cursor-pointer items-center justify-center gap-2 rounded-mini border-border font-text text-dialog leading-normal disabled:cursor-not-allowed\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-secondary text-secondary-foreground shadow-small\",\n        outline: \"bg-transparent text-foreground\",\n      },\n      size: { sm: \"px-2 text-sm\", md: \"px-3\" },\n    },\n    defaultVariants: { variant: \"default\", size: \"md\" },\n  },\n);\n\nexport type ToggleProps = ComponentProps<typeof Primitive.Root> &\n  VariantProps<typeof toggleVariants>;\n\n/** A two-state button. Icon-only toggles need an aria-label. */\nexport function Toggle({ variant, size, className, ...props }: ToggleProps) {\n  return (\n    <Primitive.Root\n      data-slot=\"toggle\"\n      data-variant={variant ?? \"default\"}\n      className={cn(toggleVariants({ variant, size }), className)}\n      {...props}\n    />\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/toggle.css",
+      "content": "@layer components {\n  .kh-toggle {\n    border-width: var(--stroke);\n    border-style: solid;\n    transition:\n      box-shadow var(--duration-fast) var(--ease-paper),\n      background-color var(--duration-fill) var(--ease-paper);\n  }\n  .kh-toggle[data-variant=\"outline\"] {\n    border-style: dashed;\n  }\n  .kh-toggle:not(:disabled):hover {\n    text-decoration: underline;\n  }\n}\n@layer utilities {\n  .kh-toggle[data-state=\"on\"] {\n    background-color: var(--primary);\n    color: var(--primary-foreground);\n    font-weight: var(--font-weight-bold);\n    border-style: solid;\n    box-shadow: var(--shadow-pressed);\n    translate: var(--grid-stroke) var(--grid-stroke);\n  }\n  .kh-toggle:disabled {\n    background-color: var(--muted);\n    color: var(--muted-foreground);\n    border-style: dashed;\n    box-shadow: none;\n    translate: none;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

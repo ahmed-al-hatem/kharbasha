@@ -1,0 +1,32 @@
+@layer components {
+  .kh-toggle {
+    border-width: var(--stroke);
+    border-style: solid;
+    transition:
+      box-shadow var(--duration-fast) var(--ease-paper),
+      background-color var(--duration-fill) var(--ease-paper);
+  }
+  .kh-toggle[data-variant="outline"] {
+    border-style: dashed;
+  }
+  .kh-toggle:not(:disabled):hover {
+    text-decoration: underline;
+  }
+}
+@layer utilities {
+  .kh-toggle[data-state="on"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: var(--font-weight-bold);
+    border-style: solid;
+    box-shadow: var(--shadow-pressed);
+    translate: var(--grid-stroke) var(--grid-stroke);
+  }
+  .kh-toggle:disabled {
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    border-style: dashed;
+    box-shadow: none;
+    translate: none;
+  }
+}

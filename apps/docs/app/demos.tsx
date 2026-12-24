@@ -2,6 +2,10 @@
 import dynamic from "next/dynamic";
 const demos: Record<string, React.ComponentType> = {
   "label": dynamic(() => import("../../../examples/label")),
+  field: dynamic(() => import("../../../examples/field")),
+  toggle: dynamic(() => import("../../../examples/toggle")),
+  "empty-state": dynamic(() => import("../../../examples/empty-state")),
+  pagination: dynamic(() => import("../../../examples/pagination")),
   "textarea": dynamic(() => import("../../../examples/textarea")),
   "checkbox": dynamic(() => import("../../../examples/checkbox")),
   "radio-group": dynamic(() => import("../../../examples/radio-group")),
