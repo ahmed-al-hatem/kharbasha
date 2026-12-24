@@ -1,6 +1,6 @@
 # Kharbasha · Delivery plan
 
-**Approved release scope** · all 19 P0 and 18 P1 components (37 in total, updated 21 December 2026). The remaining 17 P1 items await original designs. For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
+**Approved release scope** · all 19 P0 and 29 P1 components (48 in total, updated 24 December 2026). The owner approved designs for the remaining 17 P1 items on 24 December 2026; they ship in five batches (DECISIONS 24). For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
 
 ## 0 · Discovery
 
@@ -75,28 +75,28 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 
 ### P1
 
-- [ ] FR-100 · Phase 3 · Combobox (searchable; multi-select optional) · Deferred Combobox
-- [ ] FR-101 · Phase 3 · Slider · Deferred Slider
-- [x] FR-102 · Phase 3 · Toggle, Toggle Group · Deferred Toggle
+- [x] FR-100 · Phase 3 · Combobox (searchable; multi-select optional)
+- [x] FR-101 · Phase 3 · Slider
+- [x] FR-102 · Phase 3 · Toggle, Toggle Group
 - [x] FR-103 · Phase 3 · Input OTP
-- [ ] FR-104 · Phase 3 · Calendar, Date Picker, Date Range Picker · Deferred Calendar · Deferred Date Picker · Deferred Date Range Picker
+- [x] FR-104 · Phase 3 · Calendar, Date Picker, Date Range Picker
 - [x] FR-105 · Phase 3 · Button Group, Icon Button
-- [ ] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove) · Deferred File Upload / Dropzone
+- [x] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove)
 - [x] FR-110 · Phase 3 · Table (basic)
 - [x] FR-111 · Phase 3 · Alert
 - [x] FR-112 · Phase 3 · Progress
 - [x] FR-113 · Phase 3 · Typography components, Kbd
-- [ ] FR-114 · Phase 3 · Empty State · Deferred Empty State
-- [ ] FR-120 · Phase 3 · Alert Dialog · Deferred Alert Dialog
-- [x] FR-121 · Phase 3 · Sheet (side panel), Drawer (mobile bottom sheet) · Deferred Sheet
-- [ ] FR-122 · Phase 3 · Popover, Hover Card · Deferred Popover · Deferred Hover Card
-- [x] FR-123 · Phase 3 · Context Menu, Menubar · Deferred Context Menu
-- [x] FR-130 · Phase 3 · Breadcrumb, Pagination · Deferred Pagination
+- [x] FR-114 · Phase 3 · Empty State
+- [x] FR-120 · Phase 3 · Alert Dialog
+- [x] FR-121 · Phase 3 · Sheet (side panel), Drawer (mobile bottom sheet)
+- [x] FR-122 · Phase 3 · Popover, Hover Card
+- [x] FR-123 · Phase 3 · Context Menu, Menubar
+- [x] FR-130 · Phase 3 · Breadcrumb, Pagination
 - [x] FR-131 · Phase 3 · Navigation Menu
 - [x] FR-132 · Phase 3 · Sidebar (collapsible, responsive)
 - [x] FR-133 · Phase 3 · Accordion, Collapsible
-- [ ] FR-134 · Phase 3 · Command (⌘K palette) · Deferred Command
-- [x] FR-135 · Phase 3 · Scroll Area, Aspect Ratio, Resizable · Deferred Resizable
+- [x] FR-134 · Phase 3 · Command (⌘K palette)
+- [x] FR-135 · Phase 3 · Scroll Area, Aspect Ratio, Resizable
 - [x] FR-140 · Phase 3 · Render overlays through a **Portal**.
 - [x] FR-141 · Phase 3 · Smart positioning with collision detection and auto-flip.
 - [x] FR-142 · Phase 3 · **Focus trap** inside modals; restore focus to trigger on close.
@@ -108,9 +108,9 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-151 · Phase 3 · Label/description/error linked via `aria-describedby` and `aria-invalid`.
 - [x] FR-152 · Phase 3 · Live regions announce toasts and async status.
 - [x] FR-153 · Phase 3 · Minimum 44×44px touch targets on mobile.
-- [ ] FR-160 · Phase 3 · Unified `Field` wrapper: label, description, error message, required indicator. · Deferred Field
+- [x] FR-160 · Phase 3 · Unified `Field` wrapper: label, description, error message, required indicator.
 - [x] FR-161 · Phase 3 · Integration with React Hook Form (and/or TanStack Form) and schema validation (Zod).
-- [ ] FR-162 · Phase 3 · Custom inputs (Select, Combobox, Switch) support native `name` + hidden inputs for plain `<form>` and Server Actions. · Deferred with Select, Combobox and Switch per owner
+- [x] FR-162 · Phase 3 · Custom inputs (Select, Combobox, Switch) support native `name` + hidden inputs for plain `<form>` and Server Actions. Select and Switch through Radix, Combobox through its own hidden inputs.
 - [x] FR-163 · Phase 3 · Support form reset and default values.
 - [x] FR-170 · Phase 3 · All built-in strings (Close, Next, No results…) are translatable.
 - [x] FR-171 · Phase 3 · Locale-aware date and number formatting (Calendar, Date Picker).
@@ -154,41 +154,41 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P0 · Toast
 - Deferred P0 · Skeleton (owner deferred missing reference)
 - Deferred P0 · Spinner (owner deferred missing reference)
-- Deferred P1 · Combobox (owner deferred missing reference)
-- Deferred P1 · Slider (owner deferred missing reference)
-- Deferred P1 · Toggle (owner deferred missing reference)
+- [x] P1 · Combobox (design approved 24 December 2026, batch 3)
+- [x] P1 · Slider (design approved 24 December 2026, batch 5)
+- [x] P1 · Toggle (design approved 24 December 2026, batch 1)
 - [x] P1 · Toggle Group
 - [x] P1 · Input OTP
-- Deferred P1 · Calendar (owner deferred missing reference)
-- Deferred P1 · Date Picker (owner deferred missing reference)
-- Deferred P1 · Date Range Picker (owner deferred missing reference)
+- [x] P1 · Calendar (design approved 24 December 2026, batch 4)
+- [x] P1 · Date Picker (design approved 24 December 2026, batch 4)
+- [x] P1 · Date Range Picker (design approved 24 December 2026, batch 4)
 - [x] P1 · Button Group
 - [x] P1 · Icon Button
-- Deferred P1 · File Upload / Dropzone (owner deferred missing reference)
+- [x] P1 · File Upload / Dropzone (design approved 24 December 2026, batch 5)
 - [x] P1 · Table
 - [x] P1 · Alert
 - [x] P1 · Progress
 - [x] P1 · Typography
 - [x] P1 · Kbd
-- Deferred P1 · Empty State (owner deferred missing reference)
-- Deferred P1 · Alert Dialog (owner deferred missing reference)
-- Deferred P1 · Sheet (owner deferred missing reference)
+- [x] P1 · Empty State (design approved 24 December 2026, batch 1)
+- [x] P1 · Alert Dialog (design approved 24 December 2026, batch 2)
+- [x] P1 · Sheet (design approved 24 December 2026, batch 2)
 - [x] P1 · Drawer
-- Deferred P1 · Popover (owner deferred missing reference)
-- Deferred P1 · Hover Card (owner deferred missing reference)
-- Deferred P1 · Context Menu (owner deferred missing reference)
+- [x] P1 · Popover (design approved 24 December 2026, batch 2)
+- [x] P1 · Hover Card (design approved 24 December 2026, batch 2)
+- [x] P1 · Context Menu (design approved 24 December 2026, batch 2)
 - [x] P1 · Menubar
 - [x] P1 · Breadcrumb
-- Deferred P1 · Pagination (owner deferred missing reference)
+- [x] P1 · Pagination (design approved 24 December 2026, batch 1)
 - [x] P1 · Navigation Menu
 - [x] P1 · Sidebar
 - [x] P1 · Accordion
 - [x] P1 · Collapsible
-- Deferred P1 · Command (owner deferred missing reference)
+- [x] P1 · Command (design approved 24 December 2026, batch 3)
 - [x] P1 · Scroll Area
 - [x] P1 · Aspect Ratio
-- Deferred P1 · Resizable (owner deferred missing reference)
-- Deferred P1 · Field (owner deferred missing reference)
+- [x] P1 · Resizable (design approved 24 December 2026, batch 5)
+- [x] P1 · Field (design approved 24 December 2026, batch 1)
 
 ## Approved P0 verification
 

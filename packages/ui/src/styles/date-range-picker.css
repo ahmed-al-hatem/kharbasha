@@ -1,0 +1,23 @@
+@layer components {
+  .kh-range-panel {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-range-panel .kh-calendar {
+    border: 0;
+  }
+  .kh-range-presets {
+    border-inline-end: var(--stroke-thin) dashed var(--muted-foreground);
+  }
+  .kh-range-preset {
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .kh-range-preset:hover,
+  .kh-range-preset[aria-pressed="true"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    text-decoration: underline;
+  }
+}

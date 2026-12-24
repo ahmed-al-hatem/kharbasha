@@ -1,0 +1,8 @@
+@layer components {
+  .kh-field[data-invalid] .kh-label {
+    color: var(--foreground);
+  }
+  .kh-field-error svg {
+    flex-shrink: 0;
+  }
+}

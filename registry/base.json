@@ -18,53 +18,100 @@
   "registryDependencies": [],
   "files": [
     {
+      "path": "lib/date.ts",
+      "content": "/** Dates are ISO strings (YYYY-MM-DD) so they never shift with time zones. */\nexport type DateRange = { from?: string; to?: string };\n\nconst pad = (n: number) => String(n).padStart(2, \"0\");\n\nexport function toISODate(date: Date) {\n  return date.getUTCFullYear() + \"-\" + pad(date.getUTCMonth() + 1) + \"-\" + pad(date.getUTCDate());\n}\n\n/** Today in the user's own calendar day, as an ISO date. */\nexport function todayISO(now = new Date()) {\n  return now.getFullYear() + \"-\" + pad(now.getMonth() + 1) + \"-\" + pad(now.getDate());\n}\n\nexport function parseISODate(value: string) {\n  const [y, m, d] = value.split(\"-\").map(Number);\n  return new Date(Date.UTC(y, m - 1, d));\n}\n\nexport function addDays(value: string, days: number) {\n  const date = parseISODate(value);\n  date.setUTCDate(date.getUTCDate() + days);\n  return toISODate(date);\n}\n\n/** Moves by whole months and keeps the day inside the new month. */\nexport function addMonths(value: string, months: number) {\n  const date = parseISODate(value);\n  const day = date.getUTCDate();\n  date.setUTCDate(1);\n  date.setUTCMonth(date.getUTCMonth() + months);\n  const last = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();\n  date.setUTCDate(Math.min(day, last));\n  return toISODate(date);\n}\n\nexport const startOfMonth = (value: string) => value.slice(0, 8) + \"01\";\n\n/** 0 = Sunday … 6 = Saturday, from the locale where the browser knows it. */\nexport function weekStart(locale: string): number {\n  const info = new Intl.Locale(locale) as Intl.Locale & {\n    getWeekInfo?: () => { firstDay: number };\n    weekInfo?: { firstDay: number };\n  };\n  const firstDay = info.getWeekInfo?.().firstDay ?? info.weekInfo?.firstDay;\n  if (firstDay) return firstDay % 7;\n  const language = info.language;\n  if (language === \"ar\" || language === \"fa\") return 6;\n  return [\"US\", \"CA\", \"JP\", \"BR\", \"IL\", \"IN\"].includes(info.region ?? \"\") || !info.region ? 0 : 1;\n}\n\nexport function dayOfWeek(value: string) {\n  return parseISODate(value).getUTCDay();\n}\n\n/** Six-week grid of ISO dates for the month that holds `month`. */\nexport function monthGrid(month: string, firstDay: number) {\n  const first = startOfMonth(month);\n  const offset = (dayOfWeek(first) - firstDay + 7) % 7;\n  const start = addDays(first, -offset);\n  return Array.from({ length: 6 }, (_, week) =>\n    Array.from({ length: 7 }, (_, day) => addDays(start, week * 7 + day)),\n  );\n}\n\n/** Adds the Gregorian calendar and the chosen digits to a locale. */\nexport function calendarLocale(locale: string, digits: \"latn\" | \"arab\" = \"latn\") {\n  const base = new Intl.Locale(locale);\n  return new Intl.Locale(base.baseName, { calendar: \"gregory\", numberingSystem: digits }).toString();\n}\n\n/** Adds the chosen digits to a locale, for numbers outside dates. */\nexport function numberLocale(locale: string, digits: \"latn\" | \"arab\" = \"latn\") {\n  return new Intl.Locale(new Intl.Locale(locale).baseName, { numberingSystem: digits }).toString();\n}\n\nexport function formatISODate(\n  value: string,\n  locale: string,\n  options: Intl.DateTimeFormatOptions,\n) {\n  return new Intl.DateTimeFormat(locale, { timeZone: \"UTC\", ...options }).format(parseISODate(value));\n}\n\nexport const isBefore = (a: string, b: string) => a < b;\nexport const isBetween = (value: string, from?: string, to?: string) =>\n  Boolean(from && to && value > from && value < to);\n",
+      "released": [
+        "5c611cac3cf17d1f3c4ffd79de4422c8da6dfbe1c743d152e89d7d9b54fb9bcc"
+      ],
+      "type": "registry:lib"
+    },
+    {
       "path": "lib/form.ts",
       "content": "\"use client\";\n\nimport { zodResolver } from \"@hookform/resolvers/zod\";\nimport { useForm, type FieldValues, type UseFormProps } from \"react-hook-form\";\nimport type { ZodType } from \"zod\";\n\n/** Accept native field values, validate them and infer transformed submission data. */\nexport function useZodForm<Input extends FieldValues, Output>(\n  schema: ZodType<Output, Input>,\n  options: Omit<UseFormProps<Input, unknown, Output>, \"resolver\"> = {},\n) {\n  return useForm<Input, unknown, Output>({\n    ...options,\n    resolver: zodResolver<Input, unknown, Output>(schema),\n  });\n}\n",
+      "released": [
+        "5f6d4ba60a2d616f39090cee384708dffae86daa21e6655dd1c3e1174d8961eb"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "lib/format.ts",
       "content": "/** Explicit locale and UTC by default keep dates consistent through SSR hydration. */\nexport function formatDate(\n  value: Date | number,\n  locale: string,\n  options: Intl.DateTimeFormatOptions = {},\n) {\n  return new Intl.DateTimeFormat(locale, {\n    timeZone: \"UTC\",\n    ...options,\n  }).format(value);\n}\n\nexport function formatNumber(\n  value: number | bigint,\n  locale: string,\n  options?: Intl.NumberFormatOptions,\n) {\n  return new Intl.NumberFormat(locale, options).format(value);\n}\n",
+      "released": [
+        "6da4d193ff958190b99b0c2f3f8b309574f13eafcc7834cd256a635ff302f159"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "lib/locale.tsx",
-      "content": "\"use client\";\n\nimport { createContext, useContext, useMemo, type ReactNode } from \"react\";\n\nconst english = {\n  close: \"Close\",\n  loading: \"Loading\",\n  notification: \"Notification\",\n  notifications: \"Notifications ({hotkey})\",\n};\nexport type Messages = typeof english;\n\nconst arabic: Messages = {\n  close: \"إغلاق\",\n  loading: \"جارٍ التحميل\",\n  notification: \"تنبيه\",\n  notifications: \"التنبيهات ({hotkey})\",\n};\n\nconst LocaleContext = createContext({ locale: \"en\", messages: english });\n\nexport type LocaleProviderProps = {\n  locale: string;\n  messages?: Partial<Messages>;\n  children: ReactNode;\n};\n\n/** Language is independent of direction. Consumers can override each string. */\nexport function LocaleProvider({\n  locale,\n  messages,\n  children,\n}: LocaleProviderProps) {\n  const value = useMemo(() => {\n    const base = new Intl.Locale(locale).language === \"ar\" ? arabic : english;\n    return { locale, messages: { ...base, ...messages } };\n  }, [locale, messages]);\n  return (\n    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>\n  );\n}\n\nexport function useLocale() {\n  return useContext(LocaleContext);\n}\n",
+      "content": "\"use client\";\n\nimport { createContext, useContext, useMemo, type ReactNode } from \"react\";\n\nconst english = {\n  close: \"Close\",\n  loading: \"Loading\",\n  notification: \"Notification\",\n  notifications: \"Notifications ({hotkey})\",\n  optional: \"(optional)\",\n  pagination: \"Pagination\",\n  previous: \"Previous\",\n  next: \"Next\",\n  previousPage: \"Go to previous page\",\n  nextPage: \"Go to next page\",\n  morePages: \"More pages\",\n  search: \"Search\",\n  noResults: \"No results\",\n  add: \"Add “{value}”\",\n  remove: \"Remove {value}\",\n  select: \"Select…\",\n  previousMonth: \"Previous month\",\n  nextMonth: \"Next month\",\n  today: \"Today\",\n  clear: \"Clear\",\n  apply: \"Apply\",\n  pickDate: \"Pick a date\",\n  pickRange: \"Pick dates\",\n  dropFiles: \"Drop files here, or\",\n  browseFiles: \"choose from your device\",\n  fileLimit: \"Up to {size} each\",\n  fileTooLarge: \"{name} is larger than {size}\",\n  fileTypeRejected: \"{name} isn't an allowed file type\",\n  tooManyFiles: \"You can add up to {count} files\",\n  uploading: \"Uploading {name}\",\n  uploaded: \"{name} uploaded\",\n  uploadFailed: \"{name} didn't upload\",\n};\nexport type Messages = typeof english;\n\nconst arabic: Messages = {\n  close: \"إغلاق\",\n  loading: \"جارٍ التحميل\",\n  notification: \"تنبيه\",\n  notifications: \"التنبيهات ({hotkey})\",\n  optional: \"(اختياري)\",\n  pagination: \"ترقيم الصفحات\",\n  previous: \"السابق\",\n  next: \"التالي\",\n  previousPage: \"الصفحة السابقة\",\n  nextPage: \"الصفحة التالية\",\n  morePages: \"صفحات أخرى\",\n  search: \"بحث\",\n  noResults: \"ما في نتائج\",\n  add: \"أضف «{value}»\",\n  remove: \"شيل {value}\",\n  select: \"اختار…\",\n  previousMonth: \"الشهر السابق\",\n  nextMonth: \"الشهر التالي\",\n  today: \"اليوم\",\n  clear: \"امسح\",\n  apply: \"طبّق\",\n  pickDate: \"اختار تاريخ\",\n  pickRange: \"اختار المدة\",\n  dropFiles: \"اسحب الملفات لهون، أو\",\n  browseFiles: \"اختار من جهازك\",\n  fileLimit: \"لحد {size} للملف\",\n  fileTooLarge: \"{name} أكبر من {size}\",\n  fileTypeRejected: \"نوع {name} مو مسموح\",\n  tooManyFiles: \"فيك تضيف لحد {count} ملفات\",\n  uploading: \"عم يرفع {name}\",\n  uploaded: \"انرفع {name}\",\n  uploadFailed: \"ما انرفع {name}\",\n};\n\nconst LocaleContext = createContext({ locale: \"en\", messages: english });\n\nexport type LocaleProviderProps = {\n  locale: string;\n  messages?: Partial<Messages>;\n  children: ReactNode;\n};\n\n/** Language is independent of direction. Consumers can override each string. */\nexport function LocaleProvider({\n  locale,\n  messages,\n  children,\n}: LocaleProviderProps) {\n  const value = useMemo(() => {\n    const base = new Intl.Locale(locale).language === \"ar\" ? arabic : english;\n    return { locale, messages: { ...base, ...messages } };\n  }, [locale, messages]);\n  return (\n    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>\n  );\n}\n\nexport function useLocale() {\n  return useContext(LocaleContext);\n}\n",
+      "released": [
+        "0302f59852aff723178b6276713dd82c5bba896030f94b3115604b3b9b078566",
+        "4178b6ab37a3b025222823318c506a8d3912f0a1c114f0e0271096e5a241af14"
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "path": "lib/match.ts",
+      "content": "/** Folds case, Latin accents, Arabic short vowels and letter variants so search ignores them. */\nexport function normalizeText(value: string) {\n  return value\n    .normalize(\"NFKD\")\n    .replace(/[\\u0300-\\u036f\\u0610-\\u061a\\u064b-\\u065f\\u0670\\u0640]/g, \"\")\n    .replace(/[\\u0622\\u0623\\u0625\\u0671]/g, \"\\u0627\")\n    .replace(/\\u0649/g, \"\\u064a\")\n    .replace(/\\u0629/g, \"\\u0647\")\n    .toLocaleLowerCase();\n}\n\n/** True when every word of the query appears in the text or its keywords. */\nexport function matchesQuery(query: string, text: string, keywords: string[] = []) {\n  const words = normalizeText(query).split(/\\s+/).filter(Boolean);\n  if (words.length === 0) return true;\n  const haystack = normalizeText([text, ...keywords].join(\" \"));\n  return words.every((word) => haystack.includes(word));\n}\n",
+      "released": [
+        "dc0332951eeba7a801f9c499a59986b6c0395443d63b4cd5ebadf242b64f62ad"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "lib/utils.ts",
       "content": "import { clsx, type ClassValue } from \"clsx\";\nimport { extendTailwindMerge } from \"tailwind-merge\";\n\nconst merge = extendTailwindMerge({\n  extend: {\n    theme: {\n      text: [\"chip\",\"code\",\"mini\",\"dialog\",\"lead\",\"step\",\"chapter\",\"hero\",\"hero-compact\"],\n      shadow: [\"paper\",\"card\",\"small\",\"pressed\",\"dialog\",\"hover\",\"card-hover\",\"scene\"],\n      font: [\"hand\",\"text\",\"mono\"]\n    },\n  },\n});\n\nexport function cn(...values: ClassValue[]) {\n  return merge(clsx(values));\n}\n",
+      "released": [
+        "1a7d08aae16b760e5575f56085b85578318faaddba8e1559da1bdd413fe24a7e"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "providers/direction-provider.tsx",
       "content": "\"use client\"\n\nimport { Direction as RadixDirection } from \"radix-ui\"\nimport { useLayoutEffect } from \"react\"\nimport type { ReactNode } from \"react\"\n\nexport type Direction = \"ltr\" | \"rtl\"\nexport type DirectionProviderProps = { children: ReactNode; dir: Direction }\n\n/** Mount once at the app root. Document direction covers portals as well. */\nexport function DirectionProvider({ children, dir }: DirectionProviderProps) {\n  useLayoutEffect(() => {\n    const root = document.documentElement\n    const previous = root.getAttribute(\"dir\")\n    root.dir = dir\n    return () => {\n      if (previous === null) root.removeAttribute(\"dir\")\n      else root.dir = previous\n    }\n  }, [dir])\n\n  return <RadixDirection.Provider dir={dir}>{children}</RadixDirection.Provider>\n}\n\nexport function useDirection(dir?: Direction) {\n  return RadixDirection.useDirection(dir)\n}\n",
+      "released": [
+        "5044c61e82c0718a5414a5382ab99aaa413759aa50b7ddece8973414ceccd789"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "providers/index.ts",
       "content": "export { DirectionProvider, useDirection } from \"./direction-provider\"\nexport type { Direction, DirectionProviderProps } from \"./direction-provider\"\nexport { ThemeScript } from \"./theme-script\"\nexport { ThemeProvider, useTheme } from \"./theme-provider\"\nexport type { Theme, ResolvedTheme } from \"./theme\"\n",
+      "released": [
+        "fa1e5e36d20ba14a35bc327c0f8e3fa91acb9e724ad11e358a8e37e5018a4e1e"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "providers/theme-provider.tsx",
       "content": "\"use client\"\n\nimport { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from \"react\"\nimport type { ReactNode } from \"react\"\nimport { DARK_QUERY, parseTheme, THEME_KEY } from \"./theme\"\nimport type { ResolvedTheme, Theme } from \"./theme\"\n\ntype ThemeContextValue = {\n  theme: Theme\n  resolvedTheme: ResolvedTheme | null\n  setTheme: (theme: Theme) => void\n}\n\nconst ThemeContext = createContext<ThemeContextValue | null>(null)\n\nfunction readTheme(): Theme {\n  try {\n    return parseTheme(window.localStorage.getItem(THEME_KEY))\n  } catch {\n    return \"system\"\n  }\n}\n\nexport function ThemeProvider({ children }: { children: ReactNode }) {\n  const [theme, setChoice] = useState<Theme>(\"system\")\n  const [system, setSystem] = useState<ResolvedTheme | null>(null)\n  const resolvedTheme = theme === \"system\" ? system : theme\n\n  useLayoutEffect(() => {\n    const media = window.matchMedia?.(DARK_QUERY)\n    const syncSystem = () => setSystem(media?.matches ? \"dark\" : \"light\")\n    const syncStorage = (event: StorageEvent) => {\n      if (event.key === THEME_KEY || event.key === null) setChoice(readTheme())\n    }\n    setChoice(readTheme())\n    syncSystem()\n    media?.addEventListener(\"change\", syncSystem)\n    window.addEventListener(\"storage\", syncStorage)\n    return () => {\n      media?.removeEventListener(\"change\", syncSystem)\n      window.removeEventListener(\"storage\", syncStorage)\n    }\n  }, [])\n\n  useLayoutEffect(() => {\n    if (!resolvedTheme) return\n    const root = document.documentElement\n    root.classList.toggle(\"dark\", resolvedTheme === \"dark\")\n    root.style.colorScheme = resolvedTheme\n  }, [resolvedTheme])\n\n  const setTheme = useCallback((value: Theme) => {\n    setChoice(value)\n    try {\n      window.localStorage.setItem(THEME_KEY, value)\n    } catch {\n      // An explicit choice still works in memory when storage is blocked.\n    }\n  }, [])\n\n  const value = useMemo(() => ({ theme, resolvedTheme, setTheme }), [theme, resolvedTheme, setTheme])\n  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>\n}\n\nexport function useTheme() {\n  const context = useContext(ThemeContext)\n  if (!context) throw new Error(\"useTheme requires a ThemeProvider\")\n  return context\n}\n",
+      "released": [
+        "a1dd3956d1be71ec18c1e651906b7ff69272cb3fb5ce325fdb61ed7790a51855"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "providers/theme-script.tsx",
       "content": "import { DARK_QUERY, THEME_KEY } from \"./theme\"\n\n// Keep this parser-blocking script static. No user-controlled strings enter its body.\nconst bootstrap = `(function(){\nvar value, root=document.documentElement;\ntry {value=localStorage.getItem(\"${THEME_KEY}\")} catch {}\nvar dark=value===\"dark\" || (value!==\"light\" && !!window.matchMedia?.(\"${DARK_QUERY}\").matches);\nroot.classList.toggle(\"dark\", dark);\nroot.style.colorScheme=dark?\"dark\":\"light\";\n})();`\n\nexport function ThemeScript({ nonce }: { nonce?: string }) {\n  return <script nonce={nonce} dangerouslySetInnerHTML={{ __html: bootstrap }} />\n}\n",
+      "released": [
+        "9658d277aa8fbcbd49ec5681f63c47f68225821413a81c11ca5404fbc7cb306e"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "providers/theme.ts",
       "content": "export const THEME_KEY = \"kharbasha-theme\"\nexport const DARK_QUERY = \"(prefers-color-scheme: dark)\"\nexport type ResolvedTheme = \"light\" | \"dark\"\nexport type Theme = ResolvedTheme | \"system\"\n\nexport function parseTheme(value: string | null): Theme {\n  return value === \"dark\" || value === \"light\" ? value : \"system\"\n}\n",
+      "released": [
+        "096d71d8f57b1878720b0063b240fe1d641afed600b6fd013cffd33e08f714cc"
+      ],
       "type": "registry:lib"
     },
     {
       "path": "styles/fonts.ts",
       "content": "import '@fontsource/caveat/latin-600.css'\nimport '@fontsource/caveat/latin-700.css'\nimport '@fontsource-variable/shantell-sans'\nimport '@fontsource/jetbrains-mono/latin-400.css'\nimport '@fontsource/marhey/arabic-700.css'\nimport '@fontsource/noto-sans-arabic/arabic-400.css'\nimport '@fontsource/noto-sans-arabic/arabic-700.css'\n",
+      "released": [
+        "b89abd584eca8601fe4c79deffba7174f44cfd869fded55988af10f4e6ecf846"
+      ],
       "type": "registry:lib"
     },
     {

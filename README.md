@@ -6,7 +6,7 @@ Like [shadcn/ui](https://ui.shadcn.com), Kharbasha is **not a dependency**. A sm
 
 ![Kharbasha landing page in light mode](.github/readme/home-light.png)
 
-> **Version 0.2.2.** [![npm](https://img.shields.io/npm/v/kharbasha)](https://www.npmjs.com/package/kharbasha) Docs: **[kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev)**.
+> **Version 0.3.0.** [![npm](https://img.shields.io/npm/v/kharbasha)](https://www.npmjs.com/package/kharbasha) Docs: **[kharbasha.ahmadhatem.dev](https://kharbasha.ahmadhatem.dev)**.
 
 ## The name
 
@@ -14,7 +14,7 @@ Like [shadcn/ui](https://ui.shadcn.com), Kharbasha is **not a dependency**. A sm
 
 ## What you get
 
-- **37 components**: all 19 P0 essentials (Button, Input, Textarea, Label, Checkbox, Radio Group, Switch, Select, Card, Badge, Avatar, Separator, Dialog, Dropdown Menu, Tooltip, Tabs, Toast, Skeleton, Spinner) and 18 more (Accordion, Alert, Aspect Ratio, Breadcrumb, Button Group, Collapsible, Drawer, Icon Button, Input OTP, Kbd, Menubar, Navigation Menu, Progress, Scroll Area, Sidebar, Table, Toggle Group, Typography).
+- **54 components**: all 19 P0 essentials (Button, Input, Textarea, Label, Checkbox, Radio Group, Switch, Select, Card, Badge, Avatar, Separator, Dialog, Dropdown Menu, Tooltip, Tabs, Toast, Skeleton, Spinner) and 35 more (Accordion, Alert, Alert Dialog, Aspect Ratio, Breadcrumb, Button Group, Calendar, Collapsible, Combobox, Command, Context Menu, Date Picker, Date Range Picker, Drawer, Empty State, Field, File Upload, Hover Card, Icon Button, Input OTP, Kbd, Menubar, Navigation Menu, Pagination, Popover, Progress, Resizable, Scroll Area, Sheet, Sidebar, Slider, Table, Toggle, Toggle Group, Typography).
 - **Design tokens** as CSS variables and JSON: semantic colors that meet WCAG AA in light and dark themes, a spacing scale, paper radii and offset shadows.
 - **Four dark themes**: Midnight ink (the default), Chalkboard, Charcoal and stickies, and Mulberry ink. Or build your own from a few colors, with contrast corrected for you, on the docs site's Themes page. A theme script applies the light or dark choice before first paint.
 - **RTL from day one**: logical properties only, mirrored directional icons, a `DirectionProvider`, and Arabic fonts (Marhey and Noto Sans Arabic) that you can swap.

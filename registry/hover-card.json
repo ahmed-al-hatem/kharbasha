@@ -1,0 +1,24 @@
+{
+  "name": "hover-card",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.9.1"
+  ],
+  "registryDependencies": [
+    "base",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "components/hover-card.tsx",
+      "content": "\"use client\";\nimport { HoverCard as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport type { VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\nimport { useDirection } from \"../providers\";\nimport { popoverPanel } from \"./popover\";\n\nexport type HoverCardProps = ComponentProps<typeof Primitive.Root>;\nexport function HoverCardRoot({\n  openDelay = 500,\n  closeDelay = 300,\n  ...props\n}: HoverCardProps) {\n  return <Primitive.Root openDelay={openDelay} closeDelay={closeDelay} {...props} />;\n}\n\nexport type HoverCardContentProps = ComponentProps<typeof Primitive.Content> &\n  VariantProps<typeof popoverPanel> & {\n    portalContainer?: ComponentProps<typeof Primitive.Portal>[\"container\"];\n    /** The strip of tape that marks a preview. */\n    tape?: boolean;\n  };\n\n/** A preview only: keep anything people must reach elsewhere on the page too. */\nexport function HoverCardContent({\n  className,\n  variant,\n  size,\n  dir,\n  sideOffset = 8,\n  align = \"start\",\n  tape = true,\n  portalContainer,\n  forceMount,\n  children,\n  ...props\n}: HoverCardContentProps) {\n  const direction = useDirection(dir === \"rtl\" || dir === \"ltr\" ? dir : undefined);\n  return (\n    <Primitive.Portal container={portalContainer} forceMount={forceMount}>\n      <Primitive.Content\n        data-slot=\"hover-card-content\"\n        dir={direction}\n        sideOffset={sideOffset}\n        align={align}\n        forceMount={forceMount}\n        className={cn(popoverPanel({ variant, size }), \"kh-hover-card\", className)}\n        {...props}\n      >\n        {tape && <span className=\"kh-hover-card-tape\" aria-hidden=\"true\" />}\n        {children}\n      </Primitive.Content>\n    </Primitive.Portal>\n  );\n}\n\nexport const HoverCardTrigger = Primitive.Trigger;\n\nexport const HoverCard = Object.assign(HoverCardRoot, {\n  Root: HoverCardRoot,\n  Trigger: HoverCardTrigger,\n  Content: HoverCardContent,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/hover-card.css",
+      "content": "@layer components {\n  .kh-hover-card {\n    inline-size: calc(var(--space-16) * 5);\n  }\n  .kh-hover-card-tape {\n    position: absolute;\n    inset-block-start: calc(var(--space-3) * -1);\n    inset-inline-end: var(--space-6);\n    inline-size: var(--space-14);\n    block-size: var(--space-5);\n    background-color: var(--tape);\n    rotate: calc(var(--tilt-hover) * 6);\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

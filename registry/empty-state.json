@@ -1,0 +1,23 @@
+{
+  "name": "empty-state",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "radix-ui@1.9.1"
+  ],
+  "registryDependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "path": "components/empty-state.tsx",
+      "content": "import { Slot } from \"radix-ui\";\nimport type { ComponentPropsWithRef } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\n\nconst empty = cva(\n  \"kh-empty-state flex min-w-0 bg-card text-card-foreground font-text\",\n  {\n    variants: {\n      variant: {\n        page: \"flex-col items-center gap-3 px-6 py-8 text-center rounded-scene\",\n        inline: \"flex-row items-center gap-4 p-4 text-start rounded-mini\",\n      },\n    },\n    defaultVariants: { variant: \"page\" },\n  },\n);\n\nexport type EmptyStateProps = ComponentPropsWithRef<\"div\"> &\n  VariantProps<typeof empty>;\nexport function EmptyStateRoot({ variant, className, ...props }: EmptyStateProps) {\n  return (\n    <div\n      data-slot=\"empty-state\"\n      data-variant={variant ?? \"page\"}\n      className={cn(empty({ variant }), className)}\n      {...props}\n    />\n  );\n}\n\n/** The drawing slot: a taped sticky note that holds an Icon. Decorative. */\nexport function EmptyStateIcon({ className, ...props }: ComponentPropsWithRef<\"div\">) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-slot=\"empty-state-icon\"\n      className={cn(\n        \"kh-empty-state-icon relative grid shrink-0 place-items-center rounded-mini bg-accent text-accent-foreground shadow-small\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function EmptyStateTitle({\n  asChild,\n  className,\n  ...props\n}: ComponentPropsWithRef<\"h3\"> & { asChild?: boolean }) {\n  const Heading = asChild ? Slot.Root : \"h3\";\n  return (\n    <Heading\n      data-slot=\"empty-state-title\"\n      className={cn(\"m-0 font-hand text-2xl font-bold leading-tight rtl:leading-ar\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function EmptyStateDescription({\n  className,\n  ...props\n}: ComponentPropsWithRef<\"p\">) {\n  return (\n    <p\n      data-slot=\"empty-state-description\"\n      className={cn(\"m-0 max-w-prose text-sm text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function EmptyStateActions({\n  className,\n  ...props\n}: ComponentPropsWithRef<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty-state-actions\"\n      className={cn(\"flex flex-wrap items-center justify-center gap-3\", className)}\n      {...props}\n    />\n  );\n}\n\nexport const EmptyState = Object.assign(EmptyStateRoot, {\n  Root: EmptyStateRoot,\n  Icon: EmptyStateIcon,\n  Title: EmptyStateTitle,\n  Description: EmptyStateDescription,\n  Actions: EmptyStateActions,\n});\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/empty-state.css",
+      "content": "@layer components {\n  .kh-empty-state {\n    border: var(--stroke) dashed var(--muted-foreground);\n  }\n  .kh-empty-state-icon {\n    inline-size: var(--space-16);\n    block-size: var(--space-16);\n    border: var(--stroke) solid var(--border);\n    rotate: calc(var(--tilt-hover) * 4);\n  }\n  .kh-empty-state[data-variant=\"inline\"] .kh-empty-state-icon {\n    inline-size: var(--space-12);\n    block-size: var(--space-12);\n  }\n  .kh-empty-state-icon::before {\n    content: \"\";\n    position: absolute;\n    inset-block-start: calc(var(--space-2) * -1);\n    inline-size: var(--space-10);\n    block-size: var(--space-4);\n    background-color: var(--tape);\n    rotate: calc(var(--tilt-hover) * -5);\n  }\n  .kh-empty-state-icon svg {\n    inline-size: var(--icon-lg);\n    block-size: var(--icon-lg);\n  }\n  .kh-empty-state[data-variant=\"inline\"] .kh-empty-state-icon svg {\n    inline-size: var(--icon-md);\n    block-size: var(--icon-md);\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

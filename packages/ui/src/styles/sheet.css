@@ -1,0 +1,77 @@
+@layer components {
+  .kh-sheet {
+    position: fixed;
+    z-index: var(--z-modal);
+    overflow: auto;
+    border: 0 solid var(--border);
+    outline: none;
+  }
+  .kh-sheet:is([data-side="start"], [data-side="end"]) {
+    inset-block: 0;
+    inline-size: min(var(--dialog-width), calc(100% - var(--space-12)));
+  }
+  .kh-sheet[data-side="end"] {
+    inset-inline-end: 0;
+    border-inline-start-width: var(--stroke);
+    box-shadow: calc(var(--space-2) * -1) 0 0 var(--shadow-ink);
+  }
+  .kh-sheet[data-side="start"] {
+    inset-inline-start: 0;
+    border-inline-end-width: var(--stroke);
+    box-shadow: var(--space-2) 0 0 var(--shadow-ink);
+  }
+  [dir="rtl"].kh-sheet[data-side="end"] {
+    box-shadow: var(--space-2) 0 0 var(--shadow-ink);
+  }
+  [dir="rtl"].kh-sheet[data-side="start"] {
+    box-shadow: calc(var(--space-2) * -1) 0 0 var(--shadow-ink);
+  }
+  .kh-sheet:is([data-side="top"], [data-side="bottom"]) {
+    inset-inline: 0;
+    max-block-size: calc(100% - var(--space-12));
+  }
+  .kh-sheet[data-side="top"] {
+    inset-block-start: 0;
+    border-block-end-width: var(--stroke);
+    box-shadow: 0 var(--space-2) 0 var(--shadow-ink);
+  }
+  .kh-sheet[data-side="bottom"] {
+    inset-block-end: 0;
+    border-block-start-width: var(--stroke);
+    box-shadow: 0 calc(var(--space-2) * -1) 0 var(--shadow-ink);
+  }
+  .kh-sheet-tab {
+    display: none;
+  }
+  .kh-sheet:is([data-side="start"], [data-side="end"]) > .kh-sheet-tab {
+    display: block;
+    position: absolute;
+    inset-block-start: var(--space-5);
+    inline-size: var(--space-3);
+    block-size: var(--space-12);
+    background-color: var(--tape);
+  }
+  .kh-sheet[data-side="end"] > .kh-sheet-tab {
+    inset-inline-start: 0;
+  }
+  .kh-sheet[data-side="start"] > .kh-sheet-tab {
+    inset-inline-end: 0;
+  }
+  .kh-sheet-footer {
+    border-block-start: var(--stroke-thin) dashed var(--muted-foreground);
+  }
+  .kh-sheet-close:hover {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kh-sheet[data-state="open"] {
+      animation: kh-sheet-open var(--duration-slow) var(--ease-paper);
+    }
+  }
+  @keyframes kh-sheet-open {
+    from {
+      opacity: 0;
+    }
+  }
+}

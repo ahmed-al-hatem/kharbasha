@@ -1,0 +1,50 @@
+@layer components {
+  .kh-file-zone {
+    border: var(--stroke) dashed var(--muted-foreground);
+    transition: background-color var(--duration-fast) var(--ease-paper);
+  }
+  .kh-file-zone:hover:not([data-disabled]) {
+    border-color: var(--border);
+  }
+  .kh-file-zone[data-dragging] {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    border-style: solid;
+    border-color: var(--border);
+  }
+  .kh-file-zone[data-invalid] {
+    border-color: var(--destructive);
+  }
+  .kh-file-zone[data-disabled] {
+    color: var(--muted-foreground);
+  }
+  .kh-file-trigger:focus-visible {
+    outline: var(--focus-width) dashed var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+  .kh-file-icon {
+    border: var(--stroke) solid var(--border);
+    rotate: var(--tilt-hover);
+  }
+  .kh-file-item {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-file-item[data-status="error"] {
+    border-color: var(--destructive);
+    border-style: dashed;
+  }
+  .kh-file-preview {
+    border: var(--stroke-thin) solid var(--border);
+  }
+  .kh-file-remove:hover:not(:disabled) {
+    color: var(--destructive);
+  }
+  .kh-file-errors {
+    border: var(--stroke) solid var(--border);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kh-file-zone {
+      transition: none;
+    }
+  }
+}

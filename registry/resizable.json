@@ -1,0 +1,24 @@
+{
+  "name": "resizable",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react@1.94.0",
+    "react-resizable-panels@4.28.1"
+  ],
+  "registryDependencies": [
+    "base",
+    "icon"
+  ],
+  "files": [
+    {
+      "path": "components/resizable.tsx",
+      "content": "\"use client\";\nimport { GripVertical } from \"lucide-react\";\nimport { Group, Panel, Separator, type GroupProps, type PanelProps, type SeparatorProps } from \"react-resizable-panels\";\nimport { createContext, useContext } from \"react\";\nimport { cn } from \"../lib/utils\";\nimport { useDirection } from \"../providers\";\nimport { Icon } from \"./icon\";\n\nconst PageDirection = createContext<\"ltr\" | \"rtl\">(\"ltr\");\n\nexport type ResizablePanelGroupProps = Omit<GroupProps, \"dir\"> & { dir?: \"ltr\" | \"rtl\" };\n\n/**\n * Lays panels side by side or stacked, with handles between them.\n * Side by side panels always run left to right in source order, so dragging and\n * the arrow keys move the handle the way the pointer goes; the panels' content\n * keeps the page direction.\n */\nexport function ResizablePanelGroup({ className, dir, orientation = \"horizontal\", ...props }: ResizablePanelGroupProps) {\n  const direction = useDirection(dir);\n  return (\n    <PageDirection.Provider value={direction}>\n      <Group\n        data-slot=\"resizable-panel-group\"\n        orientation={orientation}\n        dir={orientation === \"horizontal\" ? \"ltr\" : direction}\n        className={cn(\"kh-resizable flex h-full w-full overflow-hidden rounded-paper bg-card\", className)}\n        {...props}\n      />\n    </PageDirection.Provider>\n  );\n}\n\nexport type ResizablePanelProps = PanelProps;\n\nexport function ResizablePanel({ className, children, ...props }: ResizablePanelProps) {\n  const direction = useContext(PageDirection);\n  return (\n    <Panel data-slot=\"resizable-panel\" className={cn(\"kh-resizable-panel h-full\", className)} {...props}>\n      <div dir={direction} className=\"h-full\">\n        {children}\n      </div>\n    </Panel>\n  );\n}\n\nexport type ResizableHandleProps = SeparatorProps & {\n  /** Shows a paper grip in the middle of the line. */\n  withHandle?: boolean;\n};\n\n/** Drag it, or focus it and use the arrow keys. Home and End move it to either limit, and Enter collapses a collapsible panel. */\nexport function ResizableHandle({ className, withHandle = true, ...props }: ResizableHandleProps) {\n  return (\n    <Separator\n      data-slot=\"resizable-handle\"\n      className={cn(\n        \"kh-resizable-handle group relative flex w-3 shrink-0 items-center justify-center outline-none\",\n        className,\n      )}\n      {...props}\n    >\n      <span aria-hidden className=\"kh-resizable-line pointer-events-none absolute\" />\n      {withHandle && (\n        <span aria-hidden className=\"kh-resizable-grip relative z-10 grid h-8 w-4 place-items-center rounded-sm bg-card text-muted-foreground shadow-small\">\n          <Icon icon={GripVertical} className=\"size-3\" />\n        </span>\n      )}\n    </Separator>\n  );\n}\n\nexport const Resizable = Object.assign(ResizablePanelGroup, {\n  Panel: ResizablePanel,\n  Handle: ResizableHandle,\n});\nexport { useDefaultLayout as useResizableLayout } from \"react-resizable-panels\";\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/resizable.css",
+      "content": "@layer components {\n  .kh-resizable {\n    border: var(--stroke) solid var(--border);\n  }\n  .kh-resizable-line {\n    inset-block: 0;\n    inset-inline-start: 50%;\n    border-inline-start: var(--stroke) dashed var(--muted-foreground);\n  }\n  .kh-resizable-handle[aria-orientation=\"horizontal\"] {\n    inline-size: 100%;\n    block-size: calc(var(--spacing) * 3);\n  }\n  .kh-resizable-handle[aria-orientation=\"horizontal\"] .kh-resizable-line {\n    inset-block: auto;\n    inset-inline: 0;\n    inset-block-start: 50%;\n    border-inline-start: 0;\n    border-block-start: var(--stroke) dashed var(--muted-foreground);\n  }\n  .kh-resizable-handle[aria-orientation=\"horizontal\"] .kh-resizable-grip {\n    rotate: 90deg;\n  }\n  .kh-resizable-grip {\n    border: var(--stroke) solid var(--border);\n  }\n  .kh-resizable-handle:hover .kh-resizable-line,\n  .kh-resizable-handle[data-separator=\"active\"] .kh-resizable-line {\n    border-style: solid;\n    border-color: var(--border);\n  }\n  .kh-resizable-handle:focus-visible .kh-resizable-grip {\n    outline: var(--focus-width) dashed var(--ring);\n    outline-offset: var(--focus-offset);\n  }\n  .kh-resizable-handle[data-separator=\"active\"] .kh-resizable-grip,\n  .kh-resizable-handle:active .kh-resizable-grip {\n    background-color: var(--primary);\n    color: var(--primary-foreground);\n  }\n  .kh-resizable-handle[aria-disabled=\"true\"] .kh-resizable-grip {\n    border-style: dashed;\n    box-shadow: none;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

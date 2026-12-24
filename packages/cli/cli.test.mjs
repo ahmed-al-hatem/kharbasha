@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import * as library from "../tokens/themes.mjs";
 import { generate } from "./generate.mjs";
-import { install, resolveItems } from "./install.mjs";
+import { fingerprint, install, resolveItems } from "./install.mjs";
 import { inlinedColors } from "./theme.mjs";
 
 const registry = generate();
@@ -381,6 +381,46 @@ test("a 0.1.0 project receives the colors and stylesheet it lacks", (t) => {
   assert.equal(read(styles + "tokens.css"), tokens);
   assert.equal(read("lib/utils.ts"), "local work");
   assert.equal(run("theme", "midnight").files, 0);
+});
+
+test("add updates shared files untouched since an earlier release and keeps edited ones", (t) => {
+  const { run, read, write } = app(t, "vite");
+  run("init", "--rtl");
+  // A project made with 0.2.2: its locale.tsx lacks the labels newer components use.
+  const old = readFileSync(
+    new URL("./fixtures/locale-0.2.2.tsx.txt", import.meta.url),
+    "utf8",
+  );
+  write("lib/locale.tsx", old.replaceAll("\n", "\r\n"));
+  const result = run("add", "pagination");
+  assert.deepEqual(result.updated, ["src/lib/locale.tsx"]);
+  assert.deepEqual(result.kept, []);
+  assert.match(read("lib/locale.tsx"), /previousPage: "Go to previous page"/);
+  assert.match(read("components/ui/pagination.tsx"), /messages\.previousPage/);
+  assert.equal(run("add", "pagination").files, 0);
+  // Edited copies are never replaced.
+  write("lib/locale.tsx", old.replace('close: "Close"', 'close: "Dismiss"'));
+  write("lib/utils.ts", read("lib/utils.ts").replaceAll("\n", "\r\n"));
+  const again = run("add", "pagination");
+  assert.deepEqual(again.updated, []);
+  assert.deepEqual(again.kept, ["src/lib/locale.tsx"]);
+  assert.match(read("lib/locale.tsx"), /"Dismiss"/);
+  assert.match(read("lib/utils.ts"), /\r\n/);
+});
+
+test("released fingerprints keep earlier copies and cover only shared source", () => {
+  const base = lookup("base");
+  const locale = base.files.find((f) => f.path === "lib/locale.tsx");
+  assert.ok(locale.released.length >= 2);
+  assert.ok(locale.released.includes(fingerprint(locale.content)));
+  for (const f of base.files)
+    assert.equal(Boolean(f.released), /\.tsx?$/.test(f.path), f.path);
+  for (const item of registry.filter((i) => i.name !== "base"))
+    assert.ok(item.files.every((f) => f.released === undefined), item.name);
+  assert.equal(
+    fingerprint('import { cn } from "../../lib/utils";\r\n'),
+    fingerprint('import { cn } from "../lib/utils";\n'),
+  );
 });
 
 test("theme reads tokens.css in linear time and ignores commented-out tokens", (t) => {

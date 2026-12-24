@@ -1,0 +1,25 @@
+{
+  "name": "popover",
+  "type": "registry:ui",
+  "dependencies": [
+    "class-variance-authority@0.7.1",
+    "lucide-react@1.94.0",
+    "radix-ui@1.9.1"
+  ],
+  "registryDependencies": [
+    "base",
+    "icon"
+  ],
+  "files": [
+    {
+      "path": "components/popover.tsx",
+      "content": "\"use client\";\nimport { Popover as Primitive } from \"radix-ui\";\nimport { X } from \"lucide-react\";\nimport type { ComponentProps } from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"../lib/utils\";\nimport { useLocale } from \"../lib/locale\";\nimport { useDirection } from \"../providers\";\nimport { Icon } from \"./icon\";\n\nexport const popoverPanel = cva(\n  \"kh-popover rounded-mini shadow-paper font-text text-dialog outline-none\",\n  {\n    variants: {\n      variant: {\n        paper: \"bg-popover text-popover-foreground\",\n        note: \"bg-accent text-accent-foreground\",\n      },\n      size: { sm: \"p-3\", md: \"p-4\", lg: \"p-6\" },\n    },\n    defaultVariants: { variant: \"paper\", size: \"md\" },\n  },\n);\n\nexport type PopoverContentProps = ComponentProps<typeof Primitive.Content> &\n  VariantProps<typeof popoverPanel> & {\n    portalContainer?: ComponentProps<typeof Primitive.Portal>[\"container\"];\n    /** Draws a tail toward the trigger. */\n    arrow?: boolean;\n  };\n\nexport function PopoverContent({\n  className,\n  variant,\n  size,\n  dir,\n  sideOffset = 8,\n  align = \"start\",\n  arrow = false,\n  portalContainer,\n  forceMount,\n  children,\n  ...props\n}: PopoverContentProps) {\n  const direction = useDirection(dir === \"rtl\" || dir === \"ltr\" ? dir : undefined);\n  return (\n    <Primitive.Portal container={portalContainer} forceMount={forceMount}>\n      <Primitive.Content\n        data-slot=\"popover-content\"\n        data-variant={variant ?? \"paper\"}\n        dir={direction}\n        sideOffset={sideOffset}\n        align={align}\n        forceMount={forceMount}\n        className={cn(popoverPanel({ variant, size }), className)}\n        {...props}\n      >\n        {children}\n        {arrow && <Primitive.Arrow className=\"kh-popover-arrow\" width={16} height={8} />}\n      </Primitive.Content>\n    </Primitive.Portal>\n  );\n}\n\n/** An icon button in the panel's inline-end corner that closes it. */\nexport function PopoverClose({\n  className,\n  children,\n  ...props\n}: ComponentProps<typeof Primitive.Close>) {\n  const { messages } = useLocale();\n  if (children || props.asChild)\n    return <Primitive.Close className={className} {...props}>{children}</Primitive.Close>;\n  return (\n    <Primitive.Close\n      aria-label={messages.close}\n      className={cn(\n        \"kh-popover-close absolute top-2 end-2 inline-grid size-touch-target cursor-pointer place-items-center rounded-mini text-current\",\n        className,\n      )}\n      {...props}\n    >\n      <Icon icon={X} />\n    </Primitive.Close>\n  );\n}\n\nexport const PopoverTrigger = Primitive.Trigger;\nexport const PopoverAnchor = Primitive.Anchor;\n\nexport const Popover = Object.assign(\n  function Popover(props: ComponentProps<typeof Primitive.Root>) {\n    return <Primitive.Root {...props} />;\n  },\n  {\n    Root: Primitive.Root,\n    Trigger: PopoverTrigger,\n    Anchor: PopoverAnchor,\n    Content: PopoverContent,\n    Close: PopoverClose,\n  },\n);\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/popover.css",
+      "content": "@layer components {\n  .kh-popover {\n    position: relative;\n    border: var(--stroke) solid var(--border);\n    z-index: var(--z-popover);\n    max-inline-size: min(var(--dialog-width), var(--radix-popover-content-available-width));\n    max-block-size: var(--radix-popover-content-available-height);\n  }\n  .kh-popover-arrow {\n    fill: var(--popover);\n    stroke: var(--border);\n    stroke-width: var(--stroke);\n  }\n  .kh-popover[data-variant=\"note\"] .kh-popover-arrow {\n    fill: var(--accent);\n  }\n  .kh-popover-close:hover {\n    background-color: var(--primary);\n    color: var(--primary-foreground);\n  }\n  @media (prefers-reduced-motion: no-preference) {\n    .kh-popover[data-state=\"open\"] {\n      animation: kh-popover-open var(--duration-normal) var(--ease-paper);\n    }\n  }\n  @keyframes kh-popover-open {\n    from {\n      opacity: 0;\n      transform: translateY(var(--space-1));\n    }\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

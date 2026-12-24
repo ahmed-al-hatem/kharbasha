@@ -18,7 +18,7 @@
 |---|---|
 | الاسم | Kharbasha (الاسم المبدئي في المرحلة 0 كان Nibfolio وتغيّر) |
 | النطاق | البدء بالمكوّنات ذات التصميم، واستكمال حالات وأحجام الـ16 ذات التصميم الجزئي |
-| المكوّنات الناقصة | مكوّنات P0 التسعة بُنيت بموافقة المالك (2026-12-21)، و17 من P1 ما زالت مؤجلة |
+| المكوّنات الناقصة | مكوّنات P0 التسعة بُنيت بموافقة المالك (2026-12-21)، و17 من P1 المؤجلة بُنيت بتصاميم أصلية بموافقة المالك (2026-12-24، القرارات 24 إلى 26) |
 | الخط العربي | Marhey + Noto Sans Arabic، قابل للتغيير لاحقاً |
 | الوضع الداكن | حبر الليل (midnight) افتراضياً، ومعه chalkboard وcharcoal وmulberry في `packages/tokens/themes.mjs`، مع فحص التباين (المالك، 2026-12-22) |
 | التباين | درجات دلالية متوافقة مع WCAG AA |
@@ -59,7 +59,7 @@ pnpm typecheck
 pnpm lint                              # يشمل scripts/check-styles.mjs
 pnpm test
 pnpm build
-# بناء tarball للـCLI (الناتج packages/cli/kharbasha-0.2.2.tgz):
+# بناء tarball للـCLI (الناتج packages/cli/kharbasha-0.3.0.tgz):
 pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 ```
 
@@ -82,7 +82,8 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
   و`init --theme`. القرارات 21 إلى 23 في `DECISIONS.md`. فحص Chromium وFirefox وWebKit: 0 مخالفات.
 - **`kharbasha@0.2.0` منشور على npm** (2026-12-22) من الوسم `v0.2.0` (`b0eff2e`)، ثم دُمج PR #10 في `main` (`f8bfa65`).
 - **`kharbasha@0.2.1` منشور على npm** (2026-12-22، تحديث المكتبات) من الوسم `v0.2.1` (`ce597f7`)، ثم دُمج PR #19 في `main` (`3f80200`).
-- **الإصدار 0.2.2 مجهَّز** (2026-12-24، بلا تغيير للمستخدمين، أول تجربة للنشر المؤتمت): يُنشر عند دمج المالك لـPR `Release 0.2.2` في `main`. التفاصيل في CHANGELOG.
+- **`kharbasha@0.2.2` منشور على npm** (2026-12-24، بلا تغيير للمستخدمين) من الوسم `v0.2.2` (`ae9be86`) عبر `release.yml` وtrusted publishing، أول نشر مؤتمت.
+- **الإصدار 0.3.0 مجهَّز** (2026-12-24، المكوّنات الـ17 المؤجلة، والمجموع 54): يُنشر عند دمج المالك لـPR `Release 0.3.0` في `main`. التفاصيل في CHANGELOG.
 - الترخيص: MIT (قرار المالك، 2026-12-21).
 - `handoff/` نُقل إلى `ahmed-al-hatem/kharbasha-handoff-archive` (خاص)، وحُذف من هنا (2026-12-21) دون إعادة كتابة التاريخ، فما زال في الـcommit `f4dfbb6`.
 - **`kharbasha@0.1.0` منشور على npm** (2026-12-21) مع provenance، عبر `release.yml` من الوسم `v0.1.0`.
@@ -95,6 +96,7 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - الأتمتة (2026-12-22): `dependabot.yml` (مجموعات أسبوعية إلى `dev`، أما PRs الأمنية فتُفتح إلى `main` دائماً) و`codeql.yml`،
   وCI يتحقق أن `registry/` مطابق للمصدر. الـactions مثبّتة على SHA. PR مجموعة `registry` من Dependabot يحتاج تشغيل
   `pnpm --filter kharbasha registry` ثم commit. لا تفعّل CodeQL default setup لأنه يتعارض مع الـworkflow.
+- **تحديث الملفات المشتركة** (2026-12-24): كل ملف `.ts`/`.tsx` في `registry/base.json` يحمل `released`، أي بصمات كل نسخة صدرت منه. `kharbasha add` يستبدل نسخة المشروع إذا طابقت بصمة منها (لم يعدّلها المستخدم)، ويُبقي المعدَّلة. القائمة تكبر فقط: `generate.mjs` يقرأ `registry/base.json` الحالي ويضيف بصمة النسخة الجديدة، فلا تحذف الملف ولا تعدّل القائمة يدوياً.
 - تحسين صغير لاحق: روابط preload للخطوط تتكرر مرتين في `<head>` (React يرفعها)، وهذا غير ضار.
 - الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 
