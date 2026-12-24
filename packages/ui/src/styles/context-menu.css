@@ -1,0 +1,6 @@
+@layer components {
+  .kh-context-panel {
+    max-inline-size: var(--radix-context-menu-content-available-width);
+    max-block-size: var(--radix-context-menu-content-available-height);
+  }
+}

@@ -1,0 +1,32 @@
+@layer components {
+  .kh-popover {
+    position: relative;
+    border: var(--stroke) solid var(--border);
+    z-index: var(--z-popover);
+    max-inline-size: min(var(--dialog-width), var(--radix-popover-content-available-width));
+    max-block-size: var(--radix-popover-content-available-height);
+  }
+  .kh-popover-arrow {
+    fill: var(--popover);
+    stroke: var(--border);
+    stroke-width: var(--stroke);
+  }
+  .kh-popover[data-variant="note"] .kh-popover-arrow {
+    fill: var(--accent);
+  }
+  .kh-popover-close:hover {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .kh-popover[data-state="open"] {
+      animation: kh-popover-open var(--duration-normal) var(--ease-paper);
+    }
+  }
+  @keyframes kh-popover-open {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-1));
+    }
+  }
+}

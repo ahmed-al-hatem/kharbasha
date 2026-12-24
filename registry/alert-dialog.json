@@ -1,0 +1,23 @@
+{
+  "name": "alert-dialog",
+  "type": "registry:ui",
+  "dependencies": [
+    "radix-ui@1.9.1"
+  ],
+  "registryDependencies": [
+    "base",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/alert-dialog.tsx",
+      "content": "\"use client\";\nimport { AlertDialog as Primitive } from \"radix-ui\";\nimport type { ComponentProps } from \"react\";\nimport { cn } from \"../lib/utils\";\nimport { useDirection } from \"../providers\";\nimport { buttonVariants } from \"./button\";\n\nexport type AlertDialogContentProps = ComponentProps<typeof Primitive.Content> & {\n  portalContainer?: ComponentProps<typeof Primitive.Portal>[\"container\"];\n  overlayClassName?: string;\n  /** A short stamp above the corner, such as \"Cannot be undone\". */\n  stamp?: string;\n};\n\n/** Confirms an action. No close icon and no outside click: only Cancel or the action. */\nexport function AlertDialogContent({\n  className,\n  dir,\n  stamp,\n  portalContainer,\n  overlayClassName,\n  forceMount,\n  children,\n  ...props\n}: AlertDialogContentProps) {\n  const direction = useDirection(dir === \"rtl\" || dir === \"ltr\" ? dir : undefined);\n  return (\n    <Primitive.Portal container={portalContainer} forceMount={forceMount}>\n      <Primitive.Overlay className={cn(\"kh-dialog-overlay\", overlayClassName)} />\n      <Primitive.Content\n        data-slot=\"alert-dialog-content\"\n        data-presentation=\"dialog\"\n        dir={direction}\n        className={cn(\n          \"kh-dialog kh-dialog-md kh-alert-dialog rounded-paper shadow-dialog bg-card text-card-foreground text-dialog\",\n          className,\n        )}\n        {...props}\n      >\n        {stamp && (\n          <span className=\"kh-alert-dialog-stamp\" aria-hidden=\"true\">\n            {stamp}\n          </span>\n        )}\n        {children}\n      </Primitive.Content>\n    </Primitive.Portal>\n  );\n}\n\nexport function AlertDialogTitle({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Title>) {\n  return (\n    <Primitive.Title\n      className={cn(\"m-0 font-hand text-2xl font-bold leading-tight rtl:leading-ar\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function AlertDialogDescription({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Description>) {\n  return (\n    <Primitive.Description\n      className={cn(\"my-3 text-muted-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function AlertDialogFooter({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\"mt-4 flex flex-wrap items-center justify-end gap-3\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function AlertDialogAction({\n  className,\n  destructive = true,\n  ...props\n}: ComponentProps<typeof Primitive.Action> & { destructive?: boolean }) {\n  return (\n    <Primitive.Action\n      className={cn(\n        buttonVariants({ variant: destructive ? \"destructive\" : \"primary\", size: \"sm\" }),\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function AlertDialogCancel({\n  className,\n  ...props\n}: ComponentProps<typeof Primitive.Cancel>) {\n  return (\n    <Primitive.Cancel\n      className={cn(buttonVariants({ variant: \"secondary\", size: \"sm\" }), className)}\n      {...props}\n    />\n  );\n}\n\nexport const AlertDialogTrigger = Primitive.Trigger;\n\nexport const AlertDialog = Object.assign(\n  function AlertDialog(props: ComponentProps<typeof Primitive.Root>) {\n    return <Primitive.Root {...props} />;\n  },\n  {\n    Root: Primitive.Root,\n    Trigger: AlertDialogTrigger,\n    Content: AlertDialogContent,\n    Title: AlertDialogTitle,\n    Description: AlertDialogDescription,\n    Footer: AlertDialogFooter,\n    Action: AlertDialogAction,\n    Cancel: AlertDialogCancel,\n  },\n);\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "styles/alert-dialog.css",
+      "content": "@layer components {\n  .kh-alert-dialog {\n    overflow: visible;\n  }\n  .kh-alert-dialog-stamp {\n    position: absolute;\n    inset-block-start: calc(var(--space-3) * -1);\n    inset-inline-start: var(--space-6);\n    padding: var(--space-1) var(--space-2);\n    border: var(--stroke-thin) solid var(--border);\n    border-radius: var(--radius-sm);\n    background-color: var(--destructive);\n    color: var(--destructive-foreground);\n    font-size: var(--text-xs);\n    font-weight: var(--font-weight-bold);\n    letter-spacing: var(--tracking-stamp);\n    text-transform: uppercase;\n    rotate: calc(var(--tilt-hover) * 4);\n  }\n  :lang(ar) .kh-alert-dialog-stamp,\n  [dir=\"rtl\"] .kh-alert-dialog-stamp {\n    letter-spacing: normal;\n  }\n}\n",
+      "type": "registry:style"
+    }
+  ]
+}

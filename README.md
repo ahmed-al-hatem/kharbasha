@@ -14,7 +14,7 @@ Like [shadcn/ui](https://ui.shadcn.com), Kharbasha is **not a dependency**. A sm
 
 ## What you get
 
-- **41 components**: all 19 P0 essentials (Button, Input, Textarea, Label, Checkbox, Radio Group, Switch, Select, Card, Badge, Avatar, Separator, Dialog, Dropdown Menu, Tooltip, Tabs, Toast, Skeleton, Spinner) and 22 more (Accordion, Alert, Aspect Ratio, Breadcrumb, Button Group, Collapsible, Drawer, Empty State, Field, Icon Button, Input OTP, Kbd, Menubar, Navigation Menu, Pagination, Progress, Scroll Area, Sidebar, Table, Toggle, Toggle Group, Typography).
+- **46 components**: all 19 P0 essentials (Button, Input, Textarea, Label, Checkbox, Radio Group, Switch, Select, Card, Badge, Avatar, Separator, Dialog, Dropdown Menu, Tooltip, Tabs, Toast, Skeleton, Spinner) and 27 more (Accordion, Alert, Alert Dialog, Aspect Ratio, Breadcrumb, Button Group, Collapsible, Context Menu, Drawer, Empty State, Field, Hover Card, Icon Button, Input OTP, Kbd, Menubar, Navigation Menu, Pagination, Popover, Progress, Scroll Area, Sheet, Sidebar, Table, Toggle, Toggle Group, Typography).
 - **Design tokens** as CSS variables and JSON: semantic colors that meet WCAG AA in light and dark themes, a spacing scale, paper radii and offset shadows.
 - **Four dark themes**: Midnight ink (the default), Chalkboard, Charcoal and stickies, and Mulberry ink. Or build your own from a few colors, with contrast corrected for you, on the docs site's Themes page. A theme script applies the light or dark choice before first paint.
 - **RTL from day one**: logical properties only, mirrored directional icons, a `DirectionProvider`, and Arabic fonts (Marhey and Noto Sans Arabic) that you can swap.
