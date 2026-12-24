@@ -95,6 +95,7 @@ pnpm --filter kharbasha build && (cd packages/cli && pnpm pack)
 - الأتمتة (2026-12-22): `dependabot.yml` (مجموعات أسبوعية إلى `dev`، أما PRs الأمنية فتُفتح إلى `main` دائماً) و`codeql.yml`،
   وCI يتحقق أن `registry/` مطابق للمصدر. الـactions مثبّتة على SHA. PR مجموعة `registry` من Dependabot يحتاج تشغيل
   `pnpm --filter kharbasha registry` ثم commit. لا تفعّل CodeQL default setup لأنه يتعارض مع الـworkflow.
+- **تحديث الملفات المشتركة** (2026-12-24): كل ملف `.ts`/`.tsx` في `registry/base.json` يحمل `released`، أي بصمات كل نسخة صدرت منه. `kharbasha add` يستبدل نسخة المشروع إذا طابقت بصمة منها (لم يعدّلها المستخدم)، ويُبقي المعدَّلة. القائمة تكبر فقط: `generate.mjs` يقرأ `registry/base.json` الحالي ويضيف بصمة النسخة الجديدة، فلا تحذف الملف ولا تعدّل القائمة يدوياً.
 - تحسين صغير لاحق: روابط preload للخطوط تتكرر مرتين في `<head>` (React يرفعها)، وهذا غير ضار.
 - الحزمة الوحيدة المعدّة للنشر على npm هي `kharbasha` (الـCLI). `@kharbasha/ui` و`@kharbasha/tokens` تبقيان `private`.
 
