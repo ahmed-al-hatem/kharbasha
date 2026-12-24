@@ -9,6 +9,7 @@ import {
 import { join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 import { argv } from "node:process";
+import { fingerprint, updatable } from "./install.mjs";
 
 const root = fileURLToPath(new URL("../ui/src/", import.meta.url));
 const ui = JSON.parse(readFileSync(join(root, "../package.json"), "utf8"));
@@ -33,6 +34,9 @@ function file(path, content = source(path)) {
   return {
     path,
     content,
+    /** Fingerprints of every released copy, so `add` can update untouched ones.
+     * @type {string[] | undefined} */
+    released: undefined,
     type: path.endsWith(".css")
       ? "registry:style"
       : path.startsWith("components/")
@@ -75,7 +79,19 @@ function entry(name, files) {
   };
 }
 
+// The committed base item keeps every fingerprint it has held, so the list only
+// grows: run the generator before each release commit, as CI already requires.
+const committedBase = fileURLToPath(new URL("../../registry/base.json", import.meta.url));
+/** @returns {Map<string, string[]>} */
+function releasedFingerprints() {
+  if (!existsSync(committedBase)) return new Map();
+  /** @type {{files: {path: string, released?: string[]}[]}} */
+  const item = JSON.parse(readFileSync(committedBase, "utf8"));
+  return new Map(item.files.map((f) => [f.path, f.released ?? []]));
+}
+
 export function generate() {
+  const history = releasedFingerprints();
   const base = entry("base", [
     ...[...sources("lib"), ...sources("providers"), "styles/fonts.ts"].map(
       (p) => file(p),
@@ -90,6 +106,14 @@ export function generate() {
         .trim() + "\n",
     ),
   ]);
+  for (const shared of base.files)
+    if (updatable(shared.path))
+      shared.released = [
+        ...new Set([
+          ...(history.get(shared.path) ?? []),
+          fingerprint(shared.content),
+        ]),
+      ].sort();
   const entries = [base];
   for (const path of sources("components")) {
     const name = posix.parse(path).name;

@@ -11,7 +11,7 @@ npx kharbasha@latest add button dialog
 
 The component registry ships inside this package, so no hosted registry or network call is needed beyond installing npm dependencies.
 
-The installer selects pnpm or Yarn by lockfile and otherwise uses npm. Add `--no-install` to print missing packages instead. It preserves existing project dependencies and component edits. Review conflicting local files when the installer reports them.
+The installer selects pnpm or Yarn by lockfile and otherwise uses npm. Add `--no-install` to print missing packages instead. It preserves existing project dependencies and component edits. Shared TypeScript files from `init` (`lib`, `providers` and `fonts.ts`) that you never changed are updated when a newer release needs them, and the installer lists them. Review conflicting local files when the installer reports them.
 
 ## Configure
 

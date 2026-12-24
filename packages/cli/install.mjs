@@ -5,6 +5,7 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, posix } from "node:path";
 import { execFileSync } from "node:child_process";
 import { platform } from "node:process";
@@ -45,6 +46,22 @@ export function resolveItems(requested, readItem) {
   requested.forEach(visit);
   return [...found.values()];
 }
+
+/** Matches the relative import specifiers that install rewrites for each project. */
+const relativeImport = /(\b(?:from|import)\s*['"])(\.[^'"]+)(['"])/g;
+
+/** Identifies a shared source file whatever the project's aliases or line endings,
+ * so an untouched copy from an earlier release can be told apart from local edits.
+ * @param {string} content */
+export function fingerprint(content) {
+  const text = content
+    .replaceAll("\r\n", "\n")
+    .replace(relativeImport, (_, prefix, _id, suffix) => prefix + "." + suffix);
+  return createHash("sha256").update(text).digest("hex");
+}
+
+/** Shared source files (not styles) that a newer release may replace when untouched. */
+export const updatable = (/** @type {string} */ path) => /\.tsx?$/.test(path);
 
 /** @param {string} root @param {string} path */
 function within(root, path) {
@@ -278,6 +295,8 @@ export function install(root, args, lookup, library) {
   const writes = new Map();
   /** @type {string[]} */
   const kept = [];
+  /** @type {string[]} */
+  const updated = [];
   /** Managed files this run may replace. Everything else is created only. */
   const replace = new Set();
   if (existing && changed) replace.add(configPath);
@@ -310,7 +329,7 @@ export function install(root, args, lookup, library) {
     '@import "./base.css";',
   ]);
   for (const item of items)
-    for (const { path, content } of item.files) {
+    for (const { path, content, released } of item.files) {
       if (switching && !path.endsWith(".css")) continue;
       const target = relocate(config, path);
       const dest = within(root, target);
@@ -321,7 +340,7 @@ export function install(root, args, lookup, library) {
         value = staticColors(value, tokens);
       if (/\.tsx?$/.test(path)) {
         value = value.replace(
-          /(\b(?:from|import)\s*['"])(\.[^'"]+)(['"])/g,
+          relativeImport,
           (_, prefix, id, suffix) => {
             const ref = relocate(config, posix.join(posix.dirname(path), id));
             return prefix + relative(target, ref) + suffix;
@@ -329,7 +348,17 @@ export function install(root, args, lookup, library) {
         );
       }
       if (existsSync(dest)) {
-        if (!switching && read(dest) !== value) kept.push(target);
+        const current = read(dest);
+        if (switching || current === value) continue;
+        const print = updatable(path) ? fingerprint(current) : null;
+        // Same source with other line endings: nothing to do.
+        if (print && print === fingerprint(value)) continue;
+        // An untouched copy from an earlier release: newer components need this one.
+        if (print && released?.includes(print)) {
+          replace.add(dest);
+          writes.set(dest, value);
+          updated.push(target);
+        } else kept.push(target);
       } else writes.set(dest, value);
     }
   const style = relocate(config, "styles/index.css");
@@ -397,6 +426,7 @@ export function install(root, args, lookup, library) {
   return {
     config,
     kept,
+    updated,
     depsNeeded,
     style,
     files: writes.size,
