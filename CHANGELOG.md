@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
+All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you have edited. Breaking changes list migration steps.
 
 ## 0.3.0 · 2026-12-24
 
@@ -24,10 +24,7 @@ Seventeen new components, so `kharbasha add` now offers 54. Components you alrea
 
 - `kharbasha add resizable` installs `react-resizable-panels` 4.28.1. The other new components need no new libraries.
 - The shared files gain `lib/date.ts` and `lib/match.ts`, and `lib/locale.tsx` gains the labels the new components use.
-
-### Upgrading a project made with 0.2.2 or earlier
-
-`kharbasha add` never replaces a file you already have, so it keeps your old `lib/locale.tsx` and reports it as a local edit. The new components then lack their labels and fail type checking. Before you add one of them, move your custom strings, if any, to the `messages` prop of `LocaleProvider`, delete `lib/locale.tsx` (under your `lib` alias) and run `kharbasha add` again. It writes the new file.
+- `kharbasha add` now updates a shared file from `init` (under `lib`, `providers` and `fonts.ts`) when your copy is exactly one that an earlier release wrote, and lists it as updated. A project made with 0.2.2 or earlier gets the new `lib/locale.tsx` this way the first time you add one of the new components. Copies you edited are kept as before; if you changed `lib/locale.tsx`, move your strings to the `messages` prop of `LocaleProvider`, delete the file and run `kharbasha add` again. Stylesheets are never replaced.
 
 ## 0.2.2 · 2026-12-24
 
