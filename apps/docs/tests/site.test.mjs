@@ -15,7 +15,7 @@ import {
   toQuery,
 } from "../app/themes/state.ts";
 test("each route has a real demo, source registry, props and usage", () => {
-  assert.equal(new Set(slugs).size, 41);
+  assert.equal(new Set(slugs).size, 46);
   for (const slug of slugs) {
     const doc = readFileSync("../../docs/" + slug + ".md", "utf8");
     assert.ok(doc.includes("|") && doc.includes("```"), slug);

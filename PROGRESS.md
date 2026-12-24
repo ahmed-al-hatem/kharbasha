@@ -1,6 +1,6 @@
 # Kharbasha · Delivery plan
 
-**Approved release scope** · all 19 P0 and 22 P1 components (41 in total, updated 24 December 2026). The owner approved designs for the remaining 17 P1 items on 24 December 2026; they ship in five batches (DECISIONS 24). For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
+**Approved release scope** · all 19 P0 and 27 P1 components (46 in total, updated 24 December 2026). The owner approved designs for the remaining 17 P1 items on 24 December 2026; they ship in five batches (DECISIONS 24). For mixed rows, check off only the approved subset. The requirement ledger below covers 45 P0 and 55 P1 functional rows plus four non-functional rows. The source brief remains unchanged.
 
 ## 0 · Discovery
 
@@ -87,10 +87,10 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-112 · Phase 3 · Progress
 - [x] FR-113 · Phase 3 · Typography components, Kbd
 - [x] FR-114 · Phase 3 · Empty State
-- [ ] FR-120 · Phase 3 · Alert Dialog · Deferred Alert Dialog
-- [x] FR-121 · Phase 3 · Sheet (side panel), Drawer (mobile bottom sheet) · Deferred Sheet
-- [ ] FR-122 · Phase 3 · Popover, Hover Card · Deferred Popover · Deferred Hover Card
-- [x] FR-123 · Phase 3 · Context Menu, Menubar · Deferred Context Menu
+- [x] FR-120 · Phase 3 · Alert Dialog
+- [x] FR-121 · Phase 3 · Sheet (side panel), Drawer (mobile bottom sheet)
+- [x] FR-122 · Phase 3 · Popover, Hover Card
+- [x] FR-123 · Phase 3 · Context Menu, Menubar
 - [x] FR-130 · Phase 3 · Breadcrumb, Pagination
 - [x] FR-131 · Phase 3 · Navigation Menu
 - [x] FR-132 · Phase 3 · Sidebar (collapsible, responsive)
@@ -171,12 +171,12 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P1 · Typography
 - [x] P1 · Kbd
 - [x] P1 · Empty State (design approved 24 December 2026, batch 1)
-- Deferred P1 · Alert Dialog (owner deferred missing reference)
-- Deferred P1 · Sheet (owner deferred missing reference)
+- [x] P1 · Alert Dialog (design approved 24 December 2026, batch 2)
+- [x] P1 · Sheet (design approved 24 December 2026, batch 2)
 - [x] P1 · Drawer
-- Deferred P1 · Popover (owner deferred missing reference)
-- Deferred P1 · Hover Card (owner deferred missing reference)
-- Deferred P1 · Context Menu (owner deferred missing reference)
+- [x] P1 · Popover (design approved 24 December 2026, batch 2)
+- [x] P1 · Hover Card (design approved 24 December 2026, batch 2)
+- [x] P1 · Context Menu (design approved 24 December 2026, batch 2)
 - [x] P1 · Menubar
 - [x] P1 · Breadcrumb
 - [x] P1 · Pagination (design approved 24 December 2026, batch 1)

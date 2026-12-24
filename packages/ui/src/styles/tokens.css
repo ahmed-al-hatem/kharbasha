@@ -37,6 +37,11 @@
 @import "./toggle.css";
 @import "./empty-state.css";
 @import "./pagination.css";
+@import "./popover.css";
+@import "./hover-card.css";
+@import "./alert-dialog.css";
+@import "./sheet.css";
+@import "./context-menu.css";
 @source "../components";
 @source "../lib";
 @layer base {

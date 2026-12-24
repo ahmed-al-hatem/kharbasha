@@ -1,0 +1,14 @@
+@layer components {
+  .kh-hover-card {
+    inline-size: calc(var(--space-16) * 5);
+  }
+  .kh-hover-card-tape {
+    position: absolute;
+    inset-block-start: calc(var(--space-3) * -1);
+    inset-inline-end: var(--space-6);
+    inline-size: var(--space-14);
+    block-size: var(--space-5);
+    background-color: var(--tape);
+    rotate: calc(var(--tilt-hover) * 6);
+  }
+}
