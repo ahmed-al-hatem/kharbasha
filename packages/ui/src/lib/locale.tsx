@@ -19,6 +19,13 @@ const english = {
   add: "Add “{value}”",
   remove: "Remove {value}",
   select: "Select…",
+  previousMonth: "Previous month",
+  nextMonth: "Next month",
+  today: "Today",
+  clear: "Clear",
+  apply: "Apply",
+  pickDate: "Pick a date",
+  pickRange: "Pick dates",
 };
 export type Messages = typeof english;
 
@@ -39,6 +46,13 @@ const arabic: Messages = {
   add: "أضف «{value}»",
   remove: "شيل {value}",
   select: "اختار…",
+  previousMonth: "الشهر السابق",
+  nextMonth: "الشهر التالي",
+  today: "اليوم",
+  clear: "امسح",
+  apply: "طبّق",
+  pickDate: "اختار تاريخ",
+  pickRange: "اختار المدة",
 };
 
 const LocaleContext = createContext({ locale: "en", messages: english });

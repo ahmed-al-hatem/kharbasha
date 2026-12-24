@@ -79,7 +79,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [ ] FR-101 · Phase 3 · Slider · Deferred Slider
 - [x] FR-102 · Phase 3 · Toggle, Toggle Group
 - [x] FR-103 · Phase 3 · Input OTP
-- [ ] FR-104 · Phase 3 · Calendar, Date Picker, Date Range Picker · Deferred Calendar · Deferred Date Picker · Deferred Date Range Picker
+- [x] FR-104 · Phase 3 · Calendar, Date Picker, Date Range Picker
 - [x] FR-105 · Phase 3 · Button Group, Icon Button
 - [ ] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove) · Deferred File Upload / Dropzone
 - [x] FR-110 · Phase 3 · Table (basic)
@@ -159,9 +159,9 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P1 · Toggle (design approved 24 December 2026, batch 1)
 - [x] P1 · Toggle Group
 - [x] P1 · Input OTP
-- Deferred P1 · Calendar (owner deferred missing reference)
-- Deferred P1 · Date Picker (owner deferred missing reference)
-- Deferred P1 · Date Range Picker (owner deferred missing reference)
+- [x] P1 · Calendar (design approved 24 December 2026, batch 4)
+- [x] P1 · Date Picker (design approved 24 December 2026, batch 4)
+- [x] P1 · Date Range Picker (design approved 24 December 2026, batch 4)
 - [x] P1 · Button Group
 - [x] P1 · Icon Button
 - Deferred P1 · File Upload / Dropzone (owner deferred missing reference)

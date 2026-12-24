@@ -1,0 +1,81 @@
+@layer components {
+  .kh-calendar {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-calendar-nav {
+    border: var(--stroke) solid var(--border);
+  }
+  .kh-calendar-nav:disabled {
+    border-style: dashed;
+    box-shadow: none;
+    color: var(--muted-foreground);
+  }
+  .kh-day {
+    border: var(--stroke) solid transparent;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .kh-day:not(:disabled):hover {
+    border-color: var(--border);
+    border-style: dashed;
+  }
+  .kh-day[data-outside] {
+    color: var(--muted-foreground);
+  }
+  .kh-day[aria-current="date"] {
+    border-color: var(--border);
+    border-style: dashed;
+    border-radius: var(--radius-circle);
+  }
+  .kh-day:disabled {
+    color: var(--muted-foreground);
+    text-decoration: line-through;
+  }
+  /* Shared by Date Picker and Date Range Picker. */
+  .kh-date-content {
+    z-index: var(--z-popover);
+  }
+  .kh-date-trigger {
+    border-width: var(--stroke);
+    border-style: solid;
+  }
+  .kh-date-trigger:enabled:hover {
+    border-color: var(--ring);
+  }
+  .kh-date-trigger:enabled:active,
+  .kh-date-trigger[data-state="open"] {
+    outline: var(--stroke) solid var(--ring);
+  }
+  .kh-date-trigger[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+  .kh-calendar-footer {
+    border-block-start: var(--stroke-thin) dashed var(--muted-foreground);
+  }
+}
+@layer utilities {
+  .kh-day[data-selected] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--border);
+    border-style: solid;
+    border-radius: var(--radius-mini);
+    box-shadow: var(--shadow-small);
+    font-weight: var(--font-weight-bold);
+  }
+  .kh-day[data-range-middle] {
+    background-color: var(--hl);
+    border-radius: 0;
+  }
+  .kh-day[data-range-start]:not([data-range-end]) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    box-shadow: none;
+  }
+  .kh-day[data-range-end]:not([data-range-start]) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    box-shadow: none;
+  }
+}
