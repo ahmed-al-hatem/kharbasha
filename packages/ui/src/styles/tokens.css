@@ -46,6 +46,9 @@
 @import "./combobox.css";
 @import "./calendar.css";
 @import "./date-range-picker.css";
+@import "./slider.css";
+@import "./resizable.css";
+@import "./file-upload.css";
 @source "../components";
 @source "../lib";
 @layer base {

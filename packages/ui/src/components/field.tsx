@@ -17,6 +17,8 @@ import { Icon } from "./icon";
 
 type FieldState = {
   id: string;
+  /** Id of the FieldLabel, for controls that a native label can't name. */
+  labelId: string;
   descriptionId: string;
   errorId: string;
   invalid: boolean;
@@ -60,6 +62,7 @@ export function FieldRoot({
   const id = controlId ?? "kh-field" + auto.replace(/:/g, "");
   const state: FieldState = {
     id,
+    labelId: id + "-label",
     descriptionId: id + "-description",
     errorId: id + "-error",
     invalid: Boolean(invalid) || Boolean(error),
@@ -94,6 +97,7 @@ export function FieldLabel({ optional, children, ...props }: FieldLabelProps) {
   return (
     <Label
       htmlFor={field?.id}
+      id={field?.labelId}
       required={field?.required}
       disabled={field?.disabled}
       {...props}

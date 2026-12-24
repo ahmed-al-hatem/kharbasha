@@ -76,12 +76,12 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 ### P1
 
 - [x] FR-100 · Phase 3 · Combobox (searchable; multi-select optional)
-- [ ] FR-101 · Phase 3 · Slider · Deferred Slider
+- [x] FR-101 · Phase 3 · Slider
 - [x] FR-102 · Phase 3 · Toggle, Toggle Group
 - [x] FR-103 · Phase 3 · Input OTP
 - [x] FR-104 · Phase 3 · Calendar, Date Picker, Date Range Picker
 - [x] FR-105 · Phase 3 · Button Group, Icon Button
-- [ ] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove) · Deferred File Upload / Dropzone
+- [x] FR-106 · Phase 3 · File Upload / Dropzone (drag & drop, paste, preview, remove)
 - [x] FR-110 · Phase 3 · Table (basic)
 - [x] FR-111 · Phase 3 · Alert
 - [x] FR-112 · Phase 3 · Progress
@@ -96,7 +96,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] FR-132 · Phase 3 · Sidebar (collapsible, responsive)
 - [x] FR-133 · Phase 3 · Accordion, Collapsible
 - [x] FR-134 · Phase 3 · Command (⌘K palette)
-- [x] FR-135 · Phase 3 · Scroll Area, Aspect Ratio, Resizable · Deferred Resizable
+- [x] FR-135 · Phase 3 · Scroll Area, Aspect Ratio, Resizable
 - [x] FR-140 · Phase 3 · Render overlays through a **Portal**.
 - [x] FR-141 · Phase 3 · Smart positioning with collision detection and auto-flip.
 - [x] FR-142 · Phase 3 · **Focus trap** inside modals; restore focus to trigger on close.
@@ -155,7 +155,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - Deferred P0 · Skeleton (owner deferred missing reference)
 - Deferred P0 · Spinner (owner deferred missing reference)
 - [x] P1 · Combobox (design approved 24 December 2026, batch 3)
-- Deferred P1 · Slider (owner deferred missing reference)
+- [x] P1 · Slider (design approved 24 December 2026, batch 5)
 - [x] P1 · Toggle (design approved 24 December 2026, batch 1)
 - [x] P1 · Toggle Group
 - [x] P1 · Input OTP
@@ -164,7 +164,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P1 · Date Range Picker (design approved 24 December 2026, batch 4)
 - [x] P1 · Button Group
 - [x] P1 · Icon Button
-- Deferred P1 · File Upload / Dropzone (owner deferred missing reference)
+- [x] P1 · File Upload / Dropzone (design approved 24 December 2026, batch 5)
 - [x] P1 · Table
 - [x] P1 · Alert
 - [x] P1 · Progress
@@ -187,7 +187,7 @@ Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` at each implemen
 - [x] P1 · Command (design approved 24 December 2026, batch 3)
 - [x] P1 · Scroll Area
 - [x] P1 · Aspect Ratio
-- Deferred P1 · Resizable (owner deferred missing reference)
+- [x] P1 · Resizable (design approved 24 December 2026, batch 5)
 - [x] P1 · Field (design approved 24 December 2026, batch 1)
 
 ## Approved P0 verification

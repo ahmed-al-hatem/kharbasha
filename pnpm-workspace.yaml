@@ -5,3 +5,5 @@ allowBuilds:
   esbuild: true
   '@parcel/watcher': false
   sharp: true
+minimumReleaseAgeExclude:
+  - react-resizable-panels@4.28.1

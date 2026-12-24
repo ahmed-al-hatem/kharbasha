@@ -69,6 +69,11 @@ export function calendarLocale(locale: string, digits: "latn" | "arab" = "latn")
   return new Intl.Locale(base.baseName, { calendar: "gregory", numberingSystem: digits }).toString();
 }
 
+/** Adds the chosen digits to a locale, for numbers outside dates. */
+export function numberLocale(locale: string, digits: "latn" | "arab" = "latn") {
+  return new Intl.Locale(new Intl.Locale(locale).baseName, { numberingSystem: digits }).toString();
+}
+
 export function formatISODate(
   value: string,
   locale: string,

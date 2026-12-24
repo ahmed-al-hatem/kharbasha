@@ -26,6 +26,15 @@ const english = {
   apply: "Apply",
   pickDate: "Pick a date",
   pickRange: "Pick dates",
+  dropFiles: "Drop files here, or",
+  browseFiles: "choose from your device",
+  fileLimit: "Up to {size} each",
+  fileTooLarge: "{name} is larger than {size}",
+  fileTypeRejected: "{name} isn't an allowed file type",
+  tooManyFiles: "You can add up to {count} files",
+  uploading: "Uploading {name}",
+  uploaded: "{name} uploaded",
+  uploadFailed: "{name} didn't upload",
 };
 export type Messages = typeof english;
 
@@ -53,6 +62,15 @@ const arabic: Messages = {
   apply: "طبّق",
   pickDate: "اختار تاريخ",
   pickRange: "اختار المدة",
+  dropFiles: "اسحب الملفات لهون، أو",
+  browseFiles: "اختار من جهازك",
+  fileLimit: "لحد {size} للملف",
+  fileTooLarge: "{name} أكبر من {size}",
+  fileTypeRejected: "نوع {name} مو مسموح",
+  tooManyFiles: "فيك تضيف لحد {count} ملفات",
+  uploading: "عم يرفع {name}",
+  uploaded: "انرفع {name}",
+  uploadFailed: "ما انرفع {name}",
 };
 
 const LocaleContext = createContext({ locale: "en", messages: english });
