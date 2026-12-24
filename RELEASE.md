@@ -1,7 +1,42 @@
-# الخطوات المتبقية للإصدار العام
+# الإصدارات
 
-كل خطوة رئيسية أدناه تحتاج **موافقة منفصلة من المالك**. لم يُنفَّذ منها شيء بعد.
-آخر تحديث: 2026-12-21.
+آخر تحديث: 2026-12-22.
+
+## طريقة الإصدار (مؤتمتة منذ 2026-12-22)
+
+كل شيء يمرّ على `dev` أولاً ثم `main`، كالعادة. المالك يدمج PR-ين، ودمج `main` هو الموافقة على النشر. الباقي آلي.
+
+1. **Claude Code:** `/release patch` أو `minor` أو `major` (الـskill في `.claude/skills/release`). ينطلق من `origin/dev`،
+   ويرفع `version` في `packages/cli` وأماكن عرضه (README والصفحة الرئيسية للموقع وقالب البلاغ وCLAUDE.md) عبر
+   `scripts/release.mjs`، ويكتب قسم الإصدار في CHANGELOG من الـcommits منذ آخر وسم، ويشغّل registry وtypecheck وlint
+   وtest وbuild و`npm pack --dry-run`، ثم يفتح PR من `chore/release-X.Y.Z` إلى `dev` ويتوقف.
+2. **المالك:** يدمج PR التجهيز في `dev` (معاينة Vercel تعرضه). لا ينشر شيئاً.
+3. **Claude Code:** `/release` بلا وسيط. يتحقق أن `dev` فيه إصدار غير منشور، وأن CHANGELOG مطابق، وأن CI ناجح، ثم يفتح
+   PR من `dev` إلى `main` بعنوان `Release X.Y.Z` ويتوقف.
+4. **المالك:** يدمجه بـ**Create a merge commit** (الـruleset يتطلب نجاح `checks`). هذا هو النشر.
+5. **`.github/workflows/release.yml` عند كل push إلى `main`:**
+   - `plan`: يقرأ الإصدار، ويسأل npm إن كان منشوراً، ويتحقق من الوسم والـGitHub Release. أي دمج عادي بلا رفع إصدار
+     لا يفعل شيئاً.
+   - `publish` (بيئة `npm`): typecheck وlint وtest وbuild و`npm pack --dry-run`، ثم `npm publish --provenance` عبر
+     trusted publishing (OIDC، بلا token).
+   - `github`: ينشئ الوسم `vX.Y.Z` على commit الدمج في `main`، وGitHub Release من قسم CHANGELOG.
+   - لا يكتب على `dev` ولا `main`. Vercel ينشر الموقع من `main` في الوقت نفسه، فقد يعرض الإصدار الجديد قبل وصوله
+     إلى npm بدقيقة أو اثنتين.
+6. إعادة تشغيل الـworkflow آمنة: كل خطوة تتخطى ما هو موجود، فلا نشر مرتين.
+
+**`main` و`dev` بعد الإصدار:** يبقى في `main` commit دمج ليس في `dev`، وهذا طبيعي ولا يحتاج مزامنة. إن دخل `main`
+شيء مباشرة (مثل PR أمني من Dependabot)، يُفتح PR من `main` إلى `dev` قبل الإصدار التالي.
+
+**مسار يدوي احتياطي:** دفع الوسم `vX.Y.Z` يدوياً يشغّل الـworkflow نفسه (ينشر إن لم يكن منشوراً، وينشئ الـRelease)،
+بشرط أن يطابق الوسم `version` في `packages/cli`.
+
+**ثوابت لا تتغير بلا إعادة إعداد على npmjs.com:** اسم الملف `release.yml` واسم البيئة `npm`، لأن الـtrusted publisher
+على npm مربوط بهما.
+
+**إعدادات المالك في GitHub (Settings ← Environments ← `npm`):** إن كان فيها Required reviewer فسيطلب كل نشر موافقة
+إضافية بعد دمج `main`. وإن كانت "Deployment branches and tags" مقيّدة بالوسوم فقط، يُضاف `main`.
+
+# سجل الخطوات السابقة
 
 ## 0. قبل أي خطوة عامة
 - [x] **الترخيص: MIT** (قرار المالك، 2026-12-21). ملف `LICENSE` في الجذر وداخل `packages/cli`، وحقل `license` = `MIT` في كل `package.json`. الخطوط مرخّصة بـSIL OFL 1.1، ونصوص تراخيصها في `apps/docs/public/fonts/`.
@@ -22,8 +57,8 @@
 ### خطوات المالك (مرة واحدة، على npmjs.com وGitHub)
 - [ ] حساب npm مع **2FA** مفعّل.
 - [ ] إنشاء **Environment** باسم `npm` في GitHub (Settings ← Environments)، ويُفضَّل إضافة نفسك كـ"Required reviewer" ليتطلب كل نشر موافقتك.
-- [ ] النشر الأول: أنشئ في npm **Granular Access Token** بصلاحية Read and write، مقيّداً بأقصر مدة. احفظه كـsecret اسمه `NPM_TOKEN` في بيئة `npm` فقط. **لا تكتبه في المحادثة أو في أي ملف.**
-- [ ] بعد النشر الأول: فعّل **Trusted Publishing** في إعدادات الحزمة على npmjs.com (GitHub Actions، المستودع `ahmed-al-hatem/kharbasha`، الملف `release.yml`، البيئة `npm`)، ثم احذف الـtoken والـsecret.
+- [x] النشر الأول: أنشئ في npm **Granular Access Token** بصلاحية Read and write، مقيّداً بأقصر مدة. احفظه كـsecret اسمه `NPM_TOKEN` في بيئة `npm` فقط. **لا تكتبه في المحادثة أو في أي ملف.**
+- [x] بعد النشر الأول: فعّل **Trusted Publishing** في إعدادات الحزمة على npmjs.com (GitHub Actions، المستودع `ahmed-al-hatem/kharbasha`، الملف `release.yml`، البيئة `npm`)، ثم احذف الـtoken والـsecret. فعله المالك في 2026-12-22 (انظر تسلسل الإصدار).
 
 ### تسلسل الإصدار
 - [x] PR #4 دُمج في `dev`، وCI نجح على `f71e60c`.
@@ -31,7 +66,7 @@
 - [x] الوسم `v0.1.0` على `f71e60c`. أنشأه المالك، لأن الجلسة ممنوعة من إنشاء الوسوم. شغّل `release.yml` (run 50869436849) بعد موافقة المالك، ونجحت كل الخطوات.
 - [x] **`kharbasha@0.1.0` منشور على npm** (`latest`)، مع provenance (SLSA v1). الـintegrity مطابق للتجربة الجافة المحلية.
 - [x] `npx kharbasha@0.1.0 init` ثم `add button dialog select` من npm مباشرة، في مشروعين جديدين (Next.js وVite): البناء ناجح، والثيم والوضع الداكن وRTL وDialog وSelect تعمل، وaxe 0، وأخطاء console 0.
-- [ ] **المالك:** تفعيل Trusted Publishing على npm (`ahmed-al-hatem/kharbasha`، `release.yml`، البيئة `npm`)، ثم Publishing access = "Require 2FA and disallow tokens"، ثم حذف الـtoken من npm والـsecret `NPM_TOKEN` من GitHub.
+- [x] **المالك (2026-12-22):** فعّل Trusted Publishing على npm (`ahmed-al-hatem/kharbasha`، `release.yml`، البيئة `npm`)، وضبط Publishing access على "Require two-factor authentication and disallow bypass 2fa tokens"، وحذف الـtoken من npm والـsecret `NPM_TOKEN` من بيئة `npm` في GitHub (حسب كلامه، لم تتحقق منه الجلسة). بعدها حُذف `NODE_AUTH_TOKEN` من `release.yml`، فالنشر صار عبر OIDC فقط. أول إصدار بعد هذا التغيير يثبت أنه يعمل.
 - [ ] دمج `dev` في `main` لتحديث نصوص الموقع إلى `npx kharbasha@latest`.
 - [ ] GitHub Release للوسم `v0.1.0` بمحتوى `CHANGELOG.md`، يُنشأ من واجهة GitHub.
 
@@ -66,6 +101,6 @@
 ## 6. الإصدار 0.2.1 (تحديث المكتبات)
 - [x] `version` = 0.2.1 في `packages/cli`، وCHANGELOG والموقع وREADME محدّثة (2026-12-22).
 - [x] الفحص على Chromium وFirefox وWebKit، وتجربة الحزمة في مشاريع جديدة ومشروع من 0.2.0. التفاصيل في `QA.md`.
-- [ ] **المالك:** إنشاء الوسم `v0.2.1` على آخر commit في `dev` بعد نجاح CI، ثم الموافقة على بيئة `npm`.
-- [ ] التحقق من `npx kharbasha@0.2.1` من npm.
-- [ ] **موافقة المالك:** PR من `dev` إلى `main` ودمجه. ينشر الموقع.
+- [x] الوسم `v0.2.1` على `ce597f7`. أنشأه المالك ووافق على بيئة `npm`، ونجح التشغيل 51096980213 (2026-12-22).
+- [x] `kharbasha@0.2.1` من npm في مشروع Vite جديد: `init --theme` و`add` و`theme` والبناء ناجحة، و0 ثغرات.
+- [x] PR #19 من `dev` إلى `main` دُمج بموافقة المالك (`3f80200`)، والموقع العام يعرض 0.2.1.
