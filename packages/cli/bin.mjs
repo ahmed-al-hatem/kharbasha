@@ -67,8 +67,17 @@ try {
         "/fonts once at the app root.",
     );
     if (result.theme) console.log("Dark theme: " + result.theme);
-    if (result.kept.length)
+    if (result.updated.length)
+      console.log(
+        "Updated unchanged files from an earlier version:",
+        result.updated.join(", "),
+      );
+    if (result.kept.length) {
       console.log("Kept local edits:", result.kept.join(", "));
+      console.log(
+        "If a new component needs the current version of a kept file, move your edits elsewhere, delete the file and run the command again.",
+      );
+    }
     if (argv.includes("--no-install") && result.depsNeeded.length)
       console.log("Install manually:", result.depsNeeded.join(" "));
     console.log(
