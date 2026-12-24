@@ -2,6 +2,12 @@
 
 All notable changes to Kharbasha are recorded here. The project follows [Semantic Versioning](https://semver.org). Because components are copied into your project, a release changes what `kharbasha add` writes; it never changes code you already installed. Breaking changes list migration steps.
 
+## 0.2.2 · 2026-12-24
+
+No changes for users. Component source, the CLI and the libraries that new installs get are the same as in 0.2.1.
+
+- This is the first version published by the release workflow when the release pull request is merged into `main`, through npm trusted publishing with provenance. No npm token is stored anywhere.
+
 ## 0.2.1 · 2026-12-22
 
 Updated libraries. Component source is unchanged since 0.2.0.
