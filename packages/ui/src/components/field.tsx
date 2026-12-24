@@ -118,16 +118,15 @@ export function FieldControl(props: ComponentProps<typeof Slot.Root>) {
   ]
     .filter(Boolean)
     .join(" ");
-  return (
-    <Slot.Root
-      id={field.id}
-      aria-describedby={described || undefined}
-      aria-invalid={field.invalid || undefined}
-      required={field.required || undefined}
-      disabled={field.disabled || undefined}
-      {...props}
-    />
-  );
+  // Slot's types only list HTML attributes shared by every element.
+  const control: Record<string, unknown> = {
+    id: field.id,
+    "aria-describedby": described || undefined,
+    "aria-invalid": field.invalid || undefined,
+    required: field.required || undefined,
+    disabled: field.disabled || undefined,
+  };
+  return <Slot.Root {...control} {...props} />;
 }
 
 export function FieldDescription({
